@@ -1,0 +1,30 @@
+<section class="medecins-page section">
+  <div class="container">
+    <header class="medecins-page__header">
+      <h1>Nos médecins</h1>
+      <p>Consultez la liste de nos médecins disponibles et leur spécialité.</p>
+    </header>
+
+    <div class="medecins-grid">
+      @for (medecin of medecins$ | async; track medecin.id) {
+        <article class="medecin-card">
+          <span class="medecin-card__avatar">{{ medecin.prenom[0] }}{{ medecin.nom[0] }}</span>
+          <div class="medecin-card__body">
+            <h2>Dr {{ medecin.prenom }} {{ medecin.nom }}</h2>
+            <span class="medecin-card__specialite">{{ medecin.specialite }}</span>
+            <dl class="medecin-card__contact">
+              <div>
+                <dt>Téléphone</dt>
+                <dd>{{ medecin.telephone }}</dd>
+              </div>
+              <div>
+                <dt>Email</dt>
+                <dd>{{ medecin.email }}</dd>
+              </div>
+            </dl>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>
