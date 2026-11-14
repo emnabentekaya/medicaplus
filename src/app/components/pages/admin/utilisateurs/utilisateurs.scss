@@ -1,0 +1,85 @@
+.utilisateurs-page__header p {
+  margin-top: 0.5rem;
+  color: var(--color-ink-soft);
+}
+
+.utilisateurs-table-wrapper {
+  margin-top: 2.5rem;
+  overflow-x: auto;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.utilisateurs-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 720px;
+}
+
+.utilisateurs-table th {
+  text-align: left;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--color-ink-soft);
+  padding: 0.9rem 1.25rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.utilisateurs-table td {
+  padding: 0.9rem 1.25rem;
+  border-bottom: 1px solid var(--color-border);
+  font-size: 0.92rem;
+  vertical-align: top;
+}
+
+.utilisateurs-table tr:last-child td {
+  border-bottom: none;
+}
+
+.utilisateurs-table__name {
+  display: block;
+  font-weight: 600;
+}
+
+.utilisateurs-table__specialite {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 0.82rem;
+  color: var(--color-ink-soft);
+}
+
+.utilisateurs-table__role {
+  display: inline-block;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  background: var(--color-surface-tint);
+  color: var(--color-pine);
+}
+
+.utilisateurs-table__role--medecin {
+  background: var(--color-azure-soft);
+  color: var(--color-azure);
+}
+
+.utilisateurs-table__role--laboratoire {
+  background: rgba(30, 90, 74, 0.15);
+  color: var(--color-pine-dark);
+}
+
+.utilisateurs-table__statut {
+  display: inline-block;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  background: var(--color-surface-tint);
+  color: var(--color-pine);
+}
+
+.utilisateurs-table__statut--desactive {
+  background: #fbeae9;
+  color: #b3261e;
+}

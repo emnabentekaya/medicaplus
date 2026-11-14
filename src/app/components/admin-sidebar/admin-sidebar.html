@@ -1,0 +1,20 @@
+<aside class="admin-sidebar">
+  <a routerLink="/" class="admin-sidebar__brand">
+    <span class="admin-sidebar__mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none">
+        <path d="M12 3v18M3 12h18" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" />
+      </svg>
+    </span>
+    <span>MédicaPlus</span>
+  </a>
+
+  <p class="admin-sidebar__label">Espace administrateur</p>
+
+  <nav class="admin-sidebar__nav">
+    <a routerLink="/admin/comptes-a-valider" routerLinkActive="is-active">Comptes à valider</a>
+    <a routerLink="/admin/utilisateurs" routerLinkActive="is-active">Utilisateurs actuels</a>
+    <a routerLink="/admin/comptes-rejetes" routerLinkActive="is-active">Comptes rejetés</a>
+  </nav>
+
+  <button type="button" class="admin-sidebar__logout">Déconnexion</button>
+</aside>

@@ -1,0 +1,56 @@
+<section class="admin-dashboard section">
+  <div class="container">
+    <header class="admin-dashboard__header">
+      <h1>Comptes professionnels en attente</h1>
+      @if (comptesEnAttente().length > 0) {
+        <p>{{ comptesEnAttente().length }} demande{{ comptesEnAttente().length > 1 ? 's' : '' }} à traiter.</p>
+      } @else {
+        <p>Aucune demande en attente pour le moment.</p>
+      }
+    </header>
+
+    @if (comptesEnAttente().length > 0) {
+      <div class="demandes-list">
+        @for (compte of comptesEnAttente(); track compte.id) {
+          <article class="demande-card">
+            <span
+              class="demande-card__badge"
+              [class.demande-card__badge--labo]="compte.type === 'laboratoire'"
+            >
+              {{ initiale(compte.type) }}
+            </span>
+
+            <div class="demande-card__body">
+              <div class="demande-card__top">
+                <h2>{{ compte.nom }}</h2>
+                <span class="demande-card__type">{{ libelleType(compte.type) }}</span>
+              </div>
+
+              <p class="demande-card__detail">{{ compte.specialiteOuAnalyses }}</p>
+
+              <dl class="demande-card__contact">
+                <div>
+                  <dt>Email</dt>
+                  <dd>{{ compte.email }}</dd>
+                </div>
+                <div>
+                  <dt>Téléphone</dt>
+                  <dd>{{ compte.telephone }}</dd>
+                </div>
+                <div>
+                  <dt>Demande du</dt>
+                  <dd>{{ compte.dateDemande }}</dd>
+                </div>
+              </dl>
+            </div>
+
+            <div class="demande-card__actions">
+              <button type="button" class="btn btn-primary" (click)="valider(compte.id)">Valider</button>
+              <button type="button" class="btn btn-danger" (click)="refuser(compte.id)">Refuser</button>
+            </div>
+          </article>
+        }
+      </div>
+    }
+  </div>
+</section>

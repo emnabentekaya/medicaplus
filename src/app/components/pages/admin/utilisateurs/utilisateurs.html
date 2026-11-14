@@ -1,0 +1,55 @@
+<section class="utilisateurs-page section">
+  <div class="container">
+    <header class="utilisateurs-page__header">
+      <h1>Utilisateurs actuels</h1>
+      <p>{{ utilisateurs().length }} comptes patients, médecins et laboratoires enregistrés.</p>
+    </header>
+
+    <div class="utilisateurs-table-wrapper">
+      <table class="utilisateurs-table">
+        <thead>
+          <tr>
+            <th>Nom</th>
+            <th>Rôle</th>
+            <th>Email</th>
+            <th>Téléphone</th>
+            <th>Inscrit le</th>
+            <th>Statut</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (utilisateur of utilisateurs(); track utilisateur.id) {
+            <tr>
+              <td>
+                <span class="utilisateurs-table__name">{{ utilisateur.nom }}</span>
+                @if (utilisateur.specialiteOuAnalyses) {
+                  <span class="utilisateurs-table__specialite">{{ utilisateur.specialiteOuAnalyses }}</span>
+                }
+              </td>
+              <td>
+                <span
+                  class="utilisateurs-table__role"
+                  [class.utilisateurs-table__role--medecin]="utilisateur.role === 'medecin'"
+                  [class.utilisateurs-table__role--laboratoire]="utilisateur.role === 'laboratoire'"
+                >
+                  {{ libelleRole(utilisateur.role) }}
+                </span>
+              </td>
+              <td>{{ utilisateur.email }}</td>
+              <td>{{ utilisateur.telephone }}</td>
+              <td>{{ utilisateur.dateInscription }}</td>
+              <td>
+                <span
+                  class="utilisateurs-table__statut"
+                  [class.utilisateurs-table__statut--desactive]="utilisateur.statut === 'desactive'"
+                >
+                  {{ utilisateur.statut === 'actif' ? 'Actif' : 'Désactivé' }}
+                </span>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
