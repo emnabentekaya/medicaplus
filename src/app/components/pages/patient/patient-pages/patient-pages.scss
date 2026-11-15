@@ -1,0 +1,48 @@
+
+@use '../../../../variables' as colors;
+
+.content-page {
+  min-height: 400px;
+}
+
+.page-heading {
+  margin-bottom: 25px;
+}
+
+.page-heading h1 {
+  color: colors.$extra-dark-blue;
+  font-size: 25px;
+  margin: 0 0 10px;
+}
+
+.page-heading p {
+  color: colors.$dark-blue-soft;
+  font-size: 14px;
+}
+
+.empty-state {
+  background: colors.$white;
+  border: 1px solid colors.$border;
+  border-radius: 14px;
+  padding: 50px 25px;
+  text-align: center;
+}
+
+.empty-icon {
+  font-size: 45px;
+  color: colors.$dark-blue;
+  margin-bottom: 15px;
+}
+
+.empty-state h3 {
+  color: colors.$extra-dark-blue;
+  font-size: 18px;
+}
+
+.empty-state p {
+  max-width: 450px;
+  margin: auto;
+  color: colors.$dark-blue-soft;
+  font-size: 14px;
+  line-height: 1.7;
+}

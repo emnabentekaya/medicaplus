@@ -15,8 +15,10 @@ import { DoctorSignup } from './components/pages/auth/doctor-signup/doctor-signu
 import { Doctor } from './components/pages/doctor/doctor';
 import { DoctorDashboard } from './components/pages/doctor/dashboard/dashboard';
 import { DoctorPatients } from './components/pages/doctor/patients/patients';
+import { PatientPages } from './components/pages/patient/patient-pages/patient-pages';
 import { roleGuard } from './guards/role.guard';
-
+import { PatientDashboard } from './components/pages/patient/dashboard/dashboard';
+import { Patient } from './components/pages/patient/patient';
 export const routes: Routes = [
   {
     path: '',
@@ -53,5 +55,41 @@ export const routes: Routes = [
       { path: 'patients', component: DoctorPatients },
     ],
   },
+  {
+  path: 'patient',
+  component: Patient,
+  canActivate: [roleGuard('patient', '/connexion/patient')],
+  children: [
+    {
+      path: '',
+      redirectTo: 'dashboard',
+      pathMatch: 'full'
+    },
+    {
+      path: 'dashboard',
+      component: PatientDashboard
+    },
+    {
+      path: 'rendez-vous',
+      component: PatientPages,
+      data: { page: 'rendez-vous' }
+    },
+    {
+      path: 'consultations',
+      component: PatientPages,
+      data: { page: 'consultations' }
+    },
+    {
+      path: 'resultats',
+      component: PatientPages,
+      data: { page: 'resultats' }
+    },
+    {
+      path: 'profil',
+      component: PatientPages,
+      data: { page: 'profil' }
+    }
+  ]
+},
   { path: '**', redirectTo: '' },
 ];

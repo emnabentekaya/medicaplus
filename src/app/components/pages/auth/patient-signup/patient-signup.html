@@ -1,3 +1,4 @@
+
 <app-auth-layout
   kicker="Espace patient"
   title="Un espace dédié à votre santé."
@@ -5,66 +6,128 @@
 >
   <h2>Créer un compte</h2>
 
-  @if (submitted) {
+  @if (submitted()) {
     <p class="auth-note">
-      L'inscription sera activée une fois l'authentification Supabase mise en place. Votre compte sera actif
-      immédiatement après la création.
+      Votre inscription a été enregistrée avec succès.
+      Si une confirmation par email est demandée, consultez votre boîte
+      de réception avant de vous connecter.
     </p>
+
+    <a class="btn btn-primary" routerLink="/connexion/patient">
+      Se connecter
+    </a>
   } @else {
-    <form class="auth-form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    @if (errorMessage()) {
+      <p class="field-error">{{ errorMessage() }}</p>
+    }
+
+    <form
+      class="auth-form"
+      [formGroup]="form"
+      (ngSubmit)="submit()"
+      novalidate
+    >
       <label class="field">
         <span>Prénom</span>
         <input type="text" formControlName="prenom" autocomplete="given-name" />
+
         @if (form.controls.prenom.touched && form.controls.prenom.invalid) {
-          <span class="field-error">Saisissez un prénom d'au moins 2 caractères.</span>
+          <span class="field-error">
+            Saisissez un prénom d'au moins 2 caractères.
+          </span>
         }
       </label>
 
       <label class="field">
         <span>Nom</span>
         <input type="text" formControlName="nom" autocomplete="family-name" />
+
         @if (form.controls.nom.touched && form.controls.nom.invalid) {
-          <span class="field-error">Saisissez un nom d'au moins 2 caractères.</span>
+          <span class="field-error">
+            Saisissez un nom d'au moins 2 caractères.
+          </span>
         }
       </label>
 
       <label class="field">
         <span>Adresse email</span>
-        <input type="email" formControlName="email" autocomplete="email" placeholder="nom@exemple.tn" />
+        <input
+          type="email"
+          formControlName="email"
+          autocomplete="email"
+          placeholder="nom@exemple.tn"
+        />
+
         @if (form.controls.email.touched && form.controls.email.invalid) {
-          <span class="field-error">Saisissez une adresse email valide.</span>
+          <span class="field-error">
+            Saisissez une adresse email valide.
+          </span>
         }
       </label>
 
       <label class="field">
         <span>Téléphone</span>
-        <input type="tel" formControlName="telephone" autocomplete="tel" placeholder="+216 XX XXX XXX" />
+        <input
+          type="tel"
+          formControlName="telephone"
+          autocomplete="tel"
+          placeholder="+216 XX XXX XXX"
+        />
+
         @if (form.controls.telephone.touched && form.controls.telephone.invalid) {
-          <span class="field-error">Saisissez un numéro de téléphone valide.</span>
+          <span class="field-error">
+            Saisissez un numéro de téléphone valide.
+          </span>
         }
       </label>
 
       <label class="field">
         <span>Mot de passe</span>
-        <input type="password" formControlName="password" autocomplete="new-password" placeholder="8 caractères minimum" />
+        <input
+          type="password"
+          formControlName="password"
+          autocomplete="new-password"
+          placeholder="8 caractères minimum"
+        />
+
         @if (form.controls.password.touched && form.controls.password.invalid) {
-          <span class="field-error">8 caractères minimum.</span>
+          <span class="field-error">
+            Le mot de passe doit contenir au moins 8 caractères.
+          </span>
         }
       </label>
 
       <label class="field">
         <span>Confirmer le mot de passe</span>
-        <input type="password" formControlName="confirmPassword" autocomplete="new-password" />
+        <input
+          type="password"
+          formControlName="confirmPassword"
+          autocomplete="new-password"
+        />
+
         @if (form.controls.confirmPassword.touched && form.hasError('passwordMismatch')) {
-          <span class="field-error">Les mots de passe ne correspondent pas.</span>
+          <span class="field-error">
+            Les mots de passe ne correspondent pas.
+          </span>
         } @else if (form.controls.confirmPassword.touched && form.controls.confirmPassword.invalid) {
-          <span class="field-error">Confirmez votre mot de passe.</span>
+          <span class="field-error">
+            Confirmez votre mot de passe.
+          </span>
         }
       </label>
 
-      <button type="submit" class="btn btn-primary">Créer mon compte</button>
+      <button
+        type="submit"
+        class="btn btn-primary"
+        [disabled]="submitting()"
+      >
+        {{ submitting() ? 'Création en cours...' : 'Créer mon compte' }}
+      </button>
     </form>
   }
 
-  <p class="auth-note">Vous avez déjà un compte ? <a routerLink="/connexion/patient">Se connecter</a></p>
+  <p class="auth-note">
+    Vous avez déjà un compte ?
+    <a routerLink="/connexion/patient">Se connecter</a>
+  </p>
 </app-auth-layout>
