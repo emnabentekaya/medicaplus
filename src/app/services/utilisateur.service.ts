@@ -11,11 +11,11 @@ export class UtilisateurService {
     [...this.utilisateurs()].sort((a, b) => a.nom.localeCompare(b.nom)),
   );
 
-  ajouterDepuisCompteProfessionnel(compte: CompteProfessionnel): void {
+  addFromProfessionalAccount(compte: CompteProfessionnel): void {
     const nom = compte.type === 'medecin' ? compte.nom.replace(/^Dr\s+/, '') : compte.nom;
 
     const nouvelUtilisateur: Utilisateur = {
-      id: this.prochainId(),
+      id: this.nextId(),
       nom,
       role: compte.type,
       email: compte.email,
@@ -28,7 +28,7 @@ export class UtilisateurService {
     this.utilisateurs.update((liste) => [...liste, nouvelUtilisateur]);
   }
 
-  private prochainId(): number {
+  private nextId(): number {
     return this.utilisateurs().reduce((max, utilisateur) => Math.max(max, utilisateur.id), 0) + 1;
   }
 }

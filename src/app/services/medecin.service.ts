@@ -5,7 +5,7 @@ import { MEDECINS_MOCK } from '../data/mock-data/medecins.mock';
 
 @Injectable({ providedIn: 'root' })
 export class MedecinService {
-  getMedecins(): Observable<Medecin[]> {
+  getDoctors(): Observable<Medecin[]> {
     return of(MEDECINS_MOCK);
   }
 }

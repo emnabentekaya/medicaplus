@@ -11,5 +11,5 @@ import { MedecinService } from '../../../services/medecin.service';
 export class Medecins {
   private readonly medecinService = inject(MedecinService);
 
-  protected readonly medecins$ = this.medecinService.getMedecins();
+  protected readonly medecins$ = this.medecinService.getDoctors();
 }

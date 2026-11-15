@@ -13,19 +13,19 @@ export class ComptesAValider {
 
   protected readonly comptesEnAttente = this.compteProfessionnelService.comptesEnAttente;
 
-  valider(id: number): void {
-    this.compteProfessionnelService.valider(id);
+  approve(id: number): void {
+    this.compteProfessionnelService.approve(id);
   }
 
-  refuser(id: number): void {
-    this.compteProfessionnelService.refuser(id);
+  reject(id: number): void {
+    this.compteProfessionnelService.reject(id);
   }
 
-  protected libelleType(type: TypeCompteProfessionnel): string {
+  protected typeLabel(type: TypeCompteProfessionnel): string {
     return type === 'medecin' ? 'Médecin' : 'Laboratoire';
   }
 
-  protected initiale(type: TypeCompteProfessionnel): string {
+  protected initial(type: TypeCompteProfessionnel): string {
     return type === 'medecin' ? 'M' : 'L';
   }
 }
