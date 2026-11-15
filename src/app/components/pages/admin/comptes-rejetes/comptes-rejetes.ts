@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import { CompteProfessionnelService } from '../../../../services/compte-professionnel.service';
 import { TypeCompteProfessionnel } from '../../../../models/compte-professionnel.model';
 
@@ -8,10 +8,14 @@ import { TypeCompteProfessionnel } from '../../../../models/compte-professionnel
   templateUrl: './comptes-rejetes.html',
   styleUrl: './comptes-rejetes.scss',
 })
-export class ComptesRejetes {
+export class ComptesRejetes implements OnInit {
   private readonly compteProfessionnelService = inject(CompteProfessionnelService);
 
   protected readonly comptesRejetes = this.compteProfessionnelService.comptesRejetes;
+
+  ngOnInit(): void {
+    void this.compteProfessionnelService.chargerComptesRejetes();
+  }
 
   protected typeLabel(type: TypeCompteProfessionnel): string {
     return type === 'medecin' ? 'Médecin' : 'Laboratoire';

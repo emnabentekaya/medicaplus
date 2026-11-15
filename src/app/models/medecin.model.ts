@@ -1,5 +1,5 @@
 export interface Medecin {
-  id: number;
+  id: string;
   prenom: string;
   nom: string;
   specialite: string;

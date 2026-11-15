@@ -147,3 +147,52 @@ img {
 .btn-secondary:hover {
   background: colors.$dark-blue-soft;
 }
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: colors.$extra-dark-blue;
+}
+
+.field input,
+.field select {
+  font: inherit;
+  font-weight: 400;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid colors.$border;
+  border-radius: var(--radius-sm);
+  background: colors.$white;
+  color: colors.$extra-dark-blue;
+}
+
+.field input:focus-visible,
+.field select:focus-visible {
+  outline: 2px solid colors.$light-blue;
+  outline-offset: 1px;
+}
+
+.field-error {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: colors.$red;
+}
+
+.auth-note {
+  margin-top: 1rem;
+  font-size: 0.85rem;
+  color: colors.$ink-soft;
+}
+
+.auth-note a {
+  color: colors.$dark-blue;
+  font-weight: 600;
+}

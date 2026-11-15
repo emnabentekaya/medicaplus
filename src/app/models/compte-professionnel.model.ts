@@ -1,8 +1,8 @@
 export type TypeCompteProfessionnel = 'medecin' | 'laboratoire';
-export type StatutCompteProfessionnel = 'en_attente' | 'valide' | 'refuse';
+export type StatutCompteProfessionnel = 'en_attente' | 'actif' | 'refuse' | 'desactive';
 
 export interface CompteProfessionnel {
-  id: number;
+  id: string;
   type: TypeCompteProfessionnel;
   nom: string;
   email: string;

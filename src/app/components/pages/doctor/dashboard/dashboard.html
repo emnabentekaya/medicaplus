@@ -1,0 +1,40 @@
+<section class="doctor-dashboard section">
+  <div class="container">
+    <header class="doctor-dashboard-header">
+      <h1>Bonjour Dr {{ nomMedecin }}</h1>
+      <p>Voici le résumé de votre activité.</p>
+    </header>
+
+    <div class="doctor-dashboard-stats">
+      <article class="doctor-stat-card">
+        <span>Rendez-vous aujourd'hui</span>
+        <strong>0</strong>
+      </article>
+      <article class="doctor-stat-card">
+        <span>Rendez-vous à venir</span>
+        <strong>0</strong>
+      </article>
+      <article class="doctor-stat-card">
+        <span>Consultations terminées</span>
+        <strong>0</strong>
+      </article>
+      <article class="doctor-stat-card">
+        <span>Patients suivis</span>
+        <strong>{{ patientsSuivis() }}</strong>
+      </article>
+    </div>
+
+    <div class="doctor-next-appointment">
+      <span class="doctor-next-appointment-label">Prochain rendez-vous</span>
+      <strong>Aucun rendez-vous à venir</strong>
+      <span>La gestion des rendez-vous sera bientôt disponible.</span>
+    </div>
+
+    <div class="doctor-agenda">
+      <h2>Mon agenda du jour</h2>
+      <div class="doctor-agenda-empty">
+        <p>Aucun rendez-vous aujourd'hui.</p>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import { UtilisateurService } from '../../../../services/utilisateur.service';
 import { RoleUtilisateur } from '../../../../models/utilisateur.model';
 
@@ -8,10 +8,14 @@ import { RoleUtilisateur } from '../../../../models/utilisateur.model';
   templateUrl: './utilisateurs.html',
   styleUrl: './utilisateurs.scss',
 })
-export class Utilisateurs {
+export class Utilisateurs implements OnInit {
   private readonly utilisateurService = inject(UtilisateurService);
 
   protected readonly utilisateurs = this.utilisateurService.tousLesUtilisateurs;
+
+  ngOnInit(): void {
+    void this.utilisateurService.charger();
+  }
 
   protected roleLabel(role: RoleUtilisateur): string {
     switch (role) {

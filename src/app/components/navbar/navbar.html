@@ -27,7 +27,7 @@
         <a routerLink="/" routerLinkActive="is-active" [routerLinkActiveOptions]="{ exact: true }"
             (click)="closeMenu()">Accueil</a>
         <a routerLink="/nos-medecins" routerLinkActive="is-active" (click)="closeMenu()">Nos médecins</a></div>
-      <button class="btn btn-secondary navbar-login" type="button">Se connecter</button>
+      <a routerLink="/connexion" class="btn btn-secondary navbar-login" (click)="closeMenu()">Se connecter</a>
     </nav>
   </div>
 </header>

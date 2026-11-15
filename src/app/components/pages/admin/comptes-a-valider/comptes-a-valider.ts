@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import { CompteProfessionnelService } from '../../../../services/compte-professionnel.service';
 import { TypeCompteProfessionnel } from '../../../../models/compte-professionnel.model';
 
@@ -8,17 +8,21 @@ import { TypeCompteProfessionnel } from '../../../../models/compte-professionnel
   templateUrl: './comptes-a-valider.html',
   styleUrl: './comptes-a-valider.scss',
 })
-export class ComptesAValider {
+export class ComptesAValider implements OnInit {
   private readonly compteProfessionnelService = inject(CompteProfessionnelService);
 
   protected readonly comptesEnAttente = this.compteProfessionnelService.comptesEnAttente;
 
-  approve(id: number): void {
-    this.compteProfessionnelService.approve(id);
+  ngOnInit(): void {
+    void this.compteProfessionnelService.chargerComptesEnAttente();
   }
 
-  reject(id: number): void {
-    this.compteProfessionnelService.reject(id);
+  async approve(id: string): Promise<void> {
+    await this.compteProfessionnelService.approve(id);
+  }
+
+  async reject(id: string): Promise<void> {
+    await this.compteProfessionnelService.reject(id);
   }
 
   protected typeLabel(type: TypeCompteProfessionnel): string {

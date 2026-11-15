@@ -1,0 +1,117 @@
+@use '../../../../variables' as colors;
+
+.doctor-patients-header p {
+  margin-top: 0.5rem;
+  color: colors.$ink-soft;
+}
+
+.doctor-patients-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+  margin-top: 2.5rem;
+  max-width: 560px;
+}
+
+.doctor-stat-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1.5rem;
+  background: colors.$white;
+  border: 1px solid colors.$border;
+  border-left: 3px solid colors.$light-blue;
+  border-radius: var(--radius-sm);
+
+  span {
+    font-size: 0.82rem;
+    color: colors.$ink-soft;
+    font-weight: 600;
+  }
+
+  strong {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    color: colors.$extra-dark-blue;
+  }
+}
+
+.doctor-patients-card {
+  margin-top: 2.5rem;
+  background: colors.$white;
+  border: 1px solid colors.$border;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.doctor-patients-card-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid colors.$border;
+
+  h2 {
+    font-size: 1.05rem;
+  }
+
+  input {
+    font: inherit;
+    padding: 0.55rem 0.9rem;
+    border: 1px solid colors.$border;
+    border-radius: var(--radius-sm);
+    min-width: 220px;
+  }
+
+  input:focus-visible {
+    outline: 2px solid colors.$light-blue;
+    outline-offset: 1px;
+  }
+}
+
+.doctor-patients-table-wrapper {
+  overflow-x: auto;
+}
+
+.doctor-patients-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 640px;
+
+  th {
+    text-align: left;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: colors.$ink-soft;
+    padding: 0.9rem 1.5rem;
+    border-bottom: 1px solid colors.$border;
+  }
+
+  td {
+    padding: 0.9rem 1.5rem;
+    border-bottom: 1px solid colors.$border;
+    font-size: 0.92rem;
+  }
+
+  tr:last-child td {
+    border-bottom: none;
+  }
+}
+
+.doctor-patients-contact {
+  display: block;
+  font-size: 0.85rem;
+  color: colors.$ink-soft;
+}
+
+.muted {
+  color: colors.$ink-soft;
+}
+
+.doctor-patients-empty {
+  padding: 2.5rem;
+  text-align: center;
+  color: colors.$ink-soft;
+}
