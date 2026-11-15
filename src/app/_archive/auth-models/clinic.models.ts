@@ -24,3 +24,4 @@ export interface SessionUser {
   role: AccountRole;
   doctorId?: string;
   specialty?: string;
+}
