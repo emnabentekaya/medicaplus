@@ -1,0 +1,63 @@
+<section class="patients-page">
+  <div class="page-heading">
+    <div>
+      <p class="eyebrow">Suivi du cabinet</p>
+      <h1>Mes patients</h1>
+      <p class="heading-subtitle">Les patients ayant au moins un rendez-vous dans votre planning.</p>
+    </div>
+    <div class="read-only-pill"><span></span> Liste en lecture seule</div>
+  </div>
+
+  <section class="patient-stats" aria-label="Résumé des patients">
+    <article class="patient-stat">
+      <span class="stat-icon stat-icon-blue"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.8 20c.5-3.3 2.6-5 6.2-5s5.7 1.7 6.2 5M17 8h5M19.5 5.5v5"></path></svg></span>
+      <span><small>Patients suivis</small><strong>{{ allSummaries.length }}</strong></span>
+    </article>
+    <article class="patient-stat">
+      <span class="stat-icon stat-icon-teal"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7v5l3.5 2"></path></svg></span>
+      <span><small>Avec un prochain rendez-vous</small><strong>{{ withUpcomingAppointment }}</strong></span>
+    </article>
+    <div class="privacy-note">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.7 3.2 7.9 7.5 9.5 4.3-1.6 7.5-4.8 7.5-9.5V6L12 3Z"></path><path d="m9 12 2 2 4-4"></path></svg>
+      <span>Cette liste est construite à partir de vos rendez-vous et ne contient pas de dossier médical.</span>
+    </div>
+  </section>
+
+  <section class="patient-list-card">
+    <div class="list-heading">
+      <div>
+        <p class="eyebrow">Répertoire du médecin</p>
+        <h2>Patients associés à vos rendez-vous</h2>
+      </div>
+      <label class="search-box">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.5 4.5"></path></svg>
+        <input type="search" [(ngModel)]="searchTerm" placeholder="Rechercher un patient" aria-label="Rechercher un patient">
+      </label>
+    </div>
+
+    @if (summaries.length) {
+      <div class="patients-table-scroll">
+        <table>
+          <thead><tr><th>Patient</th><th>Contact</th><th>Rendez-vous</th><th>Prochain rendez-vous</th></tr></thead>
+          <tbody>
+            @for (summary of summaries; track summary.patient.id) {
+              <tr>
+                <td data-label="Patient"><span class="patient-cell"><i>{{ initials(summary) }}</i><strong>{{ summary.patient.firstName }} {{ summary.patient.lastName }}</strong></span></td>
+                <td data-label="Contact"><div class="contact-cell"><a [href]="'mailto:' + summary.patient.email">{{ summary.patient.email }}</a><a [href]="'tel:' + summary.patient.phone">{{ summary.patient.phone }}</a></div></td>
+                <td data-label="Rendez-vous"><span class="visit-count">{{ summary.appointmentCount }}</span></td>
+                <td data-label="Prochain rendez-vous"><span [class.no-appointment]="!summary.nextAppointment">{{ nextDate(summary) }}</span></td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    } @else {
+      <div class="empty-patients">
+        <span class="empty-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.8 20c.5-3.3 2.6-5 6.2-5s5.7 1.7 6.2 5M17 8h5M19.5 5.5v5"></path></svg></span>
+        <strong>{{ searchTerm ? 'Aucun patient trouvé' : 'Aucun patient associé' }}</strong>
+        <span>{{ searchTerm ? 'Essayez un autre nom ou email.' : 'Les patients apparaîtront ici quand un rendez-vous leur sera associé.' }}</span>
+      </div>
+    }
+    <p class="list-footnote">Les informations affichées sont des données de démonstration et restent limitées à votre planning.</p>
+  </section>
+</section>

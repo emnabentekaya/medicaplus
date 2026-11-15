@@ -1,0 +1,78 @@
+<main class="auth-page auth-page-compact">
+  <section class="auth-intro">
+    <a class="auth-brand" routerLink="/connexion">
+      <span class="auth-brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none"><path d="M12 3h8v9h9v8h-9v9h-8v-9H3v-8h9V3Z" fill="currentColor"></path><path d="M12 3h8v9h9v4H3v-4h9V3Z" fill="#14B8A6"></path></svg>
+      </span>
+      <span>Médica<span>Plus</span></span>
+    </a>
+    <div class="intro-copy">
+      <span class="intro-kicker">Votre santé, simplement</span>
+      <h1>Un espace dédié.<br><span>À votre santé.</span></h1>
+      <p>Créez votre compte patient pour accéder à votre espace personnel MédicaPlus.</p>
+      <div class="intro-feature"><span>✓</span><div><strong>Un compte personnel</strong><small>Vos informations restent associées à votre profil.</small></div></div>
+      <div class="intro-feature"><span>✓</span><div><strong>Un accès sécurisé</strong><small>Connectez-vous avec votre adresse email et votre mot de passe.</small></div></div>
+    </div>
+    <div class="intro-footer"><span class="mini-cross">✚</span> MédicaPlus · Espace patient</div>
+  </section>
+
+  <section class="auth-form-side signup-side">
+    <div class="auth-form-wrap signup-wrap">
+      <div class="mobile-brand">
+        <span class="auth-brand-mark"><svg viewBox="0 0 32 32" fill="none"><path d="M12 3h8v9h9v8h-9v9h-8v-9H3v-8h9V3Z" fill="currentColor"></path><path d="M12 3h8v9h9v4H3v-4h9V3Z" fill="#14B8A6"></path></svg></span>
+        <strong>Médica<span>Plus</span></strong>
+      </div>
+      <div class="form-heading">
+        <p class="eyebrow">Espace patient</p>
+        <h2>Créer un compte</h2>
+        <p>Renseignez vos informations pour rejoindre MédicaPlus.</p>
+      </div>
+      @if (message) {
+        <div class="form-alert" role="alert"><span aria-hidden="true">!</span><p>{{ message }}</p></div>
+      }
+      <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+        <div class="form-grid">
+          <label class="field">
+            <span>Prénom</span>
+            <input formControlName="firstName" autocomplete="given-name" placeholder="Votre prénom">
+            @if (form.controls.firstName.touched && form.controls.firstName.invalid) { <small class="field-error">Saisissez un prénom d’au moins 2 caractères.</small> }
+          </label>
+          <label class="field">
+            <span>Nom</span>
+            <input formControlName="lastName" autocomplete="family-name" placeholder="Votre nom">
+            @if (form.controls.lastName.touched && form.controls.lastName.invalid) { <small class="field-error">Saisissez un nom d’au moins 2 caractères.</small> }
+          </label>
+          <label class="field field-wide">
+            <span>Adresse email</span>
+            <input type="email" formControlName="email" autocomplete="email" placeholder="nom@exemple.tn">
+            @if (form.controls.email.touched && form.controls.email.invalid) { <small class="field-error">Saisissez une adresse email valide.</small> }
+          </label>
+          <label class="field field-wide">
+            <span>Téléphone</span>
+            <input type="tel" formControlName="phone" autocomplete="tel" placeholder="+216 XX XXX XXX">
+            @if (form.controls.phone.touched && form.controls.phone.invalid) { <small class="field-error">Saisissez un numéro de téléphone valide.</small> }
+          </label>
+          <label class="field">
+            <span>Mot de passe</span>
+            <input type="password" formControlName="password" autocomplete="new-password" placeholder="8 caractères minimum">
+            @if (form.controls.password.touched && form.controls.password.invalid) { <small class="field-error">8 caractères minimum.</small> }
+          </label>
+          <label class="field">
+            <span>Confirmer le mot de passe</span>
+            <input type="password" formControlName="confirmPassword" autocomplete="new-password" placeholder="Confirmez votre mot de passe">
+            @if (form.controls.confirmPassword.touched && form.controls.confirmPassword.invalid) { <small class="field-error">La confirmation est obligatoire.</small> }
+          </label>
+        </div>
+        @if (form.touched && form.hasError('passwordMismatch')) {
+          <small class="field-error">Les deux mots de passe ne correspondent pas.</small>
+        }
+        <button class="submit-button" type="submit" [disabled]="submitting">
+          {{ submitting ? 'Création en cours…' : 'Créer mon compte' }}
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+        </button>
+      </form>
+      <p class="signup-prompt">Vous avez déjà un compte ? <a routerLink="/connexion" [queryParams]="{ role: 'PATIENT' }">Se connecter</a></p>
+      <p class="auth-footnote">Vos données de compte sont transmises à MédicaPlus de manière sécurisée.</p>
+    </div>
+  </section>
+</main>

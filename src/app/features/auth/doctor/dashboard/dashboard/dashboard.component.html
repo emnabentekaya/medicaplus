@@ -1,0 +1,115 @@
+<section class="dashboard-page">
+  <div class="page-heading">
+    <div>
+      <p class="eyebrow">Votre activité médicale</p>
+      <h1>Bonjour Dr {{ doctorName }} <span aria-hidden="true">✦</span></h1>
+      <p class="heading-subtitle">Voici le résumé de votre journée et de vos prochains rendez-vous.</p>
+    </div>
+    <a class="primary-button" routerLink="/medecin/planning">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+      Voir mon planning
+    </a>
+  </div>
+
+  <section class="stats-grid" aria-label="Statistiques du médecin">
+    <article class="stat-card stat-blue">
+      <div class="stat-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"></rect><path d="M7.5 3.5v3M16.5 3.5v3M3.5 9.5h17"></path></svg></div>
+      <div class="stat-copy"><span>Rendez-vous aujourd'hui</span><strong>{{ todayAppointments.length }}</strong><small>{{ todayAppointments.length ? 'Dans votre agenda du jour' : 'Journée sans rendez-vous' }}</small></div>
+      <span class="stat-trend">Aujourd'hui</span>
+    </article>
+    <article class="stat-card stat-teal">
+      <div class="stat-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7v5l3.5 2"></path></svg></div>
+      <div class="stat-copy"><span>Rendez-vous à venir</span><strong>{{ upcomingCount }}</strong><small>Confirmés dans les prochains jours</small></div>
+      <span class="stat-trend">À venir</span>
+    </article>
+    <article class="stat-card stat-purple">
+      <div class="stat-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.3 4.3L19 6.8"></path><circle cx="12" cy="12" r="9"></circle></svg></div>
+      <div class="stat-copy"><span>Consultations terminées</span><strong>{{ completedCount }}</strong><small>Depuis le début du suivi démo</small></div>
+      <span class="stat-trend">Terminés</span>
+    </article>
+    <article class="stat-card stat-orange">
+      <div class="stat-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.8 20c.5-3.3 2.6-5 6.2-5s5.7 1.7 6.2 5M17 8h5M19.5 5.5v5"></path></svg></div>
+      <div class="stat-copy"><span>Patients suivis</span><strong>{{ patientsCount }}</strong><small>Patients liés à vos rendez-vous</small></div>
+      <a class="stat-link" routerLink="/medecin/patients" aria-label="Voir mes patients">Voir <span aria-hidden="true">→</span></a>
+    </article>
+  </section>
+
+  <section class="next-appointment" aria-label="Prochain rendez-vous">
+    <div class="next-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6 7-11a7 7 0 1 0-14 0c0 5 7 11 7 11Z"></path><circle cx="12" cy="10" r="2.3"></circle></svg></div>
+    @if (nextAppointment; as next) {
+      <div class="next-copy">
+        <span class="next-label">Prochain rendez-vous</span>
+        <strong>{{ patientName(next) }}</strong>
+        <span>{{ next.reason }}</span>
+      </div>
+      <div class="next-time">
+        <strong>{{ appointmentDateLabel(next) }}</strong>
+        <span>à {{ next.time }}</span>
+      </div>
+      <a class="next-action" routerLink="/medecin/planning" [queryParams]="{ date: next.date }">Ouvrir le planning <span aria-hidden="true">→</span></a>
+    } @else {
+      <div class="next-copy">
+        <span class="next-label">Prochain rendez-vous</span>
+        <strong>Aucun rendez-vous à venir</strong>
+        <span>Votre agenda est à jour.</span>
+      </div>
+      <a class="next-action" routerLink="/medecin/planning">Consulter le planning <span aria-hidden="true">→</span></a>
+    }
+  </section>
+
+  <div class="dashboard-grid">
+    <section class="panel calendar-panel">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">Vue d'ensemble</p>
+          <h2>Mon calendrier</h2>
+        </div>
+        <div class="calendar-controls">
+          <span>{{ weekLabel }}</span>
+          <button type="button" aria-label="Semaine précédente" (click)="shiftWeek(-1)">‹</button>
+          <button type="button" aria-label="Semaine suivante" (click)="shiftWeek(1)">›</button>
+        </div>
+      </div>
+      <div class="week-strip">
+        @for (day of weekDays; track day.key) {
+          <button class="calendar-day" [class.day-today]="day.isToday" [class.day-has-items]="day.count > 0" type="button" (click)="openDay(day)">
+            <span>{{ day.label }}</span>
+            <strong>{{ day.shortLabel }}</strong>
+            <small>{{ day.count ? day.count + ' RDV' : '—' }}</small>
+            <i [class.has-dot]="day.count > 0"></i>
+          </button>
+        }
+      </div>
+      <div class="calendar-legend"><span><i></i> Rendez-vous planifié</span><span>Choisissez un jour pour ouvrir son planning</span></div>
+    </section>
+
+    <section class="panel next-list-panel">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">Aujourd'hui</p>
+          <h2>Mon agenda du jour</h2>
+        </div>
+        <a class="text-link" routerLink="/medecin/planning" [queryParams]="{ date: today | date:'yyyy-MM-dd' }">Tout voir <span aria-hidden="true">→</span></a>
+      </div>
+      @if (todayAppointments.length) {
+        <div class="appointment-list">
+          @for (appointment of todayAppointments; track appointment.id) {
+            <article class="appointment-row">
+              <div class="appointment-time"><strong>{{ appointment.time }}</strong><span>{{ appointment.durationMinutes }} min</span></div>
+              <span class="patient-avatar">{{ patientInitials(appointment) }}</span>
+              <div class="appointment-person"><strong>{{ patientName(appointment) }}</strong><span>{{ appointment.reason }}</span></div>
+              <mp-status-badge [status]="appointment.status"></mp-status-badge>
+            </article>
+          }
+        </div>
+      } @else {
+        <div class="empty-state">
+          <span class="empty-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"></rect><path d="M7.5 3.5v3M16.5 3.5v3M3.5 9.5h17"></path></svg></span>
+          <strong>Aucun rendez-vous aujourd'hui</strong>
+          <span>Profitez de cette journée pour vous organiser.</span>
+        </div>
+      }
+      <a class="panel-footer-link" routerLink="/medecin/planning">Accéder au planning complet <span aria-hidden="true">→</span></a>
+    </section>
+  </div>
+</section>

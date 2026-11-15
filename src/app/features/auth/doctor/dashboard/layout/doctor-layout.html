@@ -1,0 +1,74 @@
+<div class="doctor-app">
+  <button
+    class="mobile-backdrop"
+    type="button"
+    aria-label="Fermer le menu"
+    [class.visible]="mobileMenuOpen"
+    (click)="closeMenu()"></button>
+
+  <aside class="sidebar" [class.sidebar-open]="mobileMenuOpen">
+    <a class="brand" routerLink="/medecin/dashboard" (click)="closeMenu()">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none">
+          <path d="M12 3h8v9h9v8h-9v9h-8v-9H3v-8h9V3Z" fill="currentColor"></path>
+          <path d="M12 3h8v9h9v4H3v-4h9V3Z" fill="#14B8A6" opacity=".94"></path>
+        </svg>
+      </span>
+      <span class="brand-name">Médica<span>Plus</span></span>
+    </a>
+
+    <div class="sidebar-divider"></div>
+    <p class="nav-label">Espace médecin</p>
+    <nav class="primary-nav" aria-label="Navigation principale">
+      <a routerLink="/medecin/dashboard" routerLinkActive="nav-active" [routerLinkActiveOptions]="{ exact: true }" (click)="closeMenu()">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"></rect><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"></rect><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"></rect><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"></rect></svg>
+        <span>Tableau de bord</span>
+      </a>
+      <a routerLink="/medecin/planning" routerLinkActive="nav-active" (click)="closeMenu()">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"></rect><path d="M7.5 3.5v3M16.5 3.5v3M3.5 9.5h17M8 13h3M8 16h6"></path></svg>
+        <span>Mes rendez-vous</span>
+      </a>
+      <a routerLink="/medecin/patients" routerLinkActive="nav-active" (click)="closeMenu()">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.8 20c.5-3.3 2.6-5 6.2-5s5.7 1.7 6.2 5M16 5.2a3.4 3.4 0 0 1 0 6.7M17 15.2c2.3.5 3.7 2 4.2 4.8"></path></svg>
+        <span>Mes patients</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-foot">
+      <div class="sidebar-profile">
+        <span class="avatar avatar-small">{{ initials }}</span>
+        <span class="profile-copy">
+          <strong>{{ fullName }}</strong>
+          <small>{{ user?.specialty || 'Médecin' }}</small>
+        </span>
+      </div>
+      <button class="logout-button" type="button" (click)="logout()">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H5.5A1.5 1.5 0 0 0 4 5.5v13A1.5 1.5 0 0 0 5.5 20H10M14 8l4 4-4 4M18 12H9"></path></svg>
+        <span>Déconnexion</span>
+      </button>
+    </div>
+  </aside>
+
+  <div class="main-column">
+    <header class="topbar">
+      <button class="menu-toggle" type="button" aria-label="Ouvrir le menu" (click)="mobileMenuOpen = !mobileMenuOpen">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"></path></svg>
+      </button>
+      <div class="topbar-title">
+        <p class="eyebrow">MédicaPlus · Espace professionnel</p>
+        <strong>{{ pageTitle }}</strong>
+      </div>
+      <div class="topbar-right">
+        <div class="today-chip">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"></rect><path d="M7.5 3.5v3M16.5 3.5v3M3.5 9.5h17"></path></svg>
+          <span>{{ todayLabel }}</span>
+        </div>
+        <span class="avatar">{{ initials }}</span>
+        <span class="topbar-name">{{ fullName }}</span>
+      </div>
+    </header>
+    <main class="page-content">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</div>
