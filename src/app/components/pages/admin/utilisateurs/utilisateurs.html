@@ -1,12 +1,12 @@
-<section class="utilisateurs-page section">
+<section class="users-page section">
   <div class="container">
-    <header class="utilisateurs-page__header">
+    <header class="users-page-header">
       <h1>Utilisateurs actuels</h1>
       <p>{{ utilisateurs().length }} comptes patients, médecins et laboratoires enregistrés.</p>
     </header>
 
-    <div class="utilisateurs-table-wrapper">
-      <table class="utilisateurs-table">
+    <div class="users-table-wrapper">
+      <table class="users-table">
         <thead>
           <tr>
             <th>Nom</th>
@@ -21,16 +21,16 @@
           @for (utilisateur of utilisateurs(); track utilisateur.id) {
             <tr>
               <td>
-                <span class="utilisateurs-table__name">{{ utilisateur.nom }}</span>
+                <span class="users-table-name">{{ utilisateur.nom }}</span>
                 @if (utilisateur.specialiteOuAnalyses) {
-                  <span class="utilisateurs-table__specialite">{{ utilisateur.specialiteOuAnalyses }}</span>
+                  <span class="users-table-specialty">{{ utilisateur.specialiteOuAnalyses }}</span>
                 }
               </td>
               <td>
                 <span
-                  class="utilisateurs-table__role"
-                  [class.utilisateurs-table__role--medecin]="utilisateur.role === 'medecin'"
-                  [class.utilisateurs-table__role--laboratoire]="utilisateur.role === 'laboratoire'"
+                  class="users-table-role"
+                  [class.doctor]="utilisateur.role === 'medecin'"
+                  [class.lab]="utilisateur.role === 'laboratoire'"
                 >
                   {{ libelleRole(utilisateur.role) }}
                 </span>
@@ -39,10 +39,7 @@
               <td>{{ utilisateur.telephone }}</td>
               <td>{{ utilisateur.dateInscription }}</td>
               <td>
-                <span
-                  class="utilisateurs-table__statut"
-                  [class.utilisateurs-table__statut--desactive]="utilisateur.statut === 'desactive'"
-                >
+                <span class="users-table-status" [class.inactive]="utilisateur.statut === 'desactive'">
                   {{ utilisateur.statut === 'actif' ? 'Actif' : 'Désactivé' }}
                 </span>
               </td>

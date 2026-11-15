@@ -1,94 +1,94 @@
-.medecins-page__header h1 {
-  font-size: clamp(2rem, 3.5vw, 2.75rem);
-  max-width: 20ch;
+@use '../../../variables' as colors;
+
+.doctors-page-header {
+  h1 {
+    font-size: clamp(2rem, 3.5vw, 2.75rem);
+    max-width: 20ch;
+  }
+
+  p {
+    margin-top: 0.75rem;
+    color: colors.$ink-soft;
+    max-width: 50ch;
+  }
 }
 
-.medecins-page__header p {
-  margin-top: 0.75rem;
-  color: var(--color-ink-soft);
-  max-width: 50ch;
-}
-
-.medecins-grid {
+.doctors-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 1.5rem;
   margin-top: 3rem;
-}
 
-.medecin-card {
-  display: flex;
-  gap: 1rem;
-  padding: 1.5rem;
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-left: 3px solid var(--color-pine);
-  border-radius: var(--radius-sm);
-}
-
-.medecin-card__avatar {
-  flex-shrink: 0;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  background: var(--color-surface-tint);
-  color: var(--color-pine);
-  font-weight: 700;
-  font-size: 0.95rem;
-}
-
-.medecin-card__body h2 {
-  font-family: var(--font-body);
-  font-size: 1.05rem;
-  font-weight: 700;
-}
-
-.medecin-card__specialite {
-  display: inline-block;
-  margin-top: 0.4rem;
-  padding: 0.2rem 0.65rem;
-  border-radius: 999px;
-  background: var(--color-azure-soft);
-  color: var(--color-azure);
-  font-size: 0.8rem;
-  font-weight: 600;
-}
-
-.medecin-card__contact {
-  margin-top: 1rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
-.medecin-card__contact div {
-  display: flex;
-  gap: 0.4rem;
-  font-size: 0.88rem;
-}
-
-.medecin-card__contact dt {
-  color: var(--color-ink-soft);
-  min-width: 5.5rem;
-}
-
-.medecin-card__contact dd {
-  margin: 0;
-  color: var(--color-ink);
-  font-weight: 600;
-}
-
-@media (max-width: 900px) {
-  .medecins-grid {
+  @media (max-width: 900px) {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (max-width: 600px) {
+    grid-template-columns: 1fr;
   }
 }
 
-@media (max-width: 600px) {
-  .medecins-grid {
-    grid-template-columns: 1fr;
+.doctor-card {
+  display: flex;
+  gap: 1rem;
+  padding: 1.5rem;
+  background: colors.$white;
+  border: 1px solid colors.$border;
+  border-left: 3px solid colors.$dark-blue;
+  border-radius: var(--radius-sm);
+
+  .doctor-card-avatar {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: colors.$dark-blue-soft;
+    color: colors.$dark-blue;
+    font-weight: 700;
+    font-size: 0.95rem;
+  }
+
+  .doctor-card-body h2 {
+    font-family: var(--font-body);
+    font-size: 1.05rem;
+    font-weight: 700;
+  }
+
+  .doctor-card-specialty {
+    display: inline-block;
+    margin-top: 0.4rem;
+    padding: 0.2rem 0.65rem;
+    border-radius: 999px;
+    background: colors.$light-blue-soft;
+    color: colors.$light-blue;
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+
+  .doctor-card-contact {
+    margin-top: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+
+    div {
+      display: flex;
+      gap: 0.4rem;
+      font-size: 0.88rem;
+    }
+
+    dt {
+      color: colors.$ink-soft;
+      min-width: 5.5rem;
+    }
+
+    dd {
+      margin: 0;
+      color: colors.$extra-dark-blue;
+      font-weight: 600;
+    }
   }
 }

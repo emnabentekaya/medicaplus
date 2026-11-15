@@ -1,85 +1,87 @@
-.utilisateurs-page__header p {
+@use '../../../../variables' as colors;
+
+.users-page-header p {
   margin-top: 0.5rem;
-  color: var(--color-ink-soft);
+  color: colors.$ink-soft;
 }
 
-.utilisateurs-table-wrapper {
+.users-table-wrapper {
   margin-top: 2.5rem;
   overflow-x: auto;
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
+  background: colors.$white;
+  border: 1px solid colors.$border;
   border-radius: var(--radius-sm);
 }
 
-.utilisateurs-table {
+.users-table {
   width: 100%;
   border-collapse: collapse;
   min-width: 720px;
+
+  th {
+    text-align: left;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: colors.$ink-soft;
+    padding: 0.9rem 1.25rem;
+    border-bottom: 1px solid colors.$border;
+  }
+
+  td {
+    padding: 0.9rem 1.25rem;
+    border-bottom: 1px solid colors.$border;
+    font-size: 0.92rem;
+    vertical-align: top;
+  }
+
+  tr:last-child td {
+    border-bottom: none;
+  }
 }
 
-.utilisateurs-table th {
-  text-align: left;
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: var(--color-ink-soft);
-  padding: 0.9rem 1.25rem;
-  border-bottom: 1px solid var(--color-border);
-}
-
-.utilisateurs-table td {
-  padding: 0.9rem 1.25rem;
-  border-bottom: 1px solid var(--color-border);
-  font-size: 0.92rem;
-  vertical-align: top;
-}
-
-.utilisateurs-table tr:last-child td {
-  border-bottom: none;
-}
-
-.utilisateurs-table__name {
+.users-table-name {
   display: block;
   font-weight: 600;
 }
 
-.utilisateurs-table__specialite {
+.users-table-specialty {
   display: block;
   margin-top: 0.2rem;
   font-size: 0.82rem;
-  color: var(--color-ink-soft);
+  color: colors.$ink-soft;
 }
 
-.utilisateurs-table__role {
+.users-table-role {
   display: inline-block;
   padding: 0.2rem 0.6rem;
   border-radius: 999px;
   font-size: 0.78rem;
   font-weight: 600;
-  background: var(--color-surface-tint);
-  color: var(--color-pine);
+  background: colors.$dark-blue-soft;
+  color: colors.$dark-blue;
+
+  &.doctor {
+    background: colors.$light-blue-soft;
+    color: colors.$light-blue;
+  }
+
+  &.lab {
+    background: rgba(colors.$extra-dark-blue, 0.15);
+    color: colors.$extra-dark-blue;
+  }
 }
 
-.utilisateurs-table__role--medecin {
-  background: var(--color-azure-soft);
-  color: var(--color-azure);
-}
-
-.utilisateurs-table__role--laboratoire {
-  background: rgba(30, 90, 74, 0.15);
-  color: var(--color-pine-dark);
-}
-
-.utilisateurs-table__statut {
+.users-table-status {
   display: inline-block;
   padding: 0.2rem 0.6rem;
   border-radius: 999px;
   font-size: 0.78rem;
   font-weight: 600;
-  background: var(--color-surface-tint);
-  color: var(--color-pine);
-}
+  background: colors.$dark-blue-soft;
+  color: colors.$dark-blue;
 
-.utilisateurs-table__statut--desactive {
-  background: #fbeae9;
-  color: #b3261e;
+  &.inactive {
+    background: rgba(colors.$red, 0.15);
+    color: colors.$red;
+  }
 }

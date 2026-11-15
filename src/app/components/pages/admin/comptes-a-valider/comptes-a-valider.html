@@ -1,6 +1,6 @@
-<section class="admin-dashboard section">
+<section class="pending-accounts section">
   <div class="container">
-    <header class="admin-dashboard__header">
+    <header class="pending-accounts-header">
       <h1>Comptes professionnels en attente</h1>
       @if (comptesEnAttente().length > 0) {
         <p>{{ comptesEnAttente().length }} demande{{ comptesEnAttente().length > 1 ? 's' : '' }} à traiter.</p>
@@ -10,25 +10,22 @@
     </header>
 
     @if (comptesEnAttente().length > 0) {
-      <div class="demandes-list">
+      <div class="requests-list">
         @for (compte of comptesEnAttente(); track compte.id) {
-          <article class="demande-card">
-            <span
-              class="demande-card__badge"
-              [class.demande-card__badge--labo]="compte.type === 'laboratoire'"
-            >
+          <article class="request-card">
+            <span class="request-card-badge" [class.lab]="compte.type === 'laboratoire'">
               {{ initiale(compte.type) }}
             </span>
 
-            <div class="demande-card__body">
-              <div class="demande-card__top">
+            <div class="request-card-body">
+              <div class="request-card-top">
                 <h2>{{ compte.nom }}</h2>
-                <span class="demande-card__type">{{ libelleType(compte.type) }}</span>
+                <span class="request-card-type">{{ libelleType(compte.type) }}</span>
               </div>
 
-              <p class="demande-card__detail">{{ compte.specialiteOuAnalyses }}</p>
+              <p class="request-card-detail">{{ compte.specialiteOuAnalyses }}</p>
 
-              <dl class="demande-card__contact">
+              <dl class="request-card-contact">
                 <div>
                   <dt>Email</dt>
                   <dd>{{ compte.email }}</dd>
@@ -44,7 +41,7 @@
               </dl>
             </div>
 
-            <div class="demande-card__actions">
+            <div class="request-card-actions">
               <button type="button" class="btn btn-primary" (click)="valider(compte.id)">Valider</button>
               <button type="button" class="btn btn-danger" (click)="refuser(compte.id)">Refuser</button>
             </div>

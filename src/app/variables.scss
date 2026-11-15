@@ -1,0 +1,20 @@
+@use 'sass:color';
+
+// Palette MédicaPlus (extraite du pitch)
+$white: #ffffff;
+$extra-dark-blue: #0a1e44;
+$dark-blue: #0f2a5c;
+$bright-blue: #35d0e8;
+$light-blue: #4a8dff;
+$light-green: #1fb59a;
+$red: #ff6b7a;
+$purple: #9a74ff;
+
+// Neutres
+$bg: #f5f7f6;
+$border: #dbe3e0;
+
+// Teintes claires dérivées, pour les fonds (badges, survols)
+$dark-blue-soft: color.scale($dark-blue, $lightness: 90%);
+$light-blue-soft: color.scale($light-blue, $lightness: 85%);
+$ink-soft: color.scale($extra-dark-blue, $lightness: 45%);

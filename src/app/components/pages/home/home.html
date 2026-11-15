@@ -1,34 +1,34 @@
-<section class="hero section">
-  <div class="container hero__grid">
-    <div class="hero__content">
+<section class="hero section light-section">
+  <div class="container hero-grid">
+    <div class="hero-content">
       <h1>Une seule plateforme pour vos rendez-vous, vos consultations et vos résultats.</h1>
-      <p class="hero__lead">
+      <p class="hero-lead">
         MédicaPlus réunit patients, médecins et laboratoire d'une même mini-clinique : prenez
         rendez-vous en ligne, suivez vos consultations et consultez vos résultats d'analyses
         avec l'avis de votre médecin, le tout depuis un seul endroit.
       </p>
-      <div class="hero__actions">
+      <div class="hero-actions">
         <a routerLink="/nos-medecins" class="btn btn-primary">Trouver un médecin</a>
         <a href="#parcours" class="btn btn-secondary">Découvrir le parcours patient</a>
       </div>
     </div>
 
-    <div class="hero__visual" aria-hidden="true">
+    <div class="hero-visual" aria-hidden="true">
       <svg viewBox="0 0 360 320" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <rect x="40" y="40" width="220" height="220" rx="24" fill="var(--color-surface-tint)" />
-        <rect x="80" y="70" width="200" height="190" rx="18" fill="#fff" stroke="var(--color-border)" stroke-width="2" />
-        <rect x="80" y="70" width="200" height="46" rx="18" fill="var(--color-pine)" />
+        <rect class="panel-back" x="40" y="40" width="220" height="220" rx="24" />
+        <rect class="panel-card" x="80" y="70" width="200" height="190" rx="18" stroke-width="2" />
+        <rect class="panel-header" x="80" y="70" width="200" height="46" rx="18" />
         <circle cx="110" cy="93" r="6" fill="#fff" />
         <circle cx="132" cy="93" r="6" fill="#fff" opacity="0.6" />
-        <g stroke="var(--color-border)" stroke-width="2">
+        <g class="panel-lines" stroke-width="2">
           <line x1="104" y1="150" x2="256" y2="150" />
           <line x1="104" y1="182" x2="256" y2="182" />
           <line x1="104" y1="214" x2="200" y2="214" />
         </g>
-        <circle cx="258" cy="214" r="28" fill="var(--color-azure-soft)" />
+        <circle class="panel-badge" cx="258" cy="214" r="28" />
         <path
+          class="panel-check"
           d="M246 214l8 8 16-16"
-          stroke="var(--color-azure)"
           stroke-width="4"
           stroke-linecap="round"
           stroke-linejoin="round"
@@ -39,9 +39,9 @@
   </div>
 </section>
 
-<section class="comparatif section">
-  <div class="container comparatif__grid">
-    <div class="comparatif__col comparatif__col--avant">
+<section class="comparison section dark-section">
+  <div class="container comparison-grid">
+    <div class="comparison-col before">
       <h3>Avant</h3>
       <ul>
         @for (item of comparaisons; track item.avant) {
@@ -49,8 +49,8 @@
         }
       </ul>
     </div>
-    <div class="comparatif__divider" aria-hidden="true"></div>
-    <div class="comparatif__col comparatif__col--avec">
+    <div class="comparison-divider" aria-hidden="true"></div>
+    <div class="comparison-col after">
       <h3>Avec MédicaPlus</h3>
       <ul>
         @for (item of comparaisons; track item.avec) {
@@ -61,15 +61,15 @@
   </div>
 </section>
 
-<section class="parcours section" id="parcours">
+<section class="journey section light-section" id="parcours">
   <div class="container">
     <h2>Le parcours du patient</h2>
-    <p class="section__lead">Cinq étapes, du rendez-vous à l'avis médical.</p>
+    <p class="section-lead">Cinq étapes, du rendez-vous à l'avis médical.</p>
 
-    <ol class="parcours__steps">
+    <ol class="journey-steps">
       @for (etape of etapes; track etape.numero) {
-        <li class="parcours__step">
-          <span class="parcours__number">{{ etape.numero }}</span>
+        <li class="journey-step">
+          <span class="journey-number">{{ etape.numero }}</span>
           <h3>{{ etape.titre }}</h3>
           <p>{{ etape.description }}</p>
         </li>
@@ -78,42 +78,44 @@
   </div>
 </section>
 
-<section class="espaces section">
-  <div class="container">
-    <h2>Un espace pour chaque rôle</h2>
-    <p class="section__lead">Chacun accède uniquement à ce qui le concerne.</p>
+<!--<section class="roles section dark-section">-->
+<!--  <div class="container">-->
+<!--    <h2>Un espace pour chaque rôle</h2>-->
+<!--    <p class="section-lead">Chacun accède uniquement à ce qui le concerne.</p>-->
 
-    <div class="espaces__grid">
-      @for (espace of espaces; track espace.titre) {
-        <div class="espaces__item">
-          <span class="espaces__badge">{{ espace.initiale }}</span>
-          <h3>{{ espace.titre }}</h3>
-          <p>{{ espace.description }}</p>
-        </div>
-      }
-    </div>
-  </div>
-</section>
+<!--    <div class="roles-grid">-->
+<!--      @for (espace of espaces; track espace.titre) {-->
+<!--        <div class="role-item">-->
+<!--          <div class="role-header">-->
+<!--            <span class="role-badge">{{ espace.initiale }}</span>-->
+<!--            <h3>{{ espace.titre }}</h3>-->
+<!--          </div>-->
+<!--          <p>{{ espace.description }}</p>-->
+<!--        </div>-->
+<!--      }-->
+<!--    </div>-->
+<!--  </div>-->
+<!--</section>-->
 
-<section class="equipe section">
-  <div class="container">
-    <h2>Notre équipe</h2>
-    <p class="section__lead">Le projet est conçu et développé par quatre étudiants.</p>
+<!--<section class="team section light-section">-->
+<!--  <div class="container">-->
+<!--    <h2>Notre équipe</h2>-->
+<!--    <p class="section-lead">Le projet est conçu et développé par quatre étudiants.</p>-->
 
-    <div class="equipe__grid">
-      @for (membre of equipe; track membre.nom) {
-        <div class="equipe__item">
-          <span class="equipe__avatar">{{ membre.initiales }}</span>
-          <p>{{ membre.nom }}</p>
-        </div>
-      }
-    </div>
-  </div>
-</section>
+<!--    <div class="team-grid">-->
+<!--      @for (membre of equipe; track membre.nom) {-->
+<!--        <div class="team-item">-->
+<!--          <span class="team-avatar">{{ membre.initiales }}</span>-->
+<!--          <p>{{ membre.nom }}</p>-->
+<!--        </div>-->
+<!--      }-->
+<!--    </div>-->
+<!--  </div>-->
+<!--</section>-->
 
 <section class="cta">
-  <div class="container cta__inner">
+  <div class="container cta-inner">
     <h2>Moins d'administratif, plus de temps pour les soins.</h2>
-    <a routerLink="/nos-medecins" class="btn btn-primary btn--on-dark">Voir nos médecins</a>
+    <a routerLink="/nos-medecins" class="btn btn-primary btn-on-dark">Voir nos médecins</a>
   </div>
 </section>

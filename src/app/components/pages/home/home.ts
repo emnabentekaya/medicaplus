@@ -89,9 +89,9 @@ export class Home {
   ];
 
   protected readonly equipe: MembreEquipe[] = [
-    { nom: 'Emna Ben Tekaya', initiales: 'EB' },
+    { nom: 'Emna Ben Tekaya', initiales: 'EBT' },
     { nom: 'Ghofrane Hamdi', initiales: 'GH' },
     { nom: 'Dhiaeddine Mbarki', initiales: 'DM' },
-    { nom: 'Mohamed Aziz Trabelsi', initiales: 'MT' },
+    { nom: 'Mohamed Aziz Trabelsi', initiales: 'MAT' },
   ];
 }

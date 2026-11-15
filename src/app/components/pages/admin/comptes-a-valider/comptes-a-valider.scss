@@ -1,128 +1,132 @@
-.admin-dashboard__header p {
+@use '../../../../variables' as colors;
+
+.pending-accounts-header p {
   margin-top: 0.5rem;
-  color: var(--color-ink-soft);
+  color: colors.$ink-soft;
 }
 
-.demandes-list {
+.requests-list {
   display: flex;
   flex-direction: column;
   gap: 1.25rem;
   margin-top: 2.5rem;
 }
 
-.demande-card {
+.request-card {
   display: flex;
   align-items: flex-start;
   gap: 1.25rem;
   padding: 1.5rem;
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-left: 3px solid var(--color-azure);
+  background: colors.$white;
+  border: 1px solid colors.$border;
+  border-left: 3px solid colors.$light-blue;
   border-radius: var(--radius-sm);
-}
 
-.demande-card__badge {
-  flex-shrink: 0;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: var(--color-azure-soft);
-  color: var(--color-azure);
-  font-weight: 700;
-}
+  .request-card-badge {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: colors.$light-blue-soft;
+    color: colors.$light-blue;
+    font-weight: 700;
 
-.demande-card__badge--labo {
-  background: var(--color-surface-tint);
-  color: var(--color-pine);
-}
+    &.lab {
+      background: colors.$dark-blue-soft;
+      color: colors.$dark-blue;
+    }
+  }
 
-.demande-card__body {
-  flex: 1;
-  min-width: 0;
-}
+  .request-card-body {
+    flex: 1;
+    min-width: 0;
+  }
 
-.demande-card__top {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  flex-wrap: wrap;
-}
+  .request-card-top {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
 
-.demande-card__top h2 {
-  font-family: var(--font-body);
-  font-size: 1.05rem;
-  font-weight: 700;
-}
+    h2 {
+      font-family: var(--font-body);
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+  }
 
-.demande-card__type {
-  padding: 0.2rem 0.65rem;
-  border-radius: 999px;
-  background: var(--color-surface-tint);
-  color: var(--color-ink-soft);
-  font-size: 0.78rem;
-  font-weight: 600;
-}
+  .request-card-type {
+    padding: 0.2rem 0.65rem;
+    border-radius: 999px;
+    background: colors.$dark-blue-soft;
+    color: colors.$ink-soft;
+    font-size: 0.78rem;
+    font-weight: 600;
+  }
 
-.demande-card__detail {
-  margin-top: 0.4rem;
-  color: var(--color-ink-soft);
-  font-size: 0.92rem;
-}
+  .request-card-detail {
+    margin-top: 0.4rem;
+    color: colors.$ink-soft;
+    font-size: 0.92rem;
+  }
 
-.demande-card__contact {
-  margin-top: 1rem;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem 2rem;
-}
+  .request-card-contact {
+    margin-top: 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 2rem;
 
-.demande-card__contact div {
-  display: flex;
-  gap: 0.4rem;
-  font-size: 0.88rem;
-}
+    div {
+      display: flex;
+      gap: 0.4rem;
+      font-size: 0.88rem;
+    }
 
-.demande-card__contact dt {
-  color: var(--color-ink-soft);
-}
+    dt {
+      color: colors.$ink-soft;
+    }
 
-.demande-card__contact dd {
-  margin: 0;
-  color: var(--color-ink);
-  font-weight: 600;
-}
+    dd {
+      margin: 0;
+      color: colors.$extra-dark-blue;
+      font-weight: 600;
+    }
+  }
 
-.demande-card__actions {
-  flex-shrink: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 0.6rem;
+  .request-card-actions {
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+
+    .btn {
+      padding: 0.85rem 5.75rem;
+    }
+  }
+
+  @media (max-width: 760px) {
+    flex-direction: column;
+
+    .request-card-actions {
+      flex-direction: row;
+      width: 100%;
+
+      .btn {
+        flex: 1;
+      }
+    }
+  }
 }
 
 .btn-danger {
   background: transparent;
-  color: #b3261e;
-  border: 1px solid #b3261e;
-}
+  color: colors.$red;
+  border: 1px solid colors.$red;
 
-.btn-danger:hover {
-  background: #fbeae9;
-}
-
-@media (max-width: 760px) {
-  .demande-card {
-    flex-direction: column;
-  }
-
-  .demande-card__actions {
-    flex-direction: row;
-    width: 100%;
-  }
-
-  .demande-card__actions .btn {
-    flex: 1;
+  &:hover {
+    background: rgba(255, 107, 122, 0.12);
   }
 }
