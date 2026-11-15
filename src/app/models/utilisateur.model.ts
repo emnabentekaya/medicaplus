@@ -2,7 +2,7 @@ export type RoleUtilisateur = 'patient' | 'medecin' | 'laboratoire';
 export type StatutUtilisateur = 'actif' | 'desactive';
 
 export interface Utilisateur {
-  id: number;
+  id: string;
   nom: string;
   role: RoleUtilisateur;
   email: string;

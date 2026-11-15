@@ -1,34 +1,52 @@
-import { Injectable, computed, signal } from '@angular/core';
+import { Injectable, computed, inject, signal } from '@angular/core';
 import { Utilisateur } from '../models/utilisateur.model';
-import { UTILISATEURS_MOCK } from '../data/mock-data/utilisateurs.mock';
-import { CompteProfessionnel } from '../models/compte-professionnel.model';
+import { SupabaseService } from './supabase.service';
+
+interface ProfileRow {
+  id: string;
+  firstName: string;
+  lastName: string;
+  email: string;
+  phoneNumber: string;
+  role: Utilisateur['role'];
+  status: Utilisateur['statut'];
+  created_at: string;
+  doctors: { specialty: string } | null;
+}
 
 @Injectable({ providedIn: 'root' })
 export class UtilisateurService {
-  private readonly utilisateurs = signal<Utilisateur[]>(UTILISATEURS_MOCK);
+  private readonly supabase = inject(SupabaseService);
+  private readonly utilisateurs = signal<Utilisateur[]>([]);
 
   readonly tousLesUtilisateurs = computed(() =>
     [...this.utilisateurs()].sort((a, b) => a.nom.localeCompare(b.nom)),
   );
 
-  addFromProfessionalAccount(compte: CompteProfessionnel): void {
-    const nom = compte.type === 'medecin' ? compte.nom.replace(/^Dr\s+/, '') : compte.nom;
+  async charger(): Promise<void> {
+    const { data, error } = await this.supabase.client
+      .from('profiles')
+      .select('id, firstName, lastName, email, phoneNumber, role, status, created_at, doctors(specialty)')
+      .eq('status', 'actif')
+      .neq('role', 'admin')
+      .returns<ProfileRow[]>();
 
-    const nouvelUtilisateur: Utilisateur = {
-      id: this.nextId(),
-      nom,
-      role: compte.type,
-      email: compte.email,
-      telephone: compte.telephone,
-      dateInscription: new Date().toISOString().slice(0, 10),
-      statut: 'actif',
-      specialiteOuAnalyses: compte.specialiteOuAnalyses,
-    };
+    if (error || !data) {
+      this.utilisateurs.set([]);
+      return;
+    }
 
-    this.utilisateurs.update((liste) => [...liste, nouvelUtilisateur]);
-  }
-
-  private nextId(): number {
-    return this.utilisateurs().reduce((max, utilisateur) => Math.max(max, utilisateur.id), 0) + 1;
+    this.utilisateurs.set(
+      data.map((row) => ({
+        id: row.id,
+        nom: `${row.firstName} ${row.lastName}`,
+        role: row.role,
+        email: row.email,
+        telephone: row.phoneNumber,
+        dateInscription: row.created_at.slice(0, 10),
+        statut: row.status,
+        specialiteOuAnalyses: row.doctors?.specialty,
+      })),
+    );
   }
 }

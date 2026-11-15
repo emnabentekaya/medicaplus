@@ -1,0 +1,58 @@
+import { Patient } from '../../models/patient.model';
+
+export const PATIENTS_MOCK: Patient[] = [
+  {
+    id: 1,
+    prenom: 'Mariem',
+    nom: 'Souissi',
+    email: 'mariem.souissi@example.com',
+    telephone: '+216 20 334 551',
+    nombreRendezVous: 3,
+    prochainRendezVous: '2026-11-20',
+  },
+  {
+    id: 2,
+    prenom: 'Walid',
+    nom: 'Ferjani',
+    email: 'walid.ferjani@example.com',
+    telephone: '+216 22 118 904',
+    nombreRendezVous: 1,
+    prochainRendezVous: null,
+  },
+  {
+    id: 3,
+    prenom: 'Salma',
+    nom: 'Mabrouk',
+    email: 'salma.mabrouk@example.com',
+    telephone: '+216 24 667 230',
+    nombreRendezVous: 5,
+    prochainRendezVous: '2026-11-18',
+  },
+  {
+    id: 4,
+    prenom: 'Amine',
+    nom: 'Rezgui',
+    email: 'amine.rezgui@example.com',
+    telephone: '+216 29 543 221',
+    nombreRendezVous: 2,
+    prochainRendezVous: '2026-11-22',
+  },
+  {
+    id: 5,
+    prenom: 'Houda',
+    nom: 'Jendoubi',
+    email: 'houda.jendoubi@example.com',
+    telephone: '+216 25 887 410',
+    nombreRendezVous: 4,
+    prochainRendezVous: null,
+  },
+  {
+    id: 6,
+    prenom: 'Bilel',
+    nom: 'Chakroun',
+    email: 'bilel.chakroun@example.com',
+    telephone: '+216 98 330 762',
+    nombreRendezVous: 1,
+    prochainRendezVous: '2026-11-19',
+  },
+];

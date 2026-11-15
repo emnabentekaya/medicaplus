@@ -1,0 +1,86 @@
+@use '../../variables' as colors;
+
+.auth-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 100dvh;
+}
+
+.auth-layout-intro {
+  background: colors.$extra-dark-blue;
+  color: #fff;
+  padding: 3rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.auth-layout-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  align-self: flex-start;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #fff;
+}
+
+.auth-layout-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: colors.$dark-blue;
+  color: #fff;
+}
+
+.auth-layout-copy {
+  max-width: 28rem;
+}
+
+.auth-layout-copy .auth-layout-kicker {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: colors.$light-blue;
+}
+
+.auth-layout-copy h1 {
+  margin-top: 0.75rem;
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  color: #fff;
+}
+
+.auth-layout-copy p {
+  margin-top: 1rem;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.auth-layout-form {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 1.5rem;
+  background: colors.$white;
+}
+
+.auth-layout-form-inner {
+  width: 100%;
+  max-width: 420px;
+}
+
+@media (max-width: 900px) {
+  .auth-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .auth-layout-intro {
+    padding: 2rem 1.5rem;
+  }
+
+  .auth-layout-copy {
+    display: none;
+  }
+}

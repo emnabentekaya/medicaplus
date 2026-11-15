@@ -1,0 +1,66 @@
+<section class="doctor-patients section">
+  <div class="container">
+    <header class="doctor-patients-header">
+      <h1>Mes patients</h1>
+      <p>Les patients ayant au moins un rendez-vous dans votre planning.</p>
+    </header>
+
+    <div class="doctor-patients-stats">
+      <article class="doctor-stat-card">
+        <span>Patients suivis</span>
+        <strong>{{ totalPatients() }}</strong>
+      </article>
+      <article class="doctor-stat-card">
+        <span>Avec un prochain rendez-vous</span>
+        <strong>{{ withUpcomingCount() }}</strong>
+      </article>
+    </div>
+
+    <div class="doctor-patients-card">
+      <div class="doctor-patients-card-heading">
+        <h2>Patients associés à vos rendez-vous</h2>
+        <input
+          type="search"
+          placeholder="Rechercher un patient"
+          aria-label="Rechercher un patient"
+          [value]="searchTerm()"
+          (input)="updateSearch($any($event.target).value)"
+        />
+      </div>
+
+      @if (filteredPatients().length > 0) {
+        <div class="doctor-patients-table-wrapper">
+          <table class="doctor-patients-table">
+            <thead>
+              <tr>
+                <th>Patient</th>
+                <th>Contact</th>
+                <th>Rendez-vous</th>
+                <th>Prochain rendez-vous</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (patient of filteredPatients(); track patient.id) {
+                <tr>
+                  <td>{{ patient.prenom }} {{ patient.nom }}</td>
+                  <td>
+                    <span class="doctor-patients-contact">{{ patient.email }}</span>
+                    <span class="doctor-patients-contact">{{ patient.telephone }}</span>
+                  </td>
+                  <td>{{ patient.nombreRendezVous }}</td>
+                  <td>
+                    <span [class.muted]="!patient.prochainRendezVous">
+                      {{ patient.prochainRendezVous ?? 'Aucun rendez-vous prévu' }}
+                    </span>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      } @else {
+        <p class="doctor-patients-empty">Aucun patient trouvé.</p>
+      }
+    </div>
+  </div>
+</section>

@@ -1,5 +1,6 @@
-import { Component } from '@angular/core';
-import { RouterLink, RouterLinkActive } from '@angular/router';
+import { Component, inject } from '@angular/core';
+import { Router, RouterLink, RouterLinkActive } from '@angular/router';
+import { SupabaseService } from '../../services/supabase.service';
 
 @Component({
   selector: 'app-admin-sidebar',
@@ -7,4 +8,12 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
   templateUrl: './admin-sidebar.html',
   styleUrl: './admin-sidebar.scss',
 })
-export class AdminSidebar {}
+export class AdminSidebar {
+  private readonly supabase = inject(SupabaseService);
+  private readonly router = inject(Router);
+
+  async logout(): Promise<void> {
+    await this.supabase.client.auth.signOut();
+    void this.router.navigate(['/connexion/admin']);
+  }
+}

@@ -1,0 +1,36 @@
+<section class="role-choice-page">
+  <div class="role-choice-card">
+    <a routerLink="/" class="role-choice-brand">
+      <span class="role-choice-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none">
+          <path d="M12 3v18M3 12h18" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" />
+        </svg>
+      </span>
+      <span>MédicaPlus</span>
+    </a>
+
+    <h1>Comment souhaitez-vous vous connecter ?</h1>
+    <p>Choisissez votre profil pour accéder à l'espace correspondant.</p>
+
+    <div class="role-choice-options">
+      <a routerLink="/connexion/patient" class="role-choice-option">
+        <span class="role-choice-option-badge">P</span>
+        <span class="role-choice-option-body">
+          <strong>Patient</strong>
+          <small>Rendez-vous, consultations et résultats</small>
+        </span>
+      </a>
+      <a routerLink="/connexion/medecin" class="role-choice-option">
+        <span class="role-choice-option-badge">M</span>
+        <span class="role-choice-option-body">
+          <strong>Médecin</strong>
+          <small>Planning et suivi de vos patients</small>
+        </span>
+      </a>
+    </div>
+
+    <p class="role-choice-admin-link">
+      Vous êtes administrateur ? <a routerLink="/connexion/admin">Se connecter</a>
+    </p>
+  </div>
+</section>

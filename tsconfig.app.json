@@ -10,7 +10,6 @@
     "src/**/*.ts"
   ],
   "exclude": [
-    "src/**/*.spec.ts",
-    "src/app/_archive/**"
+    "src/**/*.spec.ts"
   ]
 }
