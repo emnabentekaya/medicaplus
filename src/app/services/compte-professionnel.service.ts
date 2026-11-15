@@ -23,21 +23,21 @@ export class CompteProfessionnelService {
       .sort((a, b) => b.dateDemande.localeCompare(a.dateDemande)),
   );
 
-  valider(id: number): void {
+  approve(id: number): void {
     const compte = this.comptes().find((c) => c.id === id);
     if (!compte) {
       return;
     }
 
-    this.changerStatut(id, 'valide');
-    this.utilisateurService.ajouterDepuisCompteProfessionnel(compte);
+    this.updateStatus(id, 'valide');
+    this.utilisateurService.addFromProfessionalAccount(compte);
   }
 
-  refuser(id: number): void {
-    this.changerStatut(id, 'refuse');
+  reject(id: number): void {
+    this.updateStatus(id, 'refuse');
   }
 
-  private changerStatut(id: number, statut: StatutCompteProfessionnel): void {
+  private updateStatus(id: number, statut: StatutCompteProfessionnel): void {
     this.comptes.update((liste) =>
       liste.map((compte) => (compte.id === id ? { ...compte, statut } : compte)),
     );

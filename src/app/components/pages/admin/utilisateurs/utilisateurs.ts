@@ -13,7 +13,7 @@ export class Utilisateurs {
 
   protected readonly utilisateurs = this.utilisateurService.tousLesUtilisateurs;
 
-  protected libelleRole(role: RoleUtilisateur): string {
+  protected roleLabel(role: RoleUtilisateur): string {
     switch (role) {
       case 'medecin':
         return 'Médecin';

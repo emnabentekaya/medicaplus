@@ -14,13 +14,13 @@
         @for (compte of comptesEnAttente(); track compte.id) {
           <article class="request-card">
             <span class="request-card-badge" [class.lab]="compte.type === 'laboratoire'">
-              {{ initiale(compte.type) }}
+              {{ initial(compte.type) }}
             </span>
 
             <div class="request-card-body">
               <div class="request-card-top">
                 <h2>{{ compte.nom }}</h2>
-                <span class="request-card-type">{{ libelleType(compte.type) }}</span>
+                <span class="request-card-type">{{ typeLabel(compte.type) }}</span>
               </div>
 
               <p class="request-card-detail">{{ compte.specialiteOuAnalyses }}</p>
@@ -42,8 +42,8 @@
             </div>
 
             <div class="request-card-actions">
-              <button type="button" class="btn btn-primary" (click)="valider(compte.id)">Valider</button>
-              <button type="button" class="btn btn-danger" (click)="refuser(compte.id)">Refuser</button>
+              <button type="button" class="btn btn-primary" (click)="approve(compte.id)">Valider</button>
+              <button type="button" class="btn btn-danger" (click)="reject(compte.id)">Refuser</button>
             </div>
           </article>
         }

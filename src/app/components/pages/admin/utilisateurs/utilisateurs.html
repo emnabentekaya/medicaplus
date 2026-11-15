@@ -32,7 +32,7 @@
                   [class.doctor]="utilisateur.role === 'medecin'"
                   [class.lab]="utilisateur.role === 'laboratoire'"
                 >
-                  {{ libelleRole(utilisateur.role) }}
+                  {{ roleLabel(utilisateur.role) }}
                 </span>
               </td>
               <td>{{ utilisateur.email }}</td>

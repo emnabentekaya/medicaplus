@@ -13,11 +13,11 @@ export class ComptesRejetes {
 
   protected readonly comptesRejetes = this.compteProfessionnelService.comptesRejetes;
 
-  protected libelleType(type: TypeCompteProfessionnel): string {
+  protected typeLabel(type: TypeCompteProfessionnel): string {
     return type === 'medecin' ? 'Médecin' : 'Laboratoire';
   }
 
-  protected initiale(type: TypeCompteProfessionnel): string {
+  protected initial(type: TypeCompteProfessionnel): string {
     return type === 'medecin' ? 'M' : 'L';
   }
 }
