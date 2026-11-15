@@ -1,0 +1,88 @@
+<main class="auth-page">
+  <section class="auth-intro">
+    <a class="auth-brand" routerLink="/connexion">
+      <span class="auth-brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none"><path d="M12 3h8v9h9v8h-9v9h-8v-9H3v-8h9V3Z" fill="currentColor"></path><path d="M12 3h8v9h9v4H3v-4h9V3Z" fill="#14B8A6"></path></svg>
+      </span>
+      <span>Médica<span>Plus</span></span>
+    </a>
+    <div class="intro-copy">
+      <span class="intro-kicker">La santé, mieux organisée</span>
+      <h1>Votre pratique.<br><span>En toute clarté.</span></h1>
+      <p>Retrouvez votre planning et vos patients dans un espace professionnel simple et sécurisé.</p>
+      <div class="intro-feature"><span>✓</span><div><strong>Une journée bien organisée</strong><small>Vos rendez-vous réunis dans un seul planning.</small></div></div>
+      <div class="intro-feature"><span>✓</span><div><strong>Un accès réservé</strong><small>Chaque médecin consulte uniquement son activité.</small></div></div>
+    </div>
+    <div class="intro-footer"><span class="mini-cross">✚</span> MédicaPlus · Gestion de mini-clinique</div>
+  </section>
+
+  <section class="auth-form-side">
+    <div class="auth-form-wrap">
+      <div class="mobile-brand">
+        <span class="auth-brand-mark"><svg viewBox="0 0 32 32" fill="none"><path d="M12 3h8v9h9v8h-9v9h-8v-9H3v-8h9V3Z" fill="currentColor"></path><path d="M12 3h8v9h9v4H3v-4h9V3Z" fill="#14B8A6"></path></svg></span>
+        <strong>Médica<span>Plus</span></strong>
+      </div>
+      <div class="form-heading">
+        <p class="eyebrow">{{ selectedRole === 'MEDECIN' ? 'Espace professionnel' : 'Espace patient' }}</p>
+        <h2>Connexion</h2>
+        <p>{{ selectedRole === 'MEDECIN' ? 'Connectez-vous pour accéder à votre espace médecin.' : 'Connectez-vous pour accéder à votre espace patient.' }}</p>
+      </div>
+      @if (message) {
+        <div class="form-alert" [class.alert-success]="messageType === 'success'" role="alert">
+          <span aria-hidden="true">!</span><p>{{ message }}</p>
+        </div>
+      }
+      <div class="role-selector" role="group" aria-label="Choisir votre profil">
+        <button
+          type="button"
+          [attr.aria-pressed]="selectedRole === 'MEDECIN'"
+          [class.role-selected]="selectedRole === 'MEDECIN'"
+          (click)="selectRole('MEDECIN')">
+          <span class="role-icon" aria-hidden="true">M</span>
+          <span><strong>Médecin</strong><small>Accès professionnel</small></span>
+        </button>
+        <button
+          type="button"
+          [attr.aria-pressed]="selectedRole === 'PATIENT'"
+          [class.role-selected]="selectedRole === 'PATIENT'"
+          (click)="selectRole('PATIENT')">
+          <span class="role-icon" aria-hidden="true">P</span>
+          <span><strong>Patient</strong><small>Mon suivi médical</small></span>
+        </button>
+      </div>
+      <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+        <label class="field">
+          <span>Adresse email</span>
+          <input type="email" formControlName="email" placeholder="nom@exemple.tn" autocomplete="username">
+          @if (form.controls.email.touched && form.controls.email.hasError('required')) { <small class="field-error">L’email est obligatoire.</small> }
+          @if (form.controls.email.touched && form.controls.email.hasError('email')) { <small class="field-error">Saisissez une adresse email valide.</small> }
+        </label>
+        <label class="field">
+          <span>Mot de passe</span>
+          <input type="password" formControlName="password" placeholder="Votre mot de passe" autocomplete="current-password">
+          @if (form.controls.password.touched && form.controls.password.hasError('required')) { <small class="field-error">Le mot de passe est obligatoire.</small> }
+        </label>
+        <button class="submit-button" type="submit" [disabled]="submitting">
+          {{ submitting ? 'Connexion en cours…' : 'Se connecter' }}
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+        </button>
+      </form>
+
+      @if (selectedRole === 'MEDECIN') {
+        <button class="demo-login" type="button" (click)="fillDemo()">
+          <span class="demo-dot"></span>
+          <span><strong>Essayer le compte médecin validé</strong><small>Remplit les identifiants de démonstration.</small></span>
+          <span class="demo-arrow" aria-hidden="true">→</span>
+        </button>
+      } @else {
+        <p class="account-help"><a routerLink="/mot-de-passe-oublie">Mot de passe oublié ?</a></p>
+      }
+      @if (selectedRole === 'MEDECIN') {
+        <p class="signup-prompt">Pas encore de compte professionnel ? <a routerLink="/inscription-medecin">Demander un accès</a></p>
+      } @else {
+        <p class="signup-prompt">Pas encore de compte ? <a routerLink="/inscription-patient">Créer un compte patient</a></p>
+      }
+      <p class="auth-footnote">{{ selectedRole === 'MEDECIN' ? 'Compte médecin de démonstration · Les données de démonstration sont conservées localement.' : 'Connexion patient sécurisée par MédicaPlus.' }}</p>
+    </div>
+  </section>
+</main>

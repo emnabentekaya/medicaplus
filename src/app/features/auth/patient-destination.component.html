@@ -1,0 +1,31 @@
+<main class="patient-dashboard">
+  <header class="patient-topbar">
+    <a class="brand" routerLink="/patient/dashboard"><span class="brand-icon">+</span> Médica<span>Plus</span></a>
+    <button class="logout-button" type="button" (click)="logout()" [disabled]="submitting">
+      {{ submitting ? 'Déconnexion…' : 'Se déconnecter' }}
+    </button>
+  </header>
+  <section class="patient-content">
+    <p class="eyebrow">Espace patient</p>
+    <h1>Bienvenue, {{ auth.currentUser?.firstName }}</h1>
+    <p class="patient-lead">Votre compte MédicaPlus est connecté. Retrouvez ci-dessous les informations de votre profil.</p>
+    @if (logoutMessage) {
+      <div class="form-alert" role="alert"><span aria-hidden="true">!</span><p>{{ logoutMessage }}</p></div>
+    }
+    <article class="patient-profile">
+      <div class="profile-heading">
+        <span class="profile-avatar" aria-hidden="true">{{ auth.currentUser?.firstName?.charAt(0) }}{{ auth.currentUser?.lastName?.charAt(0) }}</span>
+        <div><h2>Mon profil</h2><p>Informations associées à votre compte</p></div>
+      </div>
+      <dl>
+        <div><dt>Prénom</dt><dd>{{ auth.currentUser?.firstName }}</dd></div>
+        <div><dt>Nom</dt><dd>{{ auth.currentUser?.lastName }}</dd></div>
+        <div><dt>Adresse email</dt><dd>{{ auth.currentUser?.email }}</dd></div>
+      </dl>
+    </article>
+    <aside class="patient-security">
+      <span aria-hidden="true">✓</span>
+      <div><strong>Compte sécurisé</strong><p>Votre connexion est gérée par MédicaPlus. Pensez à vous déconnecter après votre visite.</p></div>
+    </aside>
+  </section>
+</main>
