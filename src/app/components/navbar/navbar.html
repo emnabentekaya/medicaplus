@@ -1,16 +1,16 @@
 <header class="navbar">
-  <div class="container navbar__bar">
-    <a routerLink="/" class="navbar__brand" (click)="closeMenu()">
-      <span class="navbar__mark" aria-hidden="true">
+  <div class="container navbar-bar">
+    <a routerLink="/" class="navbar-brand" (click)="closeMenu()">
+      <span class="navbar-mark" aria-hidden="true">
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none">
           <path d="M12 3v18M3 12h18" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" />
         </svg>
       </span>
-      <span class="navbar__name"><span class="navbar__name-strong">Médica</span>Plus</span>
+      <span class="navbar-name"><span class="navbar-name-strong">Médica</span>Plus</span>
     </a>
 
     <button
-      class="navbar__toggle"
+      class="navbar-toggle"
       type="button"
       [attr.aria-expanded]="menuOpen()"
       aria-controls="primary-navigation"
@@ -22,10 +22,12 @@
       <span></span>
     </button>
 
-    <nav class="navbar__nav" id="primary-navigation" [class.navbar__nav--open]="menuOpen()">
-      <a routerLink="/" routerLinkActive="is-active" [routerLinkActiveOptions]="{ exact: true }" (click)="closeMenu()">Accueil</a>
-      <a routerLink="/nos-medecins" routerLinkActive="is-active" (click)="closeMenu()">Nos médecins</a>
-      <button class="btn btn-secondary navbar__login" type="button">Se connecter</button>
+    <nav class="navbar-nav" id="primary-navigation" [class.open]="menuOpen()">
+      <div class="services">
+        <a routerLink="/" routerLinkActive="is-active" [routerLinkActiveOptions]="{ exact: true }"
+            (click)="closeMenu()">Accueil</a>
+        <a routerLink="/nos-medecins" routerLinkActive="is-active" (click)="closeMenu()">Nos médecins</a></div>
+      <button class="btn btn-secondary navbar-login" type="button">Se connecter</button>
     </nav>
   </div>
 </header>

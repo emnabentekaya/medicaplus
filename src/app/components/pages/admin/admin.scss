@@ -1,0 +1,16 @@
+@use '../../../variables' as colors;
+
+.admin-layout {
+  display: flex;
+  min-height: 100dvh;
+  background: colors.$bg;
+
+  .admin-layout-content {
+    flex: 1;
+    min-width: 0;
+  }
+
+  @media (max-width: 760px) {
+    flex-direction: column;
+  }
+}

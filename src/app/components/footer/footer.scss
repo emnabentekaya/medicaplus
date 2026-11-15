@@ -1,77 +1,81 @@
+@use '../../variables' as colors;
+
 .footer {
-  background: var(--color-pine-dark);
+  background: colors.$extra-dark-blue;
   color: #dce9e4;
   margin-top: auto;
-}
 
-.footer__grid {
-  display: grid;
-  grid-template-columns: 1.4fr repeat(3, 1fr);
-  gap: 2.5rem;
-  padding-block: 4rem 2.5rem;
-}
-
-.footer__name {
-  font-family: var(--font-display);
-  font-size: 1.25rem;
-  font-weight: 600;
-  color: #fff;
-}
-
-.footer__name-strong {
-  color: #8fd4bd;
-}
-
-.footer__brand p {
-  margin-top: 1rem;
-  max-width: 32ch;
-  color: #b7cdc5;
-  font-size: 0.9rem;
-}
-
-.footer__column h4 {
-  font-family: var(--font-body);
-  font-size: 0.85rem;
-  font-weight: 700;
-  color: #fff;
-  margin-bottom: 1rem;
-}
-
-.footer__column ul {
-  display: flex;
-  flex-direction: column;
-  gap: 0.6rem;
-}
-
-.footer__column li,
-.footer__column a {
-  font-size: 0.9rem;
-  color: #b7cdc5;
-}
-
-.footer__column a:hover {
-  color: #fff;
-}
-
-.footer__bottom {
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
-  padding-block: 1.5rem;
-}
-
-.footer__bottom p {
-  font-size: 0.8rem;
-  color: #92aaa2;
-}
-
-@media (max-width: 760px) {
-  .footer__grid {
-    grid-template-columns: repeat(2, 1fr);
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.4fr repeat(3, 1fr);
+    gap: 2.5rem;
+    padding-block: 4rem 2.5rem;
   }
-}
 
-@media (max-width: 480px) {
-  .footer__grid {
-    grid-template-columns: 1fr;
-    padding-block: 3rem 2rem;
+  .footer-name {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #fff;
+
+    .footer-name-strong {
+      color: #8fd4bd;
+    }
+  }
+
+  .footer-brand p {
+    margin-top: 1rem;
+    max-width: 32ch;
+    color: #b7cdc5;
+    font-size: 0.9rem;
+  }
+
+  .footer-column {
+    h4 {
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 1rem;
+    }
+
+    ul {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    li,
+    a {
+      font-size: 0.9rem;
+      color: #b7cdc5;
+    }
+
+    a:hover {
+      color: #fff;
+    }
+  }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    padding-block: 1.5rem;
+
+    p {
+      font-size: 0.8rem;
+      color: #92aaa2;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .footer-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 480px) {
+    .footer-grid {
+      grid-template-columns: 1fr;
+      padding-block: 3rem 2rem;
+    }
   }
 }

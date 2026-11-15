@@ -1,9 +1,4 @@
 :host {
-  display: flex;
-  flex-direction: column;
+  display: block;
   min-height: 100dvh;
-}
-
-main {
-  flex: 1;
 }
