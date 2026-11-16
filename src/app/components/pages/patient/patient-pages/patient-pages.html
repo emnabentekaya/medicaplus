@@ -9,13 +9,75 @@
   @switch (page()) {
 
     @case ('rendez-vous') {
-      <div class="empty-state">
-        <div class="empty-icon">▣</div>
-        <h3>Gestion des rendez-vous</h3>
-        <p>
-          Cette section permettra de consulter,
-          prendre et gérer vos rendez-vous médicaux.
-        </p>
+      <div class="booking-container">
+        @if (messageSucces()) {
+          <div class="alert-success">{{ messageSucces() }}</div>
+        }
+
+        <div class="booking-filters">
+          <div class="form-group search-group">
+            <label>Rechercher un médecin</label>
+            <input type="text" placeholder="Nom ou spécialité" [ngModel]="medecinRecherche()" (ngModelChange)="medecinRecherche.set($event)">
+          </div>
+
+          <div class="form-group">
+            <label>Choisir un médecin</label>
+            <select [ngModel]="medecinSelectionne()" (ngModelChange)="medecinSelectionne.set($event); chercherCreneaux()">
+              <option value="">-- Sélectionnez --</option>
+              @for (m of filteredMedecins(); track m.id) {
+                <option [value]="m.id">
+                  Dr. {{ m.firstName }} {{ m.lastName }} - {{ m.specialty }}
+                </option>
+              }
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Date souhaitée</label>
+            <input type="date" [min]="today" [ngModel]="dateSelectionnee()" (ngModelChange)="dateSelectionnee.set($event); chercherCreneaux()">
+          </div>
+        </div>
+
+        @if (medecinSelectionne() && dateSelectionnee()) {
+          <div class="creneaux-section">
+            <div class="section-header">
+              <h3>Créneaux pour le {{ dateSelectionnee() | date:'EEEE d MMMM y' : '':'fr' }}</h3>
+            </div>
+
+            @if (isSearching()) {
+              <p class="loading-state">Recherche des disponibilités...</p>
+            } @else if (planningSemaine().length === 0) {
+              <p class="empty-state">Aucun planning disponible pour ce médecin.</p>
+            } @else {
+              <div class="week-overview">
+                @for (jour of planningSemaine(); track jour.date) {
+                  <button type="button" class="day-pill" [class.active]="jour.date === dateSelectionnee()" (click)="dateSelectionnee.set(jour.date); chercherCreneaux()">
+                    <span>{{ jour.libelle.split(' ')[0] }}</span>
+                    <strong>{{ jour.date.slice(8, 10) }}</strong>
+                    <small>{{ jour.disponible ? 'Disponible' : 'Indisponible' }}</small>
+                  </button>
+                }
+              </div>
+
+              <div class="schedule-panel">
+                @if (creneauxDisponibles().length === 0) {
+                  <div class="empty-slot-state">
+                    <h4>Pas de créneau disponible</h4>
+                    <p>Ce médecin n’a pas de consultation libre pour cette date. Essayez un autre jour ou une autre date.</p>
+                  </div>
+                } @else {
+                  <div class="creneaux-grid">
+                    @for (c of creneauxDisponibles(); track c.debut) {
+                      <button class="creneau-btn" (click)="reserver(c)">
+                        {{ c.debut }} - {{ c.fin }}
+                      </button>
+                    }
+                  </div>
+                }
+              </div>
+            }
+          </div>
+        }
       </div>
     }
 

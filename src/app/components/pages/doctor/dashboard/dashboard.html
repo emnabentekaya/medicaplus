@@ -1,18 +1,36 @@
 <section class="doctor-dashboard section">
   <div class="container">
     <header class="doctor-dashboard-header">
-      <h1>Bonjour Dr {{ nomMedecin }}</h1>
+      <h1>Bonjour Dr
+        @if (isDoctorLoading()) {
+          <span class="doctor-name-skeleton" aria-label="Chargement du nom du médecin"></span>
+        } @else {
+          {{ nomMedecin() }}
+        }
+      </h1>
       <p>Voici le résumé de votre activité.</p>
     </header>
 
     <div class="doctor-dashboard-stats">
       <article class="doctor-stat-card">
         <span>Rendez-vous aujourd'hui</span>
-        <strong>0</strong>
+        <strong>
+          @if (isAppointmentsLoading()) {
+            <span class="stat-value-skeleton" aria-hidden="true"></span>
+          } @else {
+            {{ appointmentsToday() }}
+          }
+        </strong>
       </article>
       <article class="doctor-stat-card">
         <span>Rendez-vous à venir</span>
-        <strong>0</strong>
+        <strong>
+          @if (isAppointmentsLoading()) {
+            <span class="stat-value-skeleton" aria-hidden="true"></span>
+          } @else {
+            {{ upcomingAppointments().length }}
+          }
+        </strong>
       </article>
       <article class="doctor-stat-card">
         <span>Consultations terminées</span>
@@ -24,17 +42,54 @@
       </article>
     </div>
 
-    <div class="doctor-next-appointment">
+    <article class="doctor-next-appointment">
       <span class="doctor-next-appointment-label">Prochain rendez-vous</span>
-      <strong>Aucun rendez-vous à venir</strong>
-      <span>La gestion des rendez-vous sera bientôt disponible.</span>
-    </div>
+      @if (isAppointmentsLoading()) {
+        <div class="appointment-loading" role="status">Chargement du prochain rendez-vous...</div>
+      } @else if (nextAppointment(); as appointment) {
+        <div class="doctor-next-appointment-content">
+          <div class="doctor-next-appointment-date">
+            <strong>{{ formatDate(appointment.date_rdv) }}</strong>
+            <span>{{ formatTime(appointment.heure_debut) }}</span>
+          </div>
+          <div class="doctor-next-appointment-patient">
+            <span>Patient</span>
+            <strong>{{ appointment.patientName }}</strong>
+            <small>Jusqu'à {{ formatTime(appointment.heure_fin) }}</small>
+          </div>
+        </div>
+      } @else {
+        <strong>Aucun rendez-vous à venir</strong>
+        <span>Les prochains rendez-vous confirmés apparaîtront ici.</span>
+      }
+    </article>
 
     <div class="doctor-agenda">
-      <h2>Mon agenda du jour</h2>
-      <div class="doctor-agenda-empty">
-        <p>Aucun rendez-vous aujourd'hui.</p>
+      <div class="doctor-agenda-heading">
+        <h2>Mon agenda</h2>
+        @if (!isAppointmentsLoading()) {
+          <span>{{ upcomingAppointments().length }} à venir</span>
+        }
       </div>
+      @if (isAppointmentsLoading()) {
+        <div class="doctor-agenda-loading" role="status">Chargement de l’agenda...</div>
+      } @else if (upcomingAppointments().length === 0) {
+        <div class="doctor-agenda-empty">
+          <p>Aucun rendez-vous aujourd'hui.</p>
+        </div>
+      } @else {
+        <div class="doctor-agenda-list">
+          @for (appointment of upcomingAppointments(); track appointment.id) {
+            <article class="doctor-agenda-item">
+              <div>
+                <strong>{{ formatDate(appointment.date_rdv) }}</strong>
+                <span>{{ formatTime(appointment.heure_debut) }} - {{ formatTime(appointment.heure_fin) }}</span>
+              </div>
+              <small>Patient {{ appointment.patientName }}</small>
+            </article>
+          }
+        </div>
+      }
     </div>
   </div>
 </section>

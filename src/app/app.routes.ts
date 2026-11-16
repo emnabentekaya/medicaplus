@@ -19,6 +19,8 @@ import { PatientPages } from './components/pages/patient/patient-pages/patient-p
 import { roleGuard } from './guards/role.guard';
 import { PatientDashboard } from './components/pages/patient/dashboard/dashboard';
 import { Patient } from './components/pages/patient/patient';
+import { DoctorDisponibilites } from './components/pages/doctor/disponibilites/disponibilites';
+
 export const routes: Routes = [
   {
     path: '',
@@ -53,43 +55,44 @@ export const routes: Routes = [
       { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
       { path: 'dashboard', component: DoctorDashboard },
       { path: 'patients', component: DoctorPatients },
+      { path: 'disponibilites', component: DoctorDisponibilites },
     ],
   },
   {
-  path: 'patient',
-  component: Patient,
-  canActivate: [roleGuard('patient', '/connexion/patient')],
-  children: [
-    {
-      path: '',
-      redirectTo: 'dashboard',
-      pathMatch: 'full'
-    },
-    {
-      path: 'dashboard',
-      component: PatientDashboard
-    },
-    {
-      path: 'rendez-vous',
-      component: PatientPages,
-      data: { page: 'rendez-vous' }
-    },
-    {
-      path: 'consultations',
-      component: PatientPages,
-      data: { page: 'consultations' }
-    },
-    {
-      path: 'resultats',
-      component: PatientPages,
-      data: { page: 'resultats' }
-    },
-    {
-      path: 'profil',
-      component: PatientPages,
-      data: { page: 'profil' }
-    }
-  ]
-},
+    path: 'patient',
+    component: Patient,
+    canActivate: [roleGuard('patient', '/connexion/patient')],
+    children: [
+      {
+        path: '',
+        redirectTo: 'dashboard',
+        pathMatch: 'full'
+      },
+      {
+        path: 'dashboard',
+        component: PatientDashboard
+      },
+      {
+        path: 'rendez-vous',
+        component: PatientPages,
+        data: { page: 'rendez-vous' }
+      },
+      {
+        path: 'consultations',
+        component: PatientPages,
+        data: { page: 'consultations' }
+      },
+      {
+        path: 'resultats',
+        component: PatientPages,
+        data: { page: 'resultats' }
+      },
+      {
+        path: 'profil',
+        component: PatientPages,
+        data: { page: 'profil' }
+      }
+    ]
+  },
   { path: '**', redirectTo: '' },
 ];
