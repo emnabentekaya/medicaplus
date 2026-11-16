@@ -1,0 +1,101 @@
+
+<div class="patient-layout">
+
+  <!-- Menu latéral -->
+  <aside class="sidebar" [class.open]="menuOpen()">
+
+    <a routerLink="/" class="logo">
+      <span class="logo-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none">
+          <path d="M12 3v18M3 12h18" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" />
+        </svg>
+      </span>
+      <span>MédicaPlus</span>
+    </a>
+
+    <p class="patient-label">Espace patient</p>
+
+    <nav class="navigation">
+
+      <p class="menu-title">MENU PRINCIPAL</p>
+
+      <a routerLink="/patient/dashboard"
+         routerLinkActive="active"
+         (click)="closeMenu()">
+        <span>⌂</span>
+        Tableau de bord
+      </a>
+
+      <a routerLink="/patient/rendez-vous"
+         routerLinkActive="active"
+         (click)="closeMenu()">
+        <span>▣</span>
+        Mes rendez-vous
+      </a>
+
+      <a routerLink="/patient/consultations"
+         routerLinkActive="active"
+         (click)="closeMenu()">
+        <span>▤</span>
+        Mes consultations
+      </a>
+
+      <a routerLink="/patient/resultats"
+         routerLinkActive="active"
+         (click)="closeMenu()">
+        <span>▧</span>
+        Mes résultats
+      </a>
+
+      <p class="menu-title">MON COMPTE</p>
+
+      <a routerLink="/patient/profil"
+         routerLinkActive="active"
+         (click)="closeMenu()">
+        <span>◉</span>
+        Mon profil
+      </a>
+
+    </nav>
+
+    <button class="logout-btn" (click)="logout()">
+      <span>↪</span>
+      Déconnexion
+    </button>
+
+  </aside>
+
+  <!-- Fond sombre sur téléphone -->
+  @if (menuOpen()) {
+    <div class="overlay" (click)="closeMenu()"></div>
+  }
+
+  <!-- Partie principale -->
+  <main class="main-content">
+
+    <header class="topbar">
+      <button class="menu-toggle" (click)="toggleMenu()">
+        ☰
+      </button>
+
+      <div>
+        <h2>Mon espace santé</h2>
+        <p>Bienvenue sur votre espace MédicaPlus</p>
+      </div>
+
+      <div class="topbar-user">
+        <span class="user-avatar">
+          {{ patientName().charAt(0).toUpperCase() }}
+        </span>
+        <span>{{ patientName() }}</span>
+      </div>
+    </header>
+
+    <section class="page-content">
+      <router-outlet />
+    </section>
+
+  </main>
+
+</div>
+

@@ -1,7 +1,10 @@
-import { Component, inject } from '@angular/core';
+
+import { Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { AuthLayout } from '../../../auth-layout/auth-layout';
+import { SupabaseService } from '../../../../services/supabase.service';
+import { Profile } from '../../../../models/profile.model';
 
 @Component({
   selector: 'app-patient-login',
@@ -11,19 +14,70 @@ import { AuthLayout } from '../../../auth-layout/auth-layout';
 })
 export class PatientLogin {
   private readonly fb = inject(FormBuilder);
+  private readonly supabase = inject(SupabaseService);
+  private readonly router = inject(Router);
 
-  protected submitted = false;
+  protected readonly submitted = signal(false);
+  protected readonly submitting = signal(false);
+  protected readonly errorMessage = signal('');
 
   protected readonly form = this.fb.nonNullable.group({
     email: ['', [Validators.required, Validators.email]],
     password: ['', [Validators.required]],
   });
 
-  submit(): void {
+  async submit(): Promise<void> {
     if (this.form.invalid) {
       this.form.markAllAsTouched();
       return;
     }
-    this.submitted = true;
+
+    this.submitting.set(true);
+    this.errorMessage.set('');
+
+    const { email, password } = this.form.getRawValue();
+
+    try {
+      const { data, error } =
+        await this.supabase.client.auth.signInWithPassword({
+          email,
+          password,
+        });
+
+      if (error || !data.user) {
+        this.errorMessage.set('Email ou mot de passe incorrect.');
+        return;
+      }
+
+      const { data: profile, error: profileError } =
+        await this.supabase.client
+          .from('profiles')
+          .select('role, status')
+          .eq('id', data.user.id)
+          .single<Pick<Profile, 'role' | 'status'>>();
+
+      if (
+        profileError ||
+        !profile ||
+        profile.role !== 'patient' ||
+        profile.status !== 'actif'
+      ) {
+        await this.supabase.client.auth.signOut();
+
+        this.errorMessage.set(
+          'Ce compte ne possède pas un accès patient actif.'
+        );
+        return;
+      }
+
+      await this.router.navigate(['/patient/dashboard']);
+    } catch {
+      this.errorMessage.set(
+        'Une erreur est survenue. Vérifiez votre connexion et réessayez.'
+      );
+    } finally {
+      this.submitting.set(false);
+    }
   }
 }
+

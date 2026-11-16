@@ -1,0 +1,58 @@
+
+<div class="content-page">
+
+  <div class="page-heading">
+    <h1>{{ title }}</h1>
+    <p>{{ description }}</p>
+  </div>
+
+  @switch (page()) {
+
+    @case ('rendez-vous') {
+      <div class="empty-state">
+        <div class="empty-icon">▣</div>
+        <h3>Gestion des rendez-vous</h3>
+        <p>
+          Cette section permettra de consulter,
+          prendre et gérer vos rendez-vous médicaux.
+        </p>
+      </div>
+    }
+
+    @case ('consultations') {
+      <div class="empty-state">
+        <div class="empty-icon">▤</div>
+        <h3>Historique des consultations</h3>
+        <p>
+          Vous retrouverez ici l'historique
+          de vos consultations médicales.
+        </p>
+      </div>
+    }
+
+    @case ('resultats') {
+      <div class="empty-state">
+        <div class="empty-icon">▧</div>
+        <h3>Résultats médicaux</h3>
+        <p>
+          Vous pourrez consulter ici vos résultats
+          d'analyses et de laboratoire.
+        </p>
+      </div>
+    }
+
+    @case ('profil') {
+      <div class="empty-state">
+        <div class="empty-icon">◉</div>
+        <h3>Informations personnelles</h3>
+        <p>
+          Cette section permettra de consulter
+          et modifier vos informations personnelles.
+        </p>
+      </div>
+    }
+
+  }
+
+</div>
+
