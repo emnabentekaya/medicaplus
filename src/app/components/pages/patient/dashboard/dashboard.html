@@ -47,6 +47,42 @@
 
   </div>
 
+  <section class="upcoming-appointments" aria-live="polite">
+    <h2>Prochains rendez-vous</h2>
+
+    @if (isAppointmentsLoading()) {
+      <p class="appointments-loading" role="status">Chargement de vos rendez-vous...</p>
+    } @else if (upcomingAppointments().length === 0) {
+      <div class="appointments-empty">
+        <p>Aucun rendez-vous à venir pour le moment.</p>
+      </div>
+    } @else {
+      <div class="appointments-list">
+        @for (appointment of upcomingAppointments(); track appointment.id) {
+          <article class="appointment-item">
+            <div class="appointment-info">
+              <div class="appointment-date-time">
+                <strong>{{ formatDate(appointment.date_rdv) }}</strong>
+                <span>{{ formatTime(appointment.heure_debut) }} - {{ formatTime(appointment.heure_fin) }}</span>
+              </div>
+              <div class="appointment-doctor">
+                <span>Médecin</span>
+                <strong>Dr {{ appointment.medecin?.profil?.firstName ?? '' }} {{ appointment.medecin?.profil?.lastName ?? '' }}</strong>
+              </div>
+            </div>
+            <button
+              type="button"
+              class="cancel-btn"
+              [disabled]="cancellingAppointmentId() === appointment.id"
+              (click)="cancelAppointment(appointment.id)">
+              {{ cancellingAppointmentId() === appointment.id ? 'Annulation...' : 'Annuler' }}
+            </button>
+          </article>
+        }
+      </div>
+    }
+  </section>
+
   <div class="information">
     <h3>Votre santé, notre priorité</h3>
     <p>

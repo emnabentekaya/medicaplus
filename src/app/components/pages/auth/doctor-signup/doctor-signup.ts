@@ -93,6 +93,18 @@ export class DoctorSignup {
       return;
     }
 
+    const { error: doctorInsertError } = await this.supabase.client.from('doctors').insert([
+      {
+        id: data.user.id,
+        specialty: specialite,
+        professionalId: identifiantProfessionnel,
+      },
+    ]);
+
+    if (doctorInsertError) {
+      console.error('Erreur création doctor record', doctorInsertError);
+    }
+
     this.submitting.set(false);
     this.submitted.set(true);
   }
