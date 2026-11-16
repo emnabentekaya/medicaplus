@@ -1,0 +1,60 @@
+<section class="doctor-disponibilites section">
+  <div class="container">
+    <header class="doctor-disponibilites-header">
+      <h1>Mes disponibilités</h1>
+      <p>Définissez votre semaine type. Les patients verront ces créneaux.</p>
+    </header>
+
+    <div class="doctor-disponibilites-grid">
+      <div class="doctor-disponibilites-card doctor-disponibilites-form-card">
+        <h3>Ajouter une plage horaire</h3>
+        <form [formGroup]="form" (ngSubmit)="onSubmit()" class="doctor-disponibilites-form">
+          <div class="doctor-disponibilites-field">
+            <label>Jour</label>
+            <select formControlName="jour_semaine">
+              @for (j of jours; track j.id) {
+                <option [value]="j.id">{{ j.nom }}</option>
+              }
+            </select>
+          </div>
+          <div class="doctor-disponibilites-row">
+            <div class="doctor-disponibilites-field">
+              <label>De</label>
+              <input type="time" formControlName="heure_debut">
+            </div>
+            <div class="doctor-disponibilites-field">
+              <label>À</label>
+              <input type="time" formControlName="heure_fin">
+            </div>
+          </div>
+          <div class="doctor-disponibilites-field">
+            <label>Durée (min)</label>
+            <input type="number" formControlName="duree_consultation_min" min="15" step="15">
+          </div>
+          <button type="submit" class="doctor-disponibilites-btn-primary">Ajouter</button>
+        </form>
+      </div>
+
+      <div class="doctor-disponibilites-card doctor-disponibilites-list-card">
+        <h3>Ma semaine type</h3>
+        @if (isLoading()) {
+          <p class="doctor-disponibilites-state">Chargement...</p>
+        } @else if (horaires().length === 0) {
+          <p class="doctor-disponibilites-empty">Aucune disponibilité configurée.</p>
+        } @else {
+          <ul class="doctor-disponibilites-list">
+            @for (h of horaires(); track h.id) {
+              <li class="doctor-disponibilites-item">
+                <div class="doctor-disponibilites-item-text">
+                  <strong>{{ jours[h.jour_semaine - 1].nom }}</strong>
+                  <span>{{ h.heure_debut }} - {{ h.heure_fin }} ({{ h.duree_consultation_min }} min)</span>
+                </div>
+                <button class="doctor-disponibilites-btn-delete" (click)="supprimer(h.id)">Suppr.</button>
+              </li>
+            }
+          </ul>
+        }
+      </div>
+    </div>
+  </div>
+</section>
