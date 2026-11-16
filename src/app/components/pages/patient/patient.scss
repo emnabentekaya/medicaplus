@@ -1,20 +1,18 @@
-
 @use '../../../variables' as colors;
 
 .patient-layout {
   display: flex;
-  min-height: 100vh;
-  background: colors.$light-blue-soft;
+  min-height: 100dvh;
+  background: colors.$bg;
 }
 
 /* Sidebar */
 
 .sidebar {
   width: 260px;
-  min-height: 100vh;
-  background: colors.$white;
-  border-right: 1px solid colors.$border;
-  padding: 25px 18px;
+  min-height: 100dvh;
+  background: colors.$extra-dark-blue;
+  padding: 1.75rem 1.5rem;
   display: flex;
   flex-direction: column;
   flex-shrink: 0;
@@ -22,104 +20,103 @@
 }
 
 .logo {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 12px;
-  font-size: 21px;
-  font-weight: 700;
-  color: colors.$dark-blue;
-  margin-bottom: 35px;
+  gap: 0.6rem;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #fff;
 }
 
 .logo-icon {
-  background: colors.$dark-blue;
-  color: colors.$white;
-  padding: 9px;
-  border-radius: 10px;
-}
-
-.user-info {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 12px;
-  padding: 15px 10px;
-  background: colors.$light-blue-soft;
-  border-radius: 12px;
-  margin-bottom: 30px;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  background: colors.$dark-blue;
+  color: #fff;
+  border-radius: 8px;
 }
 
-.avatar, .user-avatar {
-  width: 40px;
-  height: 40px;
+.patient-label {
+  margin-top: 2.5rem;
+  font-size: 0.78rem;
+  color: #8fa89f;
+  font-weight: 600;
+}
+
+.user-avatar {
+  width: 2.5rem;
+  height: 2.5rem;
   border-radius: 50%;
   background: colors.$dark-blue;
-  color: colors.$white;
+  color: #fff;
   display: flex;
   align-items: center;
   justify-content: center;
   font-weight: 700;
-}
-
-.user-info h3 {
-  font-size: 13px;
-  margin: 0 0 5px;
-  color: colors.$extra-dark-blue;
-}
-
-.user-info span {
-  font-size: 12px;
-  color: colors.$dark-blue-soft;
+  flex-shrink: 0;
 }
 
 .menu-title {
-  font-size: 11px;
-  font-weight: 700;
-  color: colors.$dark-blue-soft;
-  margin: 20px 10px 12px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #8fa89f;
+  margin: 1.25rem 0.5rem 0.75rem;
 }
 
 .navigation {
+  margin-top: 1rem;
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: 0.25rem;
 }
 
 .navigation a {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 13px 12px;
-  border-radius: 9px;
-  color: colors.$dark-blue-soft;
-  text-decoration: none;
-  font-size: 14px;
-  transition: 0.2s;
+  gap: 0.75rem;
+  padding: 0.7rem 0.75rem;
+  border-radius: var(--radius-sm);
+  color: #cfe3dc;
+  font-size: 0.92rem;
+  font-weight: 600;
+  transition: background 0.2s ease, color 0.2s ease;
 }
 
 .navigation a span {
-  font-size: 19px;
+  font-size: 1.1rem;
 }
 
-.navigation a:hover,
+.navigation a:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
 .navigation a.active {
-  background: colors.$light-blue-soft;
-  color: colors.$dark-blue;
-  font-weight: 600;
+  background: colors.$dark-blue;
+  color: #fff;
 }
 
 .logout-btn {
   margin-top: auto;
-  padding: 13px;
+  padding: 0.5rem 0;
   border: none;
   background: transparent;
-  color: #d9534f;
+  color: #8fa89f;
   text-align: left;
   cursor: pointer;
-  font-size: 14px;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.logout-btn:hover {
+  color: #fff;
 }
 
 .logout-btn span {
-  margin-right: 10px;
+  margin-right: 0.6rem;
 }
 
 /* Contenu principal */
@@ -130,50 +127,51 @@
 }
 
 .topbar {
-  min-height: 85px;
+  min-height: 72px;
   background: colors.$white;
   border-bottom: 1px solid colors.$border;
-  padding: 15px 30px;
+  padding: 1rem 1.75rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
 }
 
 .topbar h2 {
-  margin: 0 0 5px;
-  font-size: 19px;
+  margin: 0 0 0.25rem;
+  font-size: 1.1rem;
   color: colors.$extra-dark-blue;
 }
 
 .topbar p {
   margin: 0;
-  font-size: 13px;
-  color: colors.$dark-blue-soft;
+  font-size: 0.85rem;
+  color: colors.$ink-soft;
 }
 
 .topbar-user {
   display: flex;
   align-items: center;
-  gap: 10px;
-  font-size: 13px;
-  color: colors.$dark-blue;
+  gap: 0.6rem;
+  font-size: 0.85rem;
+  color: colors.$extra-dark-blue;
+  font-weight: 600;
 }
 
-.user-avatar {
-  width: 35px;
-  height: 35px;
+.topbar .user-avatar {
+  width: 2.1rem;
+  height: 2.1rem;
 }
 
 .page-content {
-  padding: 30px;
+  padding: 1.875rem;
 }
 
 .menu-toggle {
   display: none;
   border: none;
   background: transparent;
-  font-size: 24px;
-  color: colors.$dark-blue;
+  font-size: 1.4rem;
+  color: colors.$extra-dark-blue;
   cursor: pointer;
 }
 
@@ -183,14 +181,14 @@
 
 /* Responsive */
 
-@media (max-width: 768px) {
+@media (max-width: 760px) {
   .sidebar {
     position: fixed;
     top: 0;
     left: -280px;
     width: 260px;
-    transition: left 0.3s;
-    height: 100vh;
+    height: 100dvh;
+    transition: left 0.3s ease;
   }
 
   .sidebar.open {
@@ -203,8 +201,8 @@
 
   .topbar {
     justify-content: flex-start;
-    gap: 15px;
-    padding: 15px;
+    gap: 1rem;
+    padding: 1rem;
   }
 
   .topbar-user {
@@ -216,14 +214,14 @@
   }
 
   .page-content {
-    padding: 18px;
+    padding: 1.125rem;
   }
 
   .overlay {
     display: block;
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.35);
+    background: rgba(10, 30, 68, 0.45);
     z-index: 5;
   }
 }

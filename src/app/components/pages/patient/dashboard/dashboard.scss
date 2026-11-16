@@ -1,99 +1,99 @@
-
 @use '../../../../variables' as colors;
 
 .welcome {
   background: colors.$dark-blue;
-  color: colors.$white;
-  border-radius: 16px;
-  padding: 30px;
+  color: #fff;
+  border-radius: var(--radius-md);
+  padding: 1.875rem;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 20px;
+  gap: 1.25rem;
 }
 
 .welcome h1 {
-  font-size: 25px;
-  margin: 0 0 12px;
+  font-size: 1.5rem;
+  margin: 0 0 0.6rem;
+  color: #fff;
 }
 
 .welcome p {
   margin: 0;
-  font-size: 14px;
-  opacity: 0.85;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.85);
   line-height: 1.6;
 }
 
 .welcome-icon {
-  font-size: 65px;
+  font-size: 3.5rem;
   opacity: 0.8;
 }
 
 .section-title {
-  margin: 35px 0 20px;
+  margin: 2.25rem 0 1.25rem;
   color: colors.$extra-dark-blue;
-  font-size: 20px;
+  font-size: 1.2rem;
 }
 
 .cards {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 20px;
+  gap: 1.25rem;
 }
 
 .card {
   background: colors.$white;
   border: 1px solid colors.$border;
-  border-radius: 13px;
-  padding: 23px;
-  text-decoration: none;
-  transition: 0.2s;
+  border-left: 3px solid colors.$light-blue;
+  border-radius: var(--radius-sm);
+  padding: 1.4rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 7px 20px rgba(0, 0, 0, 0.06);
+  transform: translateY(-3px);
+  box-shadow: 0 7px 20px rgba(10, 30, 68, 0.08);
 }
 
 .card-icon {
-  width: 45px;
-  height: 45px;
+  width: 2.75rem;
+  height: 2.75rem;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 10px;
+  border-radius: var(--radius-sm);
   background: colors.$light-blue-soft;
-  color: colors.$dark-blue;
-  font-size: 23px;
+  color: colors.$light-blue;
+  font-size: 1.3rem;
 }
 
 .card h3 {
   color: colors.$extra-dark-blue;
-  font-size: 16px;
-  margin: 18px 0 8px;
+  font-size: 1rem;
+  margin: 1.1rem 0 0.5rem;
 }
 
 .card p {
-  color: colors.$dark-blue-soft;
-  font-size: 13px;
-  line-height: 1.6;
-  min-height: 40px;
+  color: colors.$ink-soft;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  min-height: 2.5rem;
 }
 
 .card span {
   display: inline-block;
-  margin-top: 10px;
+  margin-top: 0.6rem;
   color: colors.$dark-blue;
-  font-size: 13px;
+  font-size: 0.85rem;
   font-weight: 600;
 }
 
 .information {
   background: colors.$white;
   border: 1px solid colors.$border;
-  border-radius: 13px;
-  padding: 22px;
-  margin-top: 25px;
+  border-radius: var(--radius-sm);
+  padding: 1.4rem;
+  margin-top: 1.5rem;
 }
 
 .information h3 {
@@ -102,8 +102,8 @@
 }
 
 .information p {
-  color: colors.$dark-blue-soft;
-  font-size: 14px;
+  color: colors.$ink-soft;
+  font-size: 0.9rem;
   line-height: 1.6;
 }
 
@@ -113,14 +113,14 @@
   }
 
   .welcome {
-    padding: 22px;
+    padding: 1.4rem;
   }
 
   .welcome h1 {
-    font-size: 20px;
+    font-size: 1.2rem;
   }
 
   .welcome-icon {
-    font-size: 40px;
+    font-size: 2.5rem;
   }
 }
