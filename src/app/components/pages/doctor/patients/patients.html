@@ -1,24 +1,34 @@
+
 <section class="doctor-patients section">
   <div class="container">
+
+    <!-- En-tête -->
     <header class="doctor-patients-header">
       <h1>Mes patients</h1>
       <p>Les patients ayant au moins un rendez-vous dans votre planning.</p>
     </header>
 
+    <!-- Statistiques -->
     <div class="doctor-patients-stats">
+
       <article class="doctor-stat-card">
         <span>Patients suivis</span>
         <strong>{{ totalPatients() }}</strong>
       </article>
+
       <article class="doctor-stat-card">
         <span>Avec un prochain rendez-vous</span>
         <strong>{{ withUpcomingCount() }}</strong>
       </article>
+
     </div>
 
+    <!-- Liste des patients -->
     <div class="doctor-patients-card">
+
       <div class="doctor-patients-card-heading">
         <h2>Patients associés à vos rendez-vous</h2>
+
         <input
           type="search"
           placeholder="Rechercher un patient"
@@ -29,8 +39,11 @@
       </div>
 
       @if (filteredPatients().length > 0) {
+
         <div class="doctor-patients-table-wrapper">
+
           <table class="doctor-patients-table">
+
             <thead>
               <tr>
                 <th>Patient</th>
@@ -39,28 +52,83 @@
                 <th>Prochain rendez-vous</th>
               </tr>
             </thead>
+
             <tbody>
+
               @for (patient of filteredPatients(); track patient.id) {
+
                 <tr>
-                  <td><a [routerLink]="['/medecin/patients', patient.id]" class="doctor-patients-link">{{ patient.prenom | titlecase }} {{ patient.nom | uppercase }}</a></td>
+
+                  <!-- Photo et nom du patient -->
                   <td>
-                    <span class="doctor-patients-contact">{{ patient.email }}</span>
-                    <span class="doctor-patients-contact">{{ patient.telephone }}</span>
+                    <div class="doctor-patient-identity">
+
+                      @if (patient.image_url) {
+                        <img
+                          class="doctor-patient-avatar"
+                          [src]="patient.image_url"
+                          [alt]="'Photo de ' + patient.prenom + ' ' + patient.nom"
+                          (error)="$any($event.target).style.display = 'none'"
+                        />
+                      } @else {
+                        <div class="doctor-patient-avatar doctor-patient-avatar-fallback">
+                          {{ patient.prenom.charAt(0) }}{{ patient.nom.charAt(0) }}
+                        </div>
+                      }
+
+                      <a
+                        [routerLink]="['/medecin/patients', patient.id]"
+                        class="doctor-patients-link"
+                      >
+                        {{ patient.prenom | titlecase }}
+                        {{ patient.nom | uppercase }}
+                      </a>
+
+                    </div>
                   </td>
-                  <td>{{ patient.nombreRendezVous }}</td>
+
+                  <!-- Coordonnées -->
+                  <td>
+                    <span class="doctor-patients-contact">
+                      {{ patient.email }}
+                    </span>
+
+                    <span class="doctor-patients-contact">
+                      {{ patient.telephone }}
+                    </span>
+                  </td>
+
+                  <!-- Nombre de rendez-vous -->
+                  <td>
+                    {{ patient.nombreRendezVous }}
+                  </td>
+
+                  <!-- Prochain rendez-vous -->
                   <td>
                     <span [class.muted]="!patient.prochainRendezVous">
                       {{ patient.prochainRendezVous ?? 'Aucun rendez-vous prévu' }}
                     </span>
                   </td>
+
                 </tr>
+
               }
+
             </tbody>
+
           </table>
+
         </div>
+
       } @else {
-        <p class="doctor-patients-empty">Aucun patient trouvé.</p>
+
+        <p class="doctor-patients-empty">
+          Aucun patient trouvé.
+        </p>
+
       }
+
     </div>
+
   </div>
 </section>
