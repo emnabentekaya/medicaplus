@@ -1,4 +1,5 @@
 
+import { TitleCasePipe, UpperCasePipe } from '@angular/common';
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { RendezVousPatient, RendezVousService } from '../../../../services/rendez-vous.service';
@@ -6,7 +7,7 @@ import { RendezVousPatient, RendezVousService } from '../../../../services/rende
 @Component({
   selector: 'app-patient-dashboard',
   standalone: true,
-  imports: [RouterLink],
+  imports: [RouterLink, TitleCasePipe, UpperCasePipe],
   templateUrl: './dashboard.html',
   styleUrl: './dashboard.scss'
 })

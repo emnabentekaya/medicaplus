@@ -20,6 +20,10 @@ import { roleGuard } from './guards/role.guard';
 import { PatientDashboard } from './components/pages/patient/dashboard/dashboard';
 import { Patient } from './components/pages/patient/patient';
 import { DoctorDisponibilites } from './components/pages/doctor/disponibilites/disponibilites';
+import { DoctorProfil } from './components/pages/doctor/profil/profil';
+import { DoctorPatientDossier } from './components/pages/doctor/patient-dossier/patient-dossier';
+import { MesMedecins } from './components/pages/patient/mes-medecins/mes-medecins';
+import { PatientHistorique } from './components/pages/patient/historique/historique';
 
 export const routes: Routes = [
   {
@@ -55,7 +59,9 @@ export const routes: Routes = [
       { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
       { path: 'dashboard', component: DoctorDashboard },
       { path: 'patients', component: DoctorPatients },
+      { path: 'patients/:id', component: DoctorPatientDossier },
       { path: 'disponibilites', component: DoctorDisponibilites },
+      { path: 'profil', component: DoctorProfil },
     ],
   },
   {
@@ -79,14 +85,17 @@ export const routes: Routes = [
       },
       {
         path: 'consultations',
-        component: PatientPages,
-        data: { page: 'consultations' }
+        component: MesMedecins
       },
       {
-        path: 'resultats',
-        component: PatientPages,
-        data: { page: 'resultats' }
+        path: 'historique/:medecinId',
+        component: PatientHistorique
       },
+      // {
+      //   path: 'resultats',
+      //   component: PatientPages,
+      //   data: { page: 'resultats' }
+      // },
       {
         path: 'profil',
         component: PatientPages,

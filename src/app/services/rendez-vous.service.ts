@@ -25,7 +25,15 @@ export interface RendezVous {
   heure_debut: string;
   heure_fin: string;
   statut?: 'confirme' | 'annule' | 'termine';
+  feedback?: string | null;
   created_at?: string;
+}
+
+export interface MedecinVu {
+  id: string;
+  firstName: string;
+  lastName: string;
+  specialty: string;
 }
 
 export interface ProfileRendezVous {
@@ -171,6 +179,84 @@ export class RendezVousService {
     return (data || [])
       .filter((rdv: any) => this.isConfirmedStatus(rdv.statut))
       .filter((rdv) => this.isRendezVousUpcoming(rdv as RendezVous)) as RendezVousMedecin[];
+  }
+
+  async getHistoriqueAvecPatient(patientId: string): Promise<RendezVousMedecin[]> {
+    const { data: { user } } = await this.supabase.client.auth.getUser();
+    if (!user) return [];
+
+    const { data, error } = await this.supabase.client
+      .from('rendez_vous')
+      .select('*, patient:profiles!rendez_vous_patient_id_fkey(id, firstName, lastName)')
+      .eq('medecin_id', user.id)
+      .eq('patient_id', patientId)
+      .order('date_rdv', { ascending: false })
+      .order('heure_debut', { ascending: false });
+
+    if (error) throw error;
+    return (data || []) as RendezVousMedecin[];
+  }
+
+  async enregistrerFeedback(id: string, feedback: string): Promise<void> {
+    const { data: { user } } = await this.supabase.client.auth.getUser();
+    if (!user) throw new Error('Non connecté');
+
+    const { data, error } = await this.supabase.client
+      .from('rendez_vous')
+      .update({ feedback })
+      .eq('id', id)
+      .eq('medecin_id', user.id)
+      .select('id')
+      .maybeSingle();
+
+    if (error) throw error;
+    if (!data) {
+      throw new Error('Aucun rendez-vous mis à jour. Vérifiez que ce rendez-vous vous appartient.');
+    }
+  }
+
+  async getMesMedecins(): Promise<MedecinVu[]> {
+    const { data: { user } } = await this.supabase.client.auth.getUser();
+    if (!user) return [];
+
+    const { data, error } = await this.supabase.client
+      .from('rendez_vous')
+      .select('medecin:doctors!rendez_vous_medecin_id_fkey(id, specialty, profil:profiles!doctors_id_fkey(id, firstName, lastName))')
+      .eq('patient_id', user.id);
+
+    if (error) throw error;
+
+    const medecins = new Map<string, MedecinVu>();
+    for (const rdv of (data || []) as any[]) {
+      const medecin = rdv.medecin;
+      const profil = medecin?.profil;
+      if (!medecin || !profil || medecins.has(medecin.id)) continue;
+
+      medecins.set(medecin.id, {
+        id: medecin.id,
+        firstName: profil.firstName ?? '',
+        lastName: profil.lastName ?? '',
+        specialty: medecin.specialty ?? '',
+      });
+    }
+
+    return Array.from(medecins.values());
+  }
+
+  async getHistoriqueAvecMedecin(medecinId: string): Promise<RendezVousPatient[]> {
+    const { data: { user } } = await this.supabase.client.auth.getUser();
+    if (!user) return [];
+
+    const { data, error } = await this.supabase.client
+      .from('rendez_vous')
+      .select('*, medecin:doctors!rendez_vous_medecin_id_fkey(id, profil:profiles!doctors_id_fkey(id, firstName, lastName))')
+      .eq('patient_id', user.id)
+      .eq('medecin_id', medecinId)
+      .order('date_rdv', { ascending: false })
+      .order('heure_debut', { ascending: false });
+
+    if (error) throw error;
+    return (data || []) as RendezVousPatient[];
   }
 
   async annulerRendezVous(id: string): Promise<void> {

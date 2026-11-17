@@ -1,0 +1,41 @@
+<section class="doctor-profil section">
+  <div class="container">
+    <header class="doctor-profil-header">
+      <h1>Mon profil</h1>
+      <p>Vos informations personnelles et professionnelles.</p>
+    </header>
+
+    @if (isLoading()) {
+      <p class="loading-state">Chargement du profil...</p>
+    } @else if (profil(); as p) {
+      <div class="profile-card">
+        <div class="profile-field">
+          <span>Prénom</span>
+          <strong>{{ p.firstName | titlecase }}</strong>
+        </div>
+        <div class="profile-field">
+          <span>Nom</span>
+          <strong>{{ p.lastName | uppercase }}</strong>
+        </div>
+        <div class="profile-field">
+          <span>Email</span>
+          <strong>{{ p.email }}</strong>
+        </div>
+        <div class="profile-field">
+          <span>Téléphone</span>
+          <strong>{{ p.phoneNumber }}</strong>
+        </div>
+        <div class="profile-field">
+          <span>Spécialité</span>
+          <strong>{{ p.doctors?.specialty }}</strong>
+        </div>
+        <div class="profile-field">
+          <span>Numéro d'ordre</span>
+          <strong>{{ p.doctors?.professionalId }}</strong>
+        </div>
+      </div>
+    } @else {
+      <p class="empty-state-text">Impossible de charger votre profil pour le moment.</p>
+    }
+  </div>
+</section>

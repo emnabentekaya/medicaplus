@@ -45,7 +45,16 @@ import { ActivatedRoute } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { SupabaseService } from '../../../../services/supabase.service';
+import { PatientService } from '../../../../services/patient.service';
 import { RendezVousService, Creneau, JourDisponibilite } from '../../../../services/rendez-vous.service';
+
+interface MonProfil {
+  firstName: string | null;
+  lastName: string | null;
+  email: string | null;
+  phoneNumber: string | null;
+}
+
 interface DoctorProfileRow {
   id: string;
   firstName: string | null;
@@ -72,9 +81,13 @@ export class PatientPages implements OnInit {
   private readonly route = inject(ActivatedRoute);
   private readonly supabase = inject(SupabaseService);
   private readonly rdvService = inject(RendezVousService);
+  private readonly patientService = inject(PatientService);
   readonly today = this.toLocalDateKey(new Date());
 
   page = signal('');
+
+  profil = signal<MonProfil | null>(null);
+  isProfilLoading = signal(false);
 
   medecins = signal<DoctorOption[]>([]);
   medecinSelectionne = signal<string>('');
@@ -105,6 +118,22 @@ export class PatientPages implements OnInit {
   ngOnInit() {
     if (this.page() === 'rendez-vous') {
       this.chargerMedecins();
+    }
+    if (this.page() === 'profil') {
+      this.chargerProfil();
+    }
+  }
+
+  async chargerProfil() {
+    this.isProfilLoading.set(true);
+    try {
+      const data = await this.patientService.getMyProfile();
+      this.profil.set(data as MonProfil);
+    } catch (error) {
+      console.error('Erreur lors du chargement du profil', error);
+      this.profil.set(null);
+    } finally {
+      this.isProfilLoading.set(false);
     }
   }
 

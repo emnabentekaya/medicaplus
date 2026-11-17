@@ -1,0 +1,80 @@
+<section class="doctor-dossier section">
+  <div class="container">
+    <a routerLink="/medecin/patients" class="back-link">← Retour à mes patients</a>
+
+    @if (isLoading()) {
+      <p class="loading-state">Chargement du dossier...</p>
+    } @else {
+      @if (patient(); as p) {
+        <header class="doctor-dossier-header">
+          <h1>{{ p.prenom | titlecase }} {{ p.nom | uppercase }}</h1>
+          <p>Dossier patient</p>
+        </header>
+
+        <div class="patient-info-card">
+          <div class="profile-field">
+            <span>Email</span>
+            <strong>{{ p.email }}</strong>
+          </div>
+          <div class="profile-field">
+            <span>Téléphone</span>
+            <strong>{{ p.telephone }}</strong>
+          </div>
+        </div>
+      } @else {
+        <p class="empty-state-text">Patient introuvable.</p>
+      }
+
+      <h2 class="section-title">Historique des rendez-vous</h2>
+
+      @if (rendezVous().length === 0) {
+        <p class="empty-state-text">Aucun rendez-vous avec ce patient.</p>
+      } @else {
+        <div class="dossier-list">
+          @for (rdv of rendezVous(); track rdv.id) {
+            <article class="dossier-item">
+              <div class="dossier-item-header">
+                <div>
+                  <strong>{{ formatDate(rdv.date_rdv) }}</strong>
+                  <span>{{ formatTime(rdv.heure_debut) }} - {{ formatTime(rdv.heure_fin) }}</span>
+                </div>
+                <span class="status-badge" [class]="rdv.statut">{{ rdv.statut }}</span>
+              </div>
+
+              @if (isPast(rdv) && rdv.statut !== 'annule') {
+                <div class="feedback-section">
+                  @if (editingId() === rdv.id) {
+                    <label [for]="'feedback-' + rdv.id">Feedback de consultation</label>
+                    <textarea
+                      [id]="'feedback-' + rdv.id"
+                      rows="3"
+                      placeholder="Notes sur cette consultation..."
+                      [value]="feedbackDrafts()[rdv.id]"
+                      (input)="updateDraft(rdv.id, $any($event.target).value)"
+                    ></textarea>
+                    <div class="feedback-actions">
+                      <button type="button" (click)="enregistrer(rdv.id)" [disabled]="savingId() === rdv.id">
+                        {{ savingId() === rdv.id ? 'Enregistrement...' : 'Enregistrer' }}
+                      </button>
+                      <button type="button" class="feedback-cancel" (click)="cancelEdit()">Annuler</button>
+                    </div>
+                  } @else if (rdv.feedback) {
+                    @if (savedId() === rdv.id) {
+                      <p class="feedback-saved-message">✓ Feedback enregistré</p>
+                    }
+                    <span class="feedback-label">Feedback de consultation</span>
+                    <p class="feedback-text">{{ rdv.feedback }}</p>
+                    <button type="button" class="feedback-edit-btn" (click)="startEdit(rdv.id ?? '')">Modifier</button>
+                  } @else {
+                    <p class="feedback-empty">Aucun feedback enregistré pour cette consultation.</p>
+                    <button type="button" class="feedback-edit-btn" (click)="startEdit(rdv.id ?? '')">Ajouter un feedback</button>
+                  }
+                </div>
+              }
+            </article>
+          }
+        </div>
+      }
+    }
+  </div>
+</section>

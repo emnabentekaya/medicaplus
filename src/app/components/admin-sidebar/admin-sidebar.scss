@@ -1,5 +1,9 @@
 @use '../../variables' as colors;
 
+:host {
+  display: flex;
+}
+
 .admin-sidebar {
   display: flex;
   flex-direction: column;
@@ -86,6 +90,13 @@
     align-items: center;
     gap: 1.5rem;
     padding: 1rem 1.25rem;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+
+    .admin-sidebar-brand,
+    .admin-sidebar-logout {
+      flex-shrink: 0;
+    }
 
     .admin-sidebar-label {
       display: none;
@@ -93,7 +104,12 @@
 
     .admin-sidebar-nav {
       flex-direction: row;
+      flex-shrink: 0;
       margin-top: 0;
+
+      a {
+        white-space: nowrap;
+      }
     }
 
     .admin-sidebar-logout {

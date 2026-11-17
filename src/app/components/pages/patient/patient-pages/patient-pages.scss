@@ -19,6 +19,46 @@
   font-size: 0.9rem;
 }
 
+.loading-state {
+  color: colors.$ink-soft;
+  font-size: 0.9rem;
+}
+
+.profile-card {
+  background: colors.$white;
+  border: 1px solid colors.$border;
+  border-radius: var(--radius-sm);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  max-width: 28rem;
+}
+
+.profile-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding-bottom: 1.1rem;
+  border-bottom: 1px solid colors.$border;
+}
+
+.profile-field:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.profile-field span {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: colors.$ink-soft;
+}
+
+.profile-field strong {
+  color: colors.$extra-dark-blue;
+  font-size: 0.98rem;
+}
+
 .empty-state {
   background: colors.$white;
   border: 1px dashed colors.$border;

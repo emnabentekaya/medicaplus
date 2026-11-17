@@ -100,6 +100,15 @@
   }
 }
 
+.doctor-patients-link {
+  color: colors.$dark-blue;
+  font-weight: 600;
+}
+
+.doctor-patients-link:hover {
+  text-decoration: underline;
+}
+
 .doctor-patients-contact {
   display: block;
   font-size: 0.85rem;

@@ -110,8 +110,7 @@
 }
 
 .doctor-next-appointment-patient > span,
-.doctor-next-appointment-patient small,
-.doctor-next-appointment > span:last-child {
+.doctor-next-appointment-patient small {
   color: colors.$ink-soft;
   font-size: 0.88rem;
 }
