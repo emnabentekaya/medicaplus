@@ -1,8 +1,7 @@
 
-import { Injectable } from '@angular/core';
-import { Observable, of } from 'rxjs';
+import { Injectable, inject } from '@angular/core';
+import { Observable, from } from 'rxjs';
 import { Patient } from '../models/patient.model';
-import { PATIENTS_MOCK } from '../data/mock-data/patients.mock';
 import { SupabaseService } from './supabase.service';
 
 @Injectable({
@@ -10,11 +9,11 @@ import { SupabaseService } from './supabase.service';
 })
 export class PatientService {
 
-  constructor(private supabase: SupabaseService) {}
+  private readonly supabase = inject(SupabaseService);
 
-  // Récupérer les patients fictifs (temporaire)
+  // Récupérer les patients du médecin connecté, à partir de ses rendez-vous
   getPatients(): Observable<Patient[]> {
-    return of(PATIENTS_MOCK);
+    return from(this.loadPatients());
   }
 
   // Récupérer le profil du patient connecté
@@ -38,5 +37,54 @@ export class PatientService {
     }
 
     return data;
+  }
+
+  private async loadPatients(): Promise<Patient[]> {
+    const { data: { user } } = await this.supabase.client.auth.getUser();
+    if (!user) {
+      return [];
+    }
+
+    const { data, error } = await this.supabase.client
+      .from('rendez_vous')
+      .select('date_rdv, statut, patient:profiles!rendez_vous_patient_id_fkey(id, firstName, lastName, email, phoneNumber)')
+      .eq('medecin_id', user.id);
+
+    if (error || !data) {
+      return [];
+    }
+
+    const today = new Date().toISOString().slice(0, 10);
+    const patients = new Map<string, Patient>();
+
+    for (const rdv of data as any[]) {
+      const profil = rdv.patient;
+      if (!profil) {
+        continue;
+      }
+
+      const estAVenir = rdv.statut === 'confirme' && rdv.date_rdv >= today;
+      const existant = patients.get(profil.id);
+
+      if (existant) {
+        existant.nombreRendezVous += 1;
+        if (estAVenir && (!existant.prochainRendezVous || rdv.date_rdv < existant.prochainRendezVous)) {
+          existant.prochainRendezVous = rdv.date_rdv;
+        }
+        continue;
+      }
+
+      patients.set(profil.id, {
+        id: profil.id,
+        prenom: profil.firstName ?? '',
+        nom: profil.lastName ?? '',
+        email: profil.email ?? '',
+        telephone: profil.phoneNumber ?? '',
+        nombreRendezVous: 1,
+        prochainRendezVous: estAVenir ? rdv.date_rdv : null,
+      });
+    }
+
+    return Array.from(patients.values());
   }
 }

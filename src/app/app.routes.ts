@@ -20,6 +20,7 @@ import { roleGuard } from './guards/role.guard';
 import { PatientDashboard } from './components/pages/patient/dashboard/dashboard';
 import { Patient } from './components/pages/patient/patient';
 import { DoctorDisponibilites } from './components/pages/doctor/disponibilites/disponibilites';
+import { DoctorProfil } from './components/pages/doctor/profil/profil';
 
 export const routes: Routes = [
   {
@@ -56,6 +57,7 @@ export const routes: Routes = [
       { path: 'dashboard', component: DoctorDashboard },
       { path: 'patients', component: DoctorPatients },
       { path: 'disponibilites', component: DoctorDisponibilites },
+      { path: 'profil', component: DoctorProfil },
     ],
   },
   {

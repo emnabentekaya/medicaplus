@@ -142,10 +142,12 @@
   color: colors.$extra-dark-blue;
 }
 
-.topbar p {
+.topbar  {
+  p{
   margin: 0;
   font-size: 0.85rem;
   color: colors.$ink-soft;
+}
 }
 
 .topbar-user {
