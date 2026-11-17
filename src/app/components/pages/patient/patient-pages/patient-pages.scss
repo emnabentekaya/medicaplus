@@ -107,6 +107,11 @@
     grid-template-columns: minmax(220px, 1.2fr) minmax(220px, 1fr) minmax(220px, 1fr);
     gap: 1rem;
     margin-bottom: 2rem;
+    @media (max-width: 750px) {
+      display: flex;
+      flex-direction: column;
+
+    }
 
     .form-group {
       display: flex;
@@ -154,6 +159,7 @@
     flex-wrap: wrap;
     gap: 0.75rem;
 
+
     .day-pill {
       min-width: 108px;
       border: 1px solid colors.$border;
@@ -167,6 +173,9 @@
       color: colors.$ink-soft;
       cursor: pointer;
       transition: all 0.2s ease;
+      @media (max-width: 750px) {
+        min-width: 0;
+      }
 
       &.active {
         background: colors.$light-blue-soft;

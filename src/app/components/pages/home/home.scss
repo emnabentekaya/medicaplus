@@ -177,6 +177,10 @@
     gap: 5.5rem;
     margin-top: 3rem;
     list-style: none;
+    @media (max-width: 760px) {
+      padding-left: 0;
+    }
+
   }
 
   .journey-step {

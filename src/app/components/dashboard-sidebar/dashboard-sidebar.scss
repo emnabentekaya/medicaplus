@@ -1,0 +1,122 @@
+@use '../../variables' as colors;
+
+:host {
+  display: flex;
+}
+
+.dashboard-sidebar {
+  display: flex;
+  flex-direction: column;
+  width: 260px;
+  flex-shrink: 0;
+  min-height: 100dvh;
+  background: colors.$extra-dark-blue;
+  color: #cfe3dc;
+  padding: 1.75rem 1.5rem;
+}
+
+.dashboard-sidebar-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #fff;
+}
+
+.dashboard-sidebar-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: colors.$dark-blue;
+  color: #fff;
+}
+
+.dashboard-sidebar-label {
+  margin-top: 2.5rem;
+  font-size: 0.78rem;
+  color: #8fa89f;
+  font-weight: 600;
+}
+
+.dashboard-sidebar-nav {
+  margin-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+
+  ::ng-deep .menu-title {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: #8fa89f;
+    margin: 1.25rem 0.5rem 0.75rem;
+  }
+
+  ::ng-deep a {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.7rem 0.75rem;
+    border-radius: var(--radius-sm);
+    color: #cfe3dc;
+    font-size: 0.92rem;
+    font-weight: 600;
+    transition: background 0.2s ease, color 0.2s ease;
+
+    span {
+      font-size: 1.1rem;
+    }
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    &.active,
+    &.is-active {
+      background: colors.$dark-blue;
+      color: #fff;
+    }
+  }
+}
+
+.dashboard-sidebar-logout {
+  margin-top: auto;
+  align-self: flex-start;
+  background: transparent;
+  border: none;
+  color: #8fa89f;
+  text-align: left;
+  cursor: pointer;
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 0.5rem 0;
+
+  span {
+    margin-right: 0.6rem;
+  }
+
+  &:hover {
+    color: #fff;
+  }
+}
+
+@media (max-width: 760px) {
+  .dashboard-sidebar {
+    position: fixed;
+    top: 0;
+    left: -280px;
+    width: 260px;
+    height: 100dvh;
+    min-height: 0;
+    transition: left 0.3s ease;
+    z-index: 10;
+
+    &.open {
+      left: 0;
+    }
+  }
+}
