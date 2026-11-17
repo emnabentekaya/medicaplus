@@ -10,23 +10,34 @@
 
     @case ('rendez-vous') {
       <div class="booking-container">
+
         @if (messageSucces()) {
           <div class="alert-success">{{ messageSucces() }}</div>
         }
 
         <div class="booking-filters">
+
           <div class="form-group search-group">
             <label>Rechercher un médecin</label>
-            <input type="text" placeholder="Nom ou spécialité" [ngModel]="medecinRecherche()" (ngModelChange)="medecinRecherche.set($event)">
+            <input
+              type="text"
+              placeholder="Nom ou spécialité"
+              [ngModel]="medecinRecherche()"
+              (ngModelChange)="medecinRecherche.set($event)">
           </div>
 
           <div class="form-group">
             <label>Choisir un médecin</label>
-            <select [ngModel]="medecinSelectionne()" (ngModelChange)="medecinSelectionne.set($event); chercherCreneaux()">
+            <select
+              [ngModel]="medecinSelectionne()"
+              (ngModelChange)="medecinSelectionne.set($event); chercherCreneaux()">
+
               <option value="">-- Sélectionnez --</option>
+
               @for (m of filteredMedecins(); track m.id) {
                 <option [value]="m.id">
-                  Dr. {{ m.firstName | titlecase }} {{ m.lastName | uppercase }} - {{ m.specialty }}
+                  Dr. {{ m.firstName | titlecase }}
+                  {{ m.lastName | uppercase }} - {{ m.specialty }}
                 </option>
               }
             </select>
@@ -34,50 +45,93 @@
 
           <div class="form-group">
             <label>Date souhaitée</label>
-            <input type="date" [min]="today" [ngModel]="dateSelectionnee()" (ngModelChange)="dateSelectionnee.set($event); chercherCreneaux()">
+            <input
+              type="date"
+              [min]="today"
+              [ngModel]="dateSelectionnee()"
+              (ngModelChange)="dateSelectionnee.set($event); chercherCreneaux()">
           </div>
+
         </div>
 
         @if (medecinSelectionne() && dateSelectionnee()) {
+
           <div class="creneaux-section">
+
             <div class="section-header">
-              <h3>Créneaux pour le {{ dateSelectionnee() | date:'EEEE d MMMM y' : '':'fr' }}</h3>
+              <h3>
+                Créneaux pour le
+                {{ dateSelectionnee() | date:'EEEE d MMMM y' : '':'fr' }}
+              </h3>
             </div>
 
             @if (isSearching()) {
-              <p class="loading-state">Recherche des disponibilités...</p>
+              <p class="loading-state">
+                Recherche des disponibilités...
+              </p>
             } @else if (planningSemaine().length === 0) {
-              <p class="empty-state">Aucun planning disponible pour ce médecin.</p>
+              <p class="empty-state">
+                Aucun planning disponible pour ce médecin.
+              </p>
             } @else {
+
               <div class="week-overview">
+
                 @for (jour of planningSemaine(); track jour.date) {
-                  <button type="button" class="day-pill" [class.active]="jour.date === dateSelectionnee()" (click)="dateSelectionnee.set(jour.date); chercherCreneaux()">
+                  <button
+                    type="button"
+                    class="day-pill"
+                    [class.active]="jour.date === dateSelectionnee()"
+                    (click)="dateSelectionnee.set(jour.date); chercherCreneaux()">
+
                     <span>{{ jour.libelle.split(' ')[0] }}</span>
                     <strong>{{ jour.date.slice(8, 10) }}</strong>
-                    <small>{{ jour.disponible ? 'Disponible' : 'Indisponible' }}</small>
+                    <small>
+                      {{ jour.disponible ? 'Disponible' : 'Indisponible' }}
+                    </small>
+
                   </button>
                 }
+
               </div>
 
               <div class="schedule-panel">
+
                 @if (creneauxDisponibles().length === 0) {
+
                   <div class="empty-slot-state">
                     <h4>Pas de créneau disponible</h4>
-                    <p>Ce médecin n’a pas de consultation libre pour cette date. Essayez un autre jour ou une autre date.</p>
+                    <p>
+                      Ce médecin n’a pas de consultation libre pour cette date.
+                      Essayez un autre jour ou une autre date.
+                    </p>
                   </div>
+
                 } @else {
+
                   <div class="creneaux-grid">
+
                     @for (c of creneauxDisponibles(); track c.debut) {
-                      <button class="creneau-btn" (click)="reserver(c)">
+                      <button
+                        type="button"
+                        class="creneau-btn"
+                        (click)="reserver(c)">
                         {{ c.debut }} - {{ c.fin }}
                       </button>
                     }
+
                   </div>
+
                 }
+
               </div>
+
             }
+
           </div>
+
         }
+
       </div>
     }
 
@@ -93,37 +147,251 @@
     }
 
     @case ('profil') {
+
       @if (isProfilLoading()) {
+
         <p class="loading-state">Chargement du profil...</p>
+
       } @else if (profil(); as p) {
+
         <div class="profile-card">
-          <div class="profile-field">
-            <span>Prénom</span>
-            <strong>{{ p.firstName | titlecase }}</strong>
+
+          <!-- PHOTO ET AVATAR -->
+
+          <div class="profile-photo-section">
+
+            <div class="profile-avatar">
+
+              @if (p.image_url) {
+                <img [src]="p.image_url" alt="Photo de profil">
+              } @else {
+                <span>
+                  {{ (p.firstName || 'P').charAt(0).toUpperCase() }}{{ (p.lastName || '').charAt(0).toUpperCase() }}
+                </span>
+              }
+
+            </div>
+
+            <div class="photo-actions">
+
+              <h3>Photo de profil</h3>
+              <p>JPG, PNG ou WEBP (2 Mo maximum)</p>
+
+              <input
+                #photoInput
+                type="file"
+                accept="image/jpeg,image/png,image/webp"
+                hidden
+                (change)="changerPhoto($event)">
+
+              <div class="photo-buttons">
+
+                <button
+                  type="button"
+                  class="btn-secondary"
+                  [disabled]="isUploadingPhoto()"
+                  (click)="ouvrirSelectionPhoto(photoInput)">
+
+                  {{ isUploadingPhoto() ? 'Chargement...' : (p.image_url ? 'Changer la photo' : 'Ajouter une photo') }}
+
+                </button>
+
+                @if (p.image_url) {
+                  <button
+                    type="button"
+                    class="btn-danger"
+                    [disabled]="isUploadingPhoto()"
+                    (click)="supprimerPhoto()">
+                    Supprimer
+                  </button>
+                }
+
+                <button
+                  type="button"
+                  class="btn-secondary"
+                  [disabled]="isUploadingPhoto()"
+                  (click)="showAvatarGallery.update(v => !v)">
+                  Choisir un avatar MédicaPlus
+                </button>
+
+              </div>
+
+            </div>
+
           </div>
-          <div class="profile-field">
-            <span>Nom</span>
-            <strong>{{ p.lastName | uppercase }}</strong>
-          </div>
-          <div class="profile-field">
-            <span>Email</span>
-            <strong>{{ p.email }}</strong>
-          </div>
-          <div class="profile-field">
-            <span>Téléphone</span>
-            <strong>{{ p.phoneNumber }}</strong>
-          </div>
+
+          <!-- GALERIE DES AVATARS -->
+
+          @if (showAvatarGallery()) {
+
+            <div class="avatar-gallery">
+
+              <h3>Choisissez votre avatar</h3>
+
+              <p class="avatar-description">
+                Sélectionnez un avatar pour personnaliser votre profil.
+              </p>
+
+              <div class="avatar-grid">
+
+                @for (seed of avatars; track seed) {
+
+                  <button
+                    type="button"
+                    class="avatar-option"
+                    [class.selected]="p.image_url?.includes('seed=' + seed)"
+                    [disabled]="isUploadingPhoto()"
+                    (click)="choisirAvatar(seed)">
+
+                    <img
+                      [src]="'https://api.dicebear.com/9.x/avataaars/svg?seed=' + seed"
+                      [alt]="'Avatar ' + seed">
+
+                  </button>
+
+                }
+
+              </div>
+
+            </div>
+
+          }
+
+          <div class="profile-divider"></div>
+
+          <!-- MESSAGES -->
+
+          @if (messageProfil()) {
+            <div class="profile-message success">
+              {{ messageProfil() }}
+            </div>
+          }
+
+          @if (erreurProfil()) {
+            <div class="profile-message error">
+              {{ erreurProfil() }}
+            </div>
+          }
+
+          <!-- AFFICHAGE DU PROFIL -->
+
+          @if (!isEditing()) {
+
+            <div class="profile-field">
+              <span>Prénom</span>
+              <strong>{{ p.firstName | titlecase }}</strong>
+            </div>
+
+            <div class="profile-field">
+              <span>Nom</span>
+              <strong>{{ p.lastName | uppercase }}</strong>
+            </div>
+
+            <div class="profile-field">
+              <span>Email</span>
+              <strong>{{ p.email }}</strong>
+            </div>
+
+            <div class="profile-field">
+              <span>Téléphone</span>
+              <strong>{{ p.phoneNumber }}</strong>
+            </div>
+
+            <button
+              type="button"
+              class="btn-primary"
+              (click)="commencerModification()">
+              Modifier mes informations
+            </button>
+
+          } @else {
+
+            <!-- FORMULAIRE DE MODIFICATION -->
+
+            <div class="profile-form">
+
+              <div class="profile-input-group">
+                <label for="firstName">Prénom</label>
+                <input
+                  id="firstName"
+                  type="text"
+                  [ngModel]="editFirstName()"
+                  (ngModelChange)="editFirstName.set($event)"
+                  placeholder="Votre prénom">
+              </div>
+
+              <div class="profile-input-group">
+                <label for="lastName">Nom</label>
+                <input
+                  id="lastName"
+                  type="text"
+                  [ngModel]="editLastName()"
+                  (ngModelChange)="editLastName.set($event)"
+                  placeholder="Votre nom">
+              </div>
+
+              <div class="profile-input-group">
+                <label for="email">Email</label>
+                <input
+                  id="email"
+                  type="email"
+                  [value]="p.email || ''"
+                  disabled>
+                <small>
+                  L'adresse email ne peut pas être modifiée ici.
+                </small>
+              </div>
+
+              <div class="profile-input-group">
+                <label for="phoneNumber">Téléphone</label>
+                <input
+                  id="phoneNumber"
+                  type="tel"
+                  [ngModel]="editPhoneNumber()"
+                  (ngModelChange)="editPhoneNumber.set($event)"
+                  placeholder="Votre numéro de téléphone">
+              </div>
+
+              <div class="profile-form-actions">
+
+                <button
+                  type="button"
+                  class="btn-secondary"
+                  [disabled]="isSaving()"
+                  (click)="annulerModification()">
+                  Annuler
+                </button>
+
+                <button
+                  type="button"
+                  class="btn-primary"
+                  [disabled]="isSaving()"
+                  (click)="enregistrerProfil()">
+                  {{ isSaving() ? 'Enregistrement...' : 'Enregistrer' }}
+                </button>
+
+              </div>
+
+            </div>
+
+          }
+
         </div>
+
       } @else {
+
         <div class="empty-state">
           <div class="empty-icon">◉</div>
           <h3>Informations personnelles</h3>
-          <p>Impossible de charger votre profil pour le moment.</p>
+          <p>
+            Impossible de charger votre profil pour le moment.
+          </p>
         </div>
+
       }
+
     }
 
   }
 
 </div>
-

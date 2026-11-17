@@ -111,4 +111,132 @@ export class PatientService {
 
     return Array.from(patients.values());
   }
+// Modifier les informations du profil du patient
+async updateMyProfile(
+  firstName: string,
+  lastName: string,
+  phoneNumber: string
+) {
+  const { data: { user }, error: authError } =
+    await this.supabase.client.auth.getUser();
+
+  if (authError || !user) {
+    throw new Error('Utilisateur non connecté');
+  }
+
+  const { data, error } = await this.supabase.client
+    .from('profiles')
+    .update({
+      firstName: firstName,
+      lastName: lastName,
+      phoneNumber: phoneNumber
+    })
+    .eq('id', user.id)
+    .eq('role', 'patient')
+    .select()
+    .single();
+
+  if (error) {
+    console.error('Erreur Supabase détaillée :', JSON.stringify(error, null, 2));
+    throw error;
+  }
+
+  return data;
+}
+
+
+
+// Ajouter ou remplacer la photo de profil
+async uploadProfilePhoto(file: File): Promise<string> {
+  const { data: { user }, error: authError } =
+    await this.supabase.client.auth.getUser();
+
+  if (authError || !user) {
+    throw new Error('Utilisateur non connecté');
+  }
+
+  if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
+    throw new Error('Format accepté : JPG, PNG ou WEBP');
+  }
+
+  if (file.size > 2 * 1024 * 1024) {
+    throw new Error('La photo ne doit pas dépasser 2 Mo');
+  }
+
+  const extension = file.name.split('.').pop()?.toLowerCase() || 'jpg';
+  const filePath = `${user.id}/avatar.${extension}`;
+
+  const { error: uploadError } = await this.supabase.client.storage
+    .from('profile-photos')
+    .upload(filePath, file, { upsert: true });
+
+  if (uploadError) throw uploadError;
+
+  const { data } = this.supabase.client.storage
+    .from('profile-photos')
+    .getPublicUrl(filePath);
+
+  const imageUrl = data.publicUrl;
+
+  const { error: updateError } = await this.supabase.client
+    .from('profiles')
+    .update({ image_url: imageUrl })
+    .eq('id', user.id)
+    .eq('role', 'patient');
+
+  if (updateError) throw updateError;
+
+  return imageUrl;
+}
+
+// Supprimer la photo de profil
+async deleteProfilePhoto() {
+  const { data: { user }, error: authError } =
+    await this.supabase.client.auth.getUser();
+
+  if (authError || !user) {
+    throw new Error('Utilisateur non connecté');
+  }
+
+  const { data: files, error: listError } = await this.supabase.client.storage
+    .from('profile-photos')
+    .list(user.id);
+
+  if (listError) throw listError;
+
+  if (files?.length) {
+    const paths = files.map(file => `${user.id}/${file.name}`);
+
+    const { error: deleteError } = await this.supabase.client.storage
+      .from('profile-photos')
+      .remove(paths);
+
+    if (deleteError) throw deleteError;
+  }
+
+  const { error } = await this.supabase.client
+    .from('profiles')
+    .update({ image_url: null })
+    .eq('id', user.id)
+    .eq('role', 'patient');
+
+  if (error) throw error;
+}
+// Choisir un avatar proposé par MedicaPlus
+async selectAvatar(avatarUrl: string) {
+  const { data: { user }, error: authError } =
+    await this.supabase.client.auth.getUser();
+
+  if (authError || !user) {
+    throw new Error('Utilisateur non connecté');
+  }
+
+  const { error } = await this.supabase.client
+    .from('profiles')
+    .update({ image_url: avatarUrl })
+    .eq('id', user.id)
+    .eq('role', 'patient');
+
+  if (error) throw error;
+}
 }
