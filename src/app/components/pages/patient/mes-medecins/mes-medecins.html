@@ -6,14 +6,30 @@
   </div>
 
   @if (isLoading()) {
-    <p class="loading-state">Chargement...</p>
+    <div class="loading-state" role="status">
+      <span class="loading-skeleton"></span>
+      <span class="loading-skeleton"></span>
+      <p>Chargement de vos consultations...</p>
+    </div>
+  } @else if (loadError()) {
+    <div class="empty-state error-state" role="alert">
+      <h2>Vos consultations n’ont pas pu être chargées</h2>
+      <p>Vérifiez votre connexion, puis réessayez.</p>
+      <button type="button" class="retry-button" (click)="retry()">Réessayer</button>
+    </div>
   } @else if (medecins().length === 0) {
     <div class="empty-state">
-      <div class="empty-icon">▤</div>
-      <h3>Aucune consultation</h3>
+      <div class="empty-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <path d="M6 3h9l4 4v14H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"></path>
+          <path d="M14 3v5h5M8 12h8M8 16h8"></path>
+        </svg>
+      </div>
+      <h2>Aucune consultation pour le moment</h2>
       <p>
-        Vous n'avez pas encore eu de rendez-vous avec un médecin.
+        Après votre premier rendez-vous, les médecins consultés et leur historique apparaîtront ici.
       </p>
+      <a routerLink="/patient/rendez-vous">Prendre rendez-vous</a>
     </div>
   } @else {
     <div class="medecins-list">
@@ -23,7 +39,9 @@
             <strong>Dr. {{ m.firstName | titlecase }} {{ m.lastName | uppercase }}</strong>
             <span>{{ m.specialty }}</span>
           </div>
-          <a [routerLink]="['/patient/historique', m.id]">Voir l'historique</a>
+          <a [routerLink]="['/patient/historique', m.id]">
+            Voir l’historique <span aria-hidden="true">→</span>
+          </a>
         </article>
       }
     </div>

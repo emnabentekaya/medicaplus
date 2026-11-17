@@ -1,55 +1,106 @@
 <section class="doctor-disponibilites section">
   <div class="container">
     <header class="doctor-disponibilites-header">
+      <p class="doctor-disponibilites-eyebrow">Organisation du planning</p>
       <h1>Mes disponibilités</h1>
-      <p>Définissez votre semaine type. Les patients verront ces créneaux.</p>
+      <p>Définissez votre semaine type. Les patients verront ces créneaux lors de leur réservation.</p>
     </header>
 
     <div class="doctor-disponibilites-grid">
       <div class="doctor-disponibilites-card doctor-disponibilites-form-card">
-        <h3>Ajouter une plage horaire</h3>
+        <div class="doctor-disponibilites-card-heading">
+          <span class="doctor-disponibilites-card-icon" aria-hidden="true">+</span>
+          <div>
+            <h2>Ajouter une plage horaire</h2>
+            <p>Choisissez un jour et les heures de consultation.</p>
+          </div>
+        </div>
         <form [formGroup]="form" (ngSubmit)="onSubmit()" class="doctor-disponibilites-form">
           <div class="doctor-disponibilites-field">
-            <label>Jour</label>
-            <select formControlName="jour_semaine">
+            <label for="jour-semaine">Jour</label>
+            <select id="jour-semaine" formControlName="jour_semaine">
               @for (j of jours; track j.id) {
-                <option [value]="j.id">{{ j.nom }}</option>
+                <option [ngValue]="j.id">{{ j.nom }}</option>
               }
             </select>
           </div>
           <div class="doctor-disponibilites-row">
             <div class="doctor-disponibilites-field">
-              <label>De</label>
-              <input type="time" formControlName="heure_debut">
+              <label for="heure-debut">De</label>
+              <input id="heure-debut" type="time" formControlName="heure_debut">
             </div>
             <div class="doctor-disponibilites-field">
-              <label>À</label>
-              <input type="time" formControlName="heure_fin">
+              <label for="heure-fin">À</label>
+              <input id="heure-fin" type="time" formControlName="heure_fin">
             </div>
           </div>
           <div class="doctor-disponibilites-field">
-            <label>Durée (min)</label>
-            <input type="number" formControlName="duree_consultation_min" min="15" step="15">
+            <label for="duree-consultation">Durée d’une consultation</label>
+            <div class="doctor-disponibilites-duration">
+              <input id="duree-consultation" type="number" formControlName="duree_consultation_min" min="15" step="15">
+              <span>minutes</span>
+            </div>
           </div>
-          <button type="submit" class="doctor-disponibilites-btn-primary">Ajouter</button>
+          @if (submitError()) {
+            <p class="doctor-disponibilites-message doctor-disponibilites-error" role="alert">{{ submitError() }}</p>
+          }
+          @if (successMessage()) {
+            <p class="doctor-disponibilites-message doctor-disponibilites-success" role="status">{{ successMessage() }}</p>
+          }
+          <button type="submit" class="doctor-disponibilites-btn-primary" [disabled]="isSaving()">
+            {{ isSaving() ? 'Ajout en cours...' : 'Ajouter cette plage' }}
+          </button>
         </form>
       </div>
 
       <div class="doctor-disponibilites-card doctor-disponibilites-list-card">
-        <h3>Ma semaine type</h3>
+        <div class="doctor-disponibilites-card-heading">
+          <span class="doctor-disponibilites-card-icon calendar-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <rect x="3" y="5" width="18" height="16" rx="2"></rect>
+              <path d="M16 3v4M8 3v4M3 10h18"></path>
+            </svg>
+          </span>
+          <div>
+            <h2>Ma semaine type</h2>
+            <p>{{ horaires().length }} plage{{ horaires().length > 1 ? 's' : '' }} configurée{{ horaires().length > 1 ? 's' : '' }}</p>
+          </div>
+        </div>
         @if (isLoading()) {
-          <p class="doctor-disponibilites-state">Chargement...</p>
+          <p class="doctor-disponibilites-state" role="status">Chargement de vos disponibilités...</p>
+        } @else if (loadError()) {
+          <div class="doctor-disponibilites-state doctor-disponibilites-error" role="alert">
+            <strong>Vos disponibilités n’ont pas pu être chargées.</strong>
+            <button type="button" class="doctor-disponibilites-btn-secondary" (click)="chargerHoraires()">Réessayer</button>
+          </div>
         } @else if (horaires().length === 0) {
-          <p class="doctor-disponibilites-empty">Aucune disponibilité configurée.</p>
+          <div class="doctor-disponibilites-empty">
+            <strong>Votre semaine est encore vide</strong>
+            <p>Ajoutez vos plages horaires pour permettre aux patients de réserver.</p>
+          </div>
         } @else {
           <ul class="doctor-disponibilites-list">
             @for (h of horaires(); track h.id) {
               <li class="doctor-disponibilites-item">
                 <div class="doctor-disponibilites-item-text">
                   <strong>{{ jours[h.jour_semaine - 1].nom }}</strong>
-                  <span>{{ h.heure_debut }} - {{ h.heure_fin }} ({{ h.duree_consultation_min }} min)</span>
+                  <span>{{ h.heure_debut.slice(0, 5) }} – {{ h.heure_fin.slice(0, 5) }}</span>
+                  <small>{{ h.duree_consultation_min }} min par consultation</small>
                 </div>
-                <button class="doctor-disponibilites-btn-delete" (click)="supprimer(h.id)">Suppr.</button>
+                @if (deleteConfirmationId() === h.id) {
+                  <div class="doctor-disponibilites-delete-confirm">
+                    <span>Supprimer ?</span>
+                    <button type="button" class="confirm-delete" [disabled]="deletingId() === h.id" (click)="confirmerSuppression(h.id)">
+                      {{ deletingId() === h.id ? '...' : 'Oui' }}
+                    </button>
+                    <button type="button" class="cancel-delete" (click)="annulerSuppression()">Non</button>
+                  </div>
+                } @else {
+                  <button type="button" class="doctor-disponibilites-btn-delete" (click)="demanderSuppression(h.id)">Supprimer</button>
+                }
+                @if (deleteErrorId() === h.id) {
+                  <span class="doctor-disponibilites-delete-error" role="alert">La suppression a échoué.</span>
+                }
               </li>
             }
           </ul>

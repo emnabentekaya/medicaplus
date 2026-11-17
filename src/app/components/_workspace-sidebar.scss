@@ -1,0 +1,140 @@
+@use '../variables' as colors;
+
+@mixin base {
+  .workspace-sidebar {
+    display: flex;
+    flex-direction: column;
+    width: 272px;
+    flex-shrink: 0;
+    min-height: 100dvh;
+    position: sticky;
+    top: 0;
+    height: 100dvh;
+    overflow-y: auto;
+    background: linear-gradient(160deg, #0c1e3f 0%, #102c46 62%, #124052 100%);
+    color: #d7e8e3;
+    padding: 1.5rem 1.1rem 1.25rem;
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .workspace-sidebar-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    width: 100%;
+    padding: 0.3rem 0.45rem;
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: #fff;
+  }
+
+  .sidebar-logo-mark {
+    width: 36px;
+    height: 36px;
+    object-fit: contain;
+  }
+
+  .sidebar-name-strong {
+    color: #72d39f;
+  }
+
+  .workspace-sidebar-label {
+    margin: 2rem 0.55rem 0;
+    color: #a4bbb5;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+  }
+
+  .workspace-sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    margin-top: 0.85rem;
+
+    a {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      min-height: 46px;
+      padding: 0.65rem 0.75rem;
+      border: 1px solid transparent;
+      border-radius: 12px;
+      color: #d7e8e3;
+      font-size: 0.91rem;
+      font-weight: 600;
+      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+
+      svg {
+        width: 19px;
+        height: 19px;
+        flex: 0 0 19px;
+        fill: none;
+        stroke: currentColor;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-width: 1.8;
+        opacity: 0.86;
+      }
+
+      &:hover {
+        background: rgba(255, 255, 255, 0.075);
+        color: #fff;
+      }
+
+      &:focus-visible {
+        outline-color: #9ce8bd;
+        outline-offset: 3px;
+      }
+
+      &.active,
+      &.is-active {
+        background: rgba(85, 206, 138, 0.15);
+        border-color: rgba(114, 211, 159, 0.16);
+        color: #fff;
+
+        svg {
+          color: #83e3ab;
+          opacity: 1;
+        }
+      }
+    }
+  }
+
+  .workspace-sidebar-logout {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    min-height: 44px;
+    margin-top: auto;
+    padding: 0.75rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.035);
+    color: #c1d2cd;
+    text-align: left;
+    font: inherit;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+
+    svg {
+      width: 18px;
+      height: 18px;
+      fill: none;
+      stroke: currentColor;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-width: 1.8;
+    }
+
+    &:hover {
+      border-color: rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.09);
+      color: #fff;
+    }
+  }
+}

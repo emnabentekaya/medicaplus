@@ -14,6 +14,7 @@ export class MesMedecins implements OnInit {
 
   protected readonly medecins = signal<MedecinVu[]>([]);
   protected readonly isLoading = signal(true);
+  protected readonly loadError = signal(false);
 
   ngOnInit(): void {
     void this.charger();
@@ -21,13 +22,19 @@ export class MesMedecins implements OnInit {
 
   private async charger(): Promise<void> {
     this.isLoading.set(true);
+    this.loadError.set(false);
     try {
       this.medecins.set(await this.rdvService.getMesMedecins());
     } catch (error) {
       console.error('Erreur lors du chargement des médecins consultés', error);
       this.medecins.set([]);
+      this.loadError.set(true);
     } finally {
       this.isLoading.set(false);
     }
+  }
+
+  retry(): void {
+    void this.charger();
   }
 }

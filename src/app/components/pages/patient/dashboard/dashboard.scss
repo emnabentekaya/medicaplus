@@ -1,130 +1,284 @@
 @use '../../../../variables' as colors;
 
+.dashboard {
+  animation: dashboard-enter 0.35s ease-out both;
+}
+
 .welcome {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  overflow: hidden;
+  padding: clamp(1.35rem, 4vw, 2.25rem);
+  border-radius: var(--radius-lg);
   background:
     radial-gradient(ellipse at 100% 0, rgba(22, 136, 181, 0.34), transparent 26rem),
     linear-gradient(120deg, colors.$extra-dark-blue, colors.$dark-blue);
   color: #fff;
-  border-radius: var(--radius-lg);
-  padding: clamp(1.4rem, 4vw, 2.25rem);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1.25rem;
+}
+
+.welcome-eyebrow {
+  color: #94e5b5;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
 }
 
 .welcome h1 {
-  font-size: clamp(1.35rem, 3vw, 1.85rem);
-  margin: 0 0 0.6rem;
+  margin: 0.5rem 0;
   color: #fff;
-  letter-spacing: -0.02em;
+  font-size: clamp(1.45rem, 3vw, 2rem);
+  letter-spacing: -0.035em;
 }
 
 .welcome p {
-  margin: 0;
-  font-size: 0.9rem;
+  max-width: 42rem;
   color: rgba(255, 255, 255, 0.85);
+  font-size: 0.92rem;
   line-height: 1.6;
 }
 
 .welcome-icon {
-  font-size: 3.5rem;
-  opacity: 0.8;
-  color: #85ddb0;
+  display: grid;
+  place-items: center;
+  flex: 0 0 5.5rem;
+  width: 5.5rem;
+  height: 5.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 1.75rem;
+  background: rgba(255, 255, 255, 0.08);
+  transform: rotate(4deg);
+
+  svg {
+    width: 3.5rem;
+    height: 3.5rem;
+    fill: rgba(133, 221, 176, 0.16);
+    stroke: #9ce8bd;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 2;
+  }
 }
 
 .section-title {
-  margin: 2.25rem 0 1.25rem;
-  color: colors.$extra-dark-blue;
-  font-size: 1.2rem;
+  margin: 2rem 0 1rem;
+  font-family: var(--font-body);
+  font-size: 1.08rem;
+  font-weight: 700;
 }
 
 .cards {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1.25rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
 }
 
 .card {
-  background: colors.$white;
+  display: flex;
+  flex-direction: column;
+  min-height: 13.75rem;
+  padding: 1.25rem;
   border: 1px solid colors.$border;
   border-radius: var(--radius-md);
-  padding: 1.4rem;
+  background: colors.$white;
   box-shadow: 0 6px 20px rgba(10, 30, 68, 0.035);
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-}
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
 
-.card:hover {
-  transform: translateY(-4px);
-  border-color: rgba(22, 131, 79, 0.35);
-  box-shadow: var(--shadow-card-hover);
+  &:hover {
+    transform: translateY(-4px);
+    border-color: rgba(22, 131, 79, 0.35);
+    box-shadow: var(--shadow-card-hover);
+  }
+
+  &:focus-visible {
+    border-color: colors.$brand-green;
+    box-shadow: 0 0 0 3px rgba(22, 131, 79, 0.16), var(--shadow-card);
+  }
+
+  &:hover .card-arrow {
+    transform: translateX(4px);
+  }
+
+  h3 {
+    margin: 1rem 0 0.45rem;
+    font-size: 1rem;
+  }
+
+  p {
+    flex: 1;
+    color: colors.$ink-soft;
+    font-size: 0.88rem;
+    line-height: 1.55;
+  }
+
+  > span {
+    margin-top: 0.7rem;
+    color: colors.$brand-green;
+    font-size: 0.86rem;
+    font-weight: 700;
+  }
 }
 
 .card-icon {
-  width: 2.75rem;
-  height: 2.75rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: grid;
+  place-items: center;
+  width: 2.8rem;
+  height: 2.8rem;
   border-radius: var(--radius-sm);
   background: colors.$light-green-soft;
   color: colors.$brand-green;
-  font-size: 1.3rem;
+
+  svg {
+    width: 1.45rem;
+    height: 1.45rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.8;
+  }
 }
 
-.card h3 {
-  color: colors.$extra-dark-blue;
-  font-size: 1rem;
-  margin: 1.1rem 0 0.5rem;
-}
-
-.card p {
-  color: colors.$ink-soft;
-  font-size: 0.85rem;
-  line-height: 1.5;
-  min-height: 2.5rem;
-}
-
-.card span {
+.card-arrow {
   display: inline-block;
-  margin-top: 0.6rem;
-  color: colors.$brand-green;
-  font-size: 0.85rem;
-  font-weight: 600;
+  margin-inline-start: 0.2rem;
+  transition: transform 0.2s ease;
 }
 
 .upcoming-appointments {
   margin-top: 2rem;
-  background: colors.$white;
+  padding: clamp(1rem, 2vw, 1.5rem);
   border: 1px solid colors.$border;
   border-radius: var(--radius-md);
-  padding: 1.4rem;
-  box-shadow: 0 6px 20px rgba(10, 30, 68, 0.035);
+  background: colors.$white;
+  box-shadow: 0 8px 24px rgba(10, 30, 68, 0.045);
 }
 
-.upcoming-appointments h2 {
-  margin: 0 0 1rem;
-  color: colors.$extra-dark-blue;
-  font-size: 1.15rem;
+.appointments-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+
+  h2 {
+    font-family: var(--font-body);
+    font-size: 1.08rem;
+    font-weight: 700;
+  }
+
+  p {
+    margin-top: 0.25rem;
+    color: colors.$ink-soft;
+    font-size: 0.86rem;
+  }
+
+  > a {
+    flex-shrink: 0;
+    color: colors.$brand-green;
+    font-size: 0.86rem;
+    font-weight: 700;
+
+    &:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+  }
 }
 
 .appointments-empty {
-  padding: 1rem 0 0.25rem;
-  color: colors.$ink-soft;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  border-radius: var(--radius-sm);
+  background: colors.$bg;
+
+  strong {
+    color: colors.$extra-dark-blue;
+    font-size: 0.94rem;
+  }
+
+  p {
+    margin-top: 0.15rem;
+    color: colors.$ink-soft;
+    font-size: 0.86rem;
+  }
+
+  > a {
+    flex-shrink: 0;
+    margin-left: auto;
+    color: colors.$brand-green;
+    font-size: 0.86rem;
+    font-weight: 700;
+  }
+}
+
+.empty-calendar-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 2.8rem;
+  width: 2.8rem;
+  height: 2.8rem;
+  border-radius: 12px;
+  background: colors.$white;
+  color: colors.$brand-green;
+
+  svg {
+    width: 1.4rem;
+    height: 1.4rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.7;
+  }
 }
 
 .appointments-loading {
-  margin: 0;
-  padding: 1rem;
-  color: colors.$ink-soft;
-  background: colors.$light-blue-soft;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.loading-skeleton {
+  display: block;
+  height: 4.25rem;
   border-radius: var(--radius-sm);
+  background: linear-gradient(90deg, #edf2f2 25%, #f8fafa 45%, #edf2f2 65%);
+  background-size: 300% 100%;
+  animation: skeleton-shimmer 1.4s ease-in-out infinite;
+}
+
+.appointments-message {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding: 0.9rem 1rem;
+  border-radius: var(--radius-sm);
+  background: colors.$red-soft;
+  color: colors.$red;
+
+  button {
+    min-height: 40px;
+    padding: 0.5rem 0.9rem;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
 }
 
 .appointments-list {
-  display: flex;
-  flex-direction: column;
-  gap: 0.9rem;
+  display: grid;
+  gap: 0.8rem;
   max-height: min(60vh, 34rem);
   overflow-y: auto;
   overscroll-behavior: contain;
@@ -136,13 +290,18 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  justify-content: space-between;
   gap: 1rem;
   padding: 1rem 1rem 1rem 1.1rem;
   border: 1px solid colors.$border;
   border-left: 4px solid colors.$light-green;
   border-radius: var(--radius-md);
   background: linear-gradient(90deg, rgba(22, 131, 79, 0.07), colors.$white);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+
+  &:hover {
+    border-color: rgba(22, 131, 79, 0.3);
+    box-shadow: 0 6px 16px rgba(10, 30, 68, 0.045);
+  }
 }
 
 .appointment-info {
@@ -171,79 +330,125 @@
 }
 
 .appointment-item span {
-  color: colors.$ink-soft;
   margin-top: 0.2rem;
+  color: colors.$ink-soft;
 }
 
-.cancel-btn {
+.cancel-btn,
+.cancel-confirm,
+.cancel-keep {
   min-height: 42px;
+  padding: 0.55rem 0.85rem;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.cancel-btn,
+.cancel-confirm {
   border: 1px solid rgba(colors.$red, 0.25);
   background: rgba(colors.$red, 0.06);
   color: colors.$red;
-  border-radius: 999px;
-  padding: 0.55rem 0.8rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background 0.2s ease, transform 0.2s ease;
 
   &:hover:not(:disabled) {
     background: rgba(colors.$red, 0.12);
-    transform: translateY(-1px);
-  }
-
-  &:disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
   }
 }
 
-.information {
-  background: colors.$white;
+.cancel-keep {
   border: 1px solid colors.$border;
-  border-radius: var(--radius-md);
-  padding: 1.4rem;
-  margin-top: 1.5rem;
+  background: colors.$white;
+  color: colors.$extra-dark-blue;
 }
 
-.information h3 {
-  color: colors.$dark-blue;
-  margin-top: 0;
+.cancel-confirmation {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+
+  p {
+    margin-right: auto;
+    color: colors.$ink-soft;
+    font-size: 0.86rem;
+  }
+
+  button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+  }
 }
 
-.information p {
-  color: colors.$ink-soft;
-  font-size: 0.9rem;
-  line-height: 1.6;
+.cancellation-error {
+  grid-column: 1 / -1;
+  color: colors.$red;
+  font-size: 0.84rem;
+}
+
+@keyframes dashboard-enter {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes skeleton-shimmer {
+  to { background-position: -150% 0; }
+}
+
+@media (max-width: 1050px) {
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 600px) {
-  .cards {
-    grid-template-columns: 1fr;
-  }
-
   .welcome {
-    padding: 1.4rem;
-  }
-
-  .welcome h1 {
-    font-size: 1.2rem;
+    padding: 1.35rem;
   }
 
   .welcome-icon {
-    font-size: 2.5rem;
+    flex-basis: 3.75rem;
+    width: 3.75rem;
+    height: 3.75rem;
+    border-radius: 1.25rem;
+
+    svg {
+      width: 2.5rem;
+      height: 2.5rem;
+    }
   }
 
-  .appointment-item {
-    grid-template-columns: 1fr;
-    align-items: stretch;
-  }
-
-  .appointment-info {
+  .cards {
     grid-template-columns: 1fr;
     gap: 0.75rem;
   }
 
+  .card {
+    min-height: 0;
+  }
+
+  .appointment-item,
+  .appointment-info {
+    grid-template-columns: 1fr;
+  }
+
+  .appointment-info {
+    gap: 0.75rem;
+  }
+
+  .appointments-heading,
+  .appointments-empty {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .appointments-empty > a {
+    margin-left: 3.8rem;
+  }
+
   .cancel-btn {
-    justify-self: start;
+    width: 100%;
   }
 }

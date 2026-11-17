@@ -26,18 +26,23 @@ export class Patient {
   }
 
   async loadPatient() {
-    const { data: { user } } = await this.supabase.client.auth.getUser();
+    try {
+      const { data: { user }, error: authError } = await this.supabase.client.auth.getUser();
+      if (authError) throw authError;
+      if (!user) return;
 
-    if (user) {
-      const { data } = await this.supabase.client
+      const { data, error } = await this.supabase.client
         .from('profiles')
         .select('"firstName", "lastName"')
         .eq('id', user.id)
         .single();
 
+      if (error) throw error;
       if (data) {
         this.patientName.set(`${titleCase.transform(data.firstName)} ${upperCase.transform(data.lastName)}`);
       }
+    } catch (error) {
+      console.error('Erreur lors du chargement du nom du patient', error);
     }
   }
 

@@ -1,11 +1,15 @@
-<section class="pending-accounts section">
-  <div class="container">
-    <header class="pending-accounts-header">
-      <h1>Comptes professionnels en attente</h1>
+<section class="admin-page pending-accounts">
+  <div class="admin-page-inner">
+    <header class="admin-page-header">
+      <div>
+        <span class="admin-page-eyebrow">Gestion des comptes</span>
+        <h1>Demandes à valider</h1>
+        <p>Consultez les informations des professionnels et traitez leurs demandes d’accès.</p>
+      </div>
       @if (comptesEnAttente().length > 0) {
-        <p>{{ comptesEnAttente().length }} demande{{ comptesEnAttente().length > 1 ? 's' : '' }} à traiter.</p>
-      } @else {
-        <p>Aucune demande en attente pour le moment.</p>
+        <span class="admin-page-count">
+          {{ comptesEnAttente().length }} demande{{ comptesEnAttente().length > 1 ? 's' : '' }} en attente
+        </span>
       }
     </header>
 
@@ -47,6 +51,15 @@
             </div>
           </article>
         }
+      </div>
+    } @else {
+      <div class="admin-empty-state">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"></circle>
+          <path d="m8 12 2.5 2.5L16 9"></path>
+        </svg>
+        <h2>Tout est à jour</h2>
+        <p>Aucune demande professionnelle n’attend votre validation pour le moment.</p>
       </div>
     }
   </div>

@@ -1,6 +1,53 @@
 <div class="doctor-layout">
-  <app-doctor-sidebar />
+  <app-doctor-sidebar
+    [menuOpen]="menuOpen()"
+    (navigationSelected)="closeMenu()" />
+
+  @if (menuOpen()) {
+    <button
+      type="button"
+      class="doctor-overlay"
+      aria-label="Fermer le menu"
+      (click)="closeMenu()">
+    </button>
+  }
+
   <main class="doctor-layout-content">
-    <router-outlet />
+    <header class="doctor-topbar">
+      <button
+        type="button"
+        class="doctor-menu-toggle"
+        aria-controls="doctor-navigation"
+        [attr.aria-expanded]="menuOpen()"
+        [attr.aria-label]="menuOpen() ? 'Fermer le menu' : 'Ouvrir le menu'"
+        (click)="toggleMenu()">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          @if (menuOpen()) {
+            <path d="m6 6 12 12M18 6 6 18"></path>
+          } @else {
+            <path d="M4 6h16M4 12h16M4 18h16"></path>
+          }
+        </svg>
+      </button>
+
+      <div class="doctor-topbar-heading">
+        <h2>Espace médecin</h2>
+        <p>Votre activité, vos patients et vos disponibilités</p>
+      </div>
+
+      <div class="doctor-topbar-user">
+        <span class="doctor-user-avatar" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="8" r="4"></circle>
+            <path d="M4 21a8 8 0 0 1 16 0"></path>
+          </svg>
+        </span>
+        <span>Professionnel de santé</span>
+      </div>
+    </header>
+
+    <section class="doctor-page-content" aria-label="Contenu de l’espace médecin">
+      <router-outlet />
+    </section>
   </main>
 </div>

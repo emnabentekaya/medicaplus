@@ -2,6 +2,7 @@
 <div class="content-page">
 
   <div class="page-heading">
+    <span class="page-eyebrow">Mon espace santé</span>
     <h1>{{ title }}</h1>
     <p>{{ description }}</p>
   </div>
@@ -9,21 +10,42 @@
   @switch (page()) {
 
     @case ('rendez-vous') {
+      @if (doctorLoadState() === 'loading') {
+        <div class="booking-loading" role="status">
+          <span class="loading-skeleton"></span>
+          <span class="loading-skeleton"></span>
+          <p>Chargement des médecins disponibles...</p>
+        </div>
+      } @else if (doctorLoadState() === 'error') {
+        <div class="state-card state-error" role="alert">
+          <h2>Les médecins n’ont pas pu être chargés</h2>
+          <p>Vérifiez votre connexion, puis réessayez.</p>
+          <button type="button" class="btn btn-primary" (click)="chargerMedecins()">Réessayer</button>
+        </div>
+      } @else if (medecins().length === 0) {
+        <div class="state-card">
+          <h2>Aucun médecin disponible</h2>
+          <p>Il n’y a pas de médecin actif à afficher pour le moment.</p>
+        </div>
+      } @else {
       <div class="booking-container">
         @if (messageSucces()) {
-          <div class="alert-success">{{ messageSucces() }}</div>
+          <div class="alert-success" role="status">{{ messageSucces() }}</div>
+        }
+        @if (bookingError()) {
+          <div class="alert-error" role="alert">{{ bookingError() }}</div>
         }
 
         <div class="booking-filters">
           <div class="form-group search-group">
-            <label>Rechercher un médecin</label>
-            <input type="text" placeholder="Nom ou spécialité" [ngModel]="medecinRecherche()" (ngModelChange)="medecinRecherche.set($event)">
+            <label for="doctor-search">Rechercher un médecin</label>
+            <input id="doctor-search" type="search" placeholder="Nom ou spécialité" autocomplete="off" [ngModel]="medecinRecherche()" (ngModelChange)="medecinRecherche.set($event)">
           </div>
 
           <div class="form-group">
-            <label>Choisir un médecin</label>
-            <select [ngModel]="medecinSelectionne()" (ngModelChange)="medecinSelectionne.set($event); chercherCreneaux()">
-              <option value="">-- Sélectionnez --</option>
+            <label for="doctor-select">Médecin</label>
+            <select id="doctor-select" [ngModel]="medecinSelectionne()" (ngModelChange)="medecinSelectionne.set($event); planningInputChanged()">
+              <option value="">Choisir un médecin</option>
               @for (m of filteredMedecins(); track m.id) {
                 <option [value]="m.id">
                   Dr. {{ m.firstName | titlecase }} {{ m.lastName | uppercase }} - {{ m.specialty }}
@@ -33,28 +55,48 @@
           </div>
 
           <div class="form-group">
-            <label>Date souhaitée</label>
-            <input type="date" [min]="today" [ngModel]="dateSelectionnee()" (ngModelChange)="dateSelectionnee.set($event); chercherCreneaux()">
+            <label for="appointment-date">Date souhaitée</label>
+            <input id="appointment-date" type="date" [min]="today" [ngModel]="dateSelectionnee()" (ngModelChange)="dateSelectionnee.set($event); planningInputChanged()">
           </div>
         </div>
+
+        @if (medecinRecherche() && filteredMedecins().length === 0) {
+          <p class="search-empty">Aucun médecin ne correspond à cette recherche.</p>
+        }
 
         @if (medecinSelectionne() && dateSelectionnee()) {
           <div class="creneaux-section">
             <div class="section-header">
-              <h3>Créneaux pour le {{ dateSelectionnee() | date:'EEEE d MMMM y' : '':'fr' }}</h3>
+              <div>
+                <h2>Disponibilités</h2>
+                <p>Choisissez un jour, puis un horaire qui vous convient.</p>
+              </div>
+              <span class="selected-date">{{ formatDateKey(dateSelectionnee()) }}</span>
             </div>
 
             @if (isSearching()) {
-              <p class="loading-state">Recherche des disponibilités...</p>
+              <div class="schedule-loading" role="status">
+                <span class="loading-skeleton"></span>
+                <span class="loading-skeleton"></span>
+                <p>Recherche des disponibilités...</p>
+              </div>
+            } @else if (planningError()) {
+              <div class="state-card state-error" role="alert">
+                <p>Impossible de charger les disponibilités pour le moment.</p>
+                <button type="button" class="btn btn-secondary" (click)="chercherCreneaux()">Réessayer</button>
+              </div>
             } @else if (planningSemaine().length === 0) {
-              <p class="empty-state">Aucun planning disponible pour ce médecin.</p>
+              <div class="state-card">
+                <h3>Aucun planning affiché</h3>
+                <p>Essayez de choisir une autre date ou un autre médecin.</p>
+              </div>
             } @else {
               <div class="week-overview">
                 @for (jour of planningSemaine(); track jour.date) {
-                  <button type="button" class="day-pill" [class.active]="jour.date === dateSelectionnee()" (click)="dateSelectionnee.set(jour.date); chercherCreneaux()">
+                  <button type="button" class="day-pill" [class.active]="jour.date === dateSelectionnee()" [attr.aria-pressed]="jour.date === dateSelectionnee()" (click)="dateSelectionnee.set(jour.date); planningInputChanged()">
                     <span>{{ jour.libelle.split(' ')[0] }}</span>
                     <strong>{{ jour.date.slice(8, 10) }}</strong>
-                    <small>{{ jour.disponible ? 'Disponible' : 'Indisponible' }}</small>
+                    <small>{{ jour.disponible ? 'Créneaux disponibles' : 'Aucun créneau' }}</small>
                   </button>
                 }
               </div>
@@ -62,63 +104,102 @@
               <div class="schedule-panel">
                 @if (creneauxDisponibles().length === 0) {
                   <div class="empty-slot-state">
-                    <h4>Pas de créneau disponible</h4>
-                    <p>Ce médecin n’a pas de consultation libre pour cette date. Essayez un autre jour ou une autre date.</p>
+                    <h3>Pas de créneau disponible ce jour-là</h3>
+                    <p>Essayez un autre jour dans la semaine ou choisissez une autre date.</p>
                   </div>
                 } @else {
                   <div class="creneaux-grid">
                     @for (c of creneauxDisponibles(); track c.debut) {
-                      <button class="creneau-btn" (click)="reserver(c)">
+                      <button
+                        type="button"
+                        class="creneau-btn"
+                        [class.selected]="creneauAConfirmer()?.debut === c.debut"
+                        [disabled]="isBooking()"
+                        (click)="choisirCreneau(c)">
                         {{ c.debut }} - {{ c.fin }}
                       </button>
                     }
                   </div>
                 }
               </div>
+
+              @if (creneauAConfirmer(); as creneau) {
+                <div class="booking-confirmation" role="group" aria-label="Confirmer le rendez-vous">
+                  <div>
+                    <strong>Confirmer ce créneau ?</strong>
+                    <p>{{ formatDateKey(dateSelectionnee()) }} · {{ creneau.debut }} - {{ creneau.fin }}</p>
+                  </div>
+                  <div class="confirmation-actions">
+                    <button type="button" class="btn btn-secondary" [disabled]="isBooking()" (click)="annulerChoixCreneau()">
+                      Choisir un autre horaire
+                    </button>
+                    <button type="button" class="btn btn-primary" [disabled]="isBooking()" (click)="confirmerReservation()">
+                      {{ isBooking() ? 'Réservation...' : 'Confirmer le rendez-vous' }}
+                    </button>
+                  </div>
+                </div>
+              }
             }
           </div>
         }
       </div>
+      }
     }
 
     @case ('resultats') {
-      <div class="empty-state">
-        <div class="empty-icon">▧</div>
-        <h3>Résultats médicaux</h3>
-        <p>
-          Vous pourrez consulter ici vos résultats
-          d'analyses et de laboratoire.
-        </p>
+      <div class="state-card">
+        <h2>Fonctionnalité non disponible</h2>
+        <p>Cette section n’est pas encore proposée dans votre espace patient.</p>
       </div>
     }
 
     @case ('profil') {
       @if (isProfilLoading()) {
-        <p class="loading-state">Chargement du profil...</p>
+        <div class="profile-loading" role="status">
+          <span class="loading-skeleton"></span>
+          <span class="loading-skeleton"></span>
+          <p>Chargement de vos informations...</p>
+        </div>
       } @else if (profil(); as p) {
         <div class="profile-card">
+          <div class="profile-card-heading">
+            <div class="profile-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <circle cx="12" cy="8" r="4"></circle>
+                <path d="M4 21a8 8 0 0 1 16 0"></path>
+              </svg>
+            </div>
+            <div>
+              <h2>Vos informations personnelles</h2>
+              <p>Ces informations sont associées à votre compte.</p>
+            </div>
+          </div>
           <div class="profile-field">
             <span>Prénom</span>
-            <strong>{{ p.firstName | titlecase }}</strong>
+            <strong>{{ p.firstName ? (p.firstName | titlecase) : 'Non renseigné' }}</strong>
           </div>
           <div class="profile-field">
             <span>Nom</span>
-            <strong>{{ p.lastName | uppercase }}</strong>
+            <strong>{{ p.lastName ? (p.lastName | uppercase) : 'Non renseigné' }}</strong>
           </div>
           <div class="profile-field">
             <span>Email</span>
-            <strong>{{ p.email }}</strong>
+            <strong>{{ p.email || 'Non renseigné' }}</strong>
           </div>
           <div class="profile-field">
             <span>Téléphone</span>
-            <strong>{{ p.phoneNumber }}</strong>
+            <strong>{{ p.phoneNumber || 'Non renseigné' }}</strong>
           </div>
+        </div>
+      } @else if (profilError()) {
+        <div class="state-card state-error" role="alert">
+          <h2>Votre profil n’a pas pu être chargé</h2>
+          <p>Vérifiez votre connexion, puis réessayez.</p>
+          <button type="button" class="btn btn-primary" (click)="chargerProfil()">Réessayer</button>
         </div>
       } @else {
         <div class="empty-state">
-          <div class="empty-icon">◉</div>
-          <h3>Informations personnelles</h3>
-          <p>Impossible de charger votre profil pour le moment.</p>
+          <h3>Aucune information de profil disponible</h3>
         </div>
       }
     }

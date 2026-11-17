@@ -1,0 +1,263 @@
+@use '../../../variables' as colors;
+
+@mixin page {
+  .admin-page {
+    min-height: 100%;
+    padding: clamp(1.5rem, 3.5vw, 3rem);
+  }
+
+  .admin-page-inner {
+    width: 100%;
+    max-width: 1180px;
+    margin-inline: auto;
+  }
+
+  .admin-page-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+
+    h1 {
+      margin-top: 0.45rem;
+      font-size: clamp(1.75rem, 3vw, 2.45rem);
+      letter-spacing: -0.035em;
+    }
+
+    p {
+      max-width: 48rem;
+      margin-top: 0.55rem;
+      color: colors.$ink-soft;
+      font-size: 1rem;
+      line-height: 1.55;
+    }
+  }
+
+  .admin-page-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    min-height: 1.75rem;
+    color: colors.$brand-green;
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+  }
+
+  .admin-page-count {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+    min-height: 2.5rem;
+    padding: 0.5rem 0.9rem;
+    border: 1px solid colors.$border;
+    border-radius: 999px;
+    background: colors.$white;
+    color: colors.$extra-dark-blue;
+    font-size: 0.88rem;
+    font-weight: 700;
+    box-shadow: 0 4px 14px rgba(10, 30, 68, 0.04);
+  }
+
+  .admin-empty-state {
+    display: grid;
+    justify-items: center;
+    gap: 0.55rem;
+    padding: clamp(2.5rem, 6vw, 4.5rem) 1.5rem;
+    border: 1px dashed colors.$border;
+    border-radius: var(--radius-md);
+    background: rgba(255, 255, 255, 0.8);
+    text-align: center;
+
+    svg {
+      width: 2.5rem;
+      height: 2.5rem;
+      margin-bottom: 0.35rem;
+      fill: none;
+      stroke: colors.$brand-green;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-width: 1.7;
+    }
+
+    h2 {
+      font-family: var(--font-body);
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    p {
+      max-width: 30rem;
+      color: colors.$ink-soft;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .admin-page {
+      padding: 1.25rem 1rem 2rem;
+    }
+
+    .admin-page-header {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 0.9rem;
+      margin-bottom: 1.4rem;
+    }
+  }
+}
+
+@mixin request-list($accent) {
+  .requests-list {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .request-card {
+    display: grid;
+    grid-template-columns: 2.9rem minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 1rem;
+    padding: clamp(1rem, 2.5vw, 1.5rem);
+    border: 1px solid colors.$border;
+    border-inline-start: 4px solid $accent;
+    border-radius: var(--radius-md);
+    background: colors.$white;
+    box-shadow: 0 8px 24px rgba(10, 30, 68, 0.045);
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+
+    &:hover {
+      box-shadow: 0 12px 30px rgba(10, 30, 68, 0.08);
+      transform: translateY(-1px);
+    }
+  }
+
+  .request-card-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.8rem;
+    height: 2.8rem;
+    border-radius: 14px;
+    background: colors.$light-blue-soft;
+    color: colors.$dark-blue;
+    font-size: 1rem;
+    font-weight: 700;
+
+    &.lab {
+      background: colors.$dark-blue-soft;
+      color: colors.$dark-blue;
+    }
+  }
+
+  .request-card-body {
+    min-width: 0;
+  }
+
+  .request-card-top {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem 0.75rem;
+
+    h2 {
+      font-family: var(--font-body);
+      font-size: 1.08rem;
+      font-weight: 700;
+      overflow-wrap: anywhere;
+    }
+  }
+
+  .request-card-type {
+    padding: 0.18rem 0.65rem;
+    border-radius: 999px;
+    background: colors.$dark-blue-soft;
+    color: colors.$ink-soft;
+    font-size: 0.76rem;
+    font-weight: 700;
+  }
+
+  .request-card-detail {
+    margin-top: 0.35rem;
+    color: colors.$ink-soft;
+    font-size: 0.93rem;
+  }
+
+  .request-card-contact {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.8rem 1.25rem;
+    margin-top: 1.2rem;
+
+    div {
+      min-width: 0;
+    }
+
+    dt {
+      color: colors.$ink-soft;
+      font-size: 0.77rem;
+      font-weight: 600;
+    }
+
+    dd {
+      margin: 0.12rem 0 0;
+      color: colors.$extra-dark-blue;
+      font-size: 0.88rem;
+      font-weight: 600;
+      overflow-wrap: anywhere;
+    }
+  }
+
+  .request-card-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    min-width: 7.5rem;
+
+    .btn {
+      width: 100%;
+      min-height: 42px;
+      padding-inline: 0.9rem;
+      font-size: 0.88rem;
+    }
+  }
+
+  .btn-danger {
+    border: 1px solid rgba(colors.$red, 0.35);
+    background: rgba(colors.$red, 0.055);
+    color: colors.$red;
+
+    &:hover {
+      border-color: colors.$red;
+      background: rgba(colors.$red, 0.1);
+    }
+  }
+
+  @media (max-width: 760px) {
+    .request-card {
+      grid-template-columns: 2.9rem minmax(0, 1fr);
+    }
+
+    .request-card-actions {
+      grid-column: 2;
+      flex-direction: row;
+      min-width: 0;
+
+      .btn {
+        flex: 1;
+      }
+    }
+  }
+
+  @media (max-width: 520px) {
+    .request-card-contact {
+      grid-template-columns: 1fr;
+      gap: 0.65rem;
+    }
+
+    .request-card-actions {
+      grid-column: 1 / -1;
+      flex-direction: column;
+    }
+  }
+}

@@ -4,6 +4,20 @@ import { Observable, from } from 'rxjs';
 import { Patient } from '../models/patient.model';
 import { SupabaseService } from './supabase.service';
 
+interface PatientProfileRow {
+  id: string;
+  firstName: string | null;
+  lastName: string | null;
+  email: string | null;
+  phoneNumber: string | null;
+}
+
+interface RendezVousPatientRow {
+  date_rdv: string;
+  statut: string;
+  patient: PatientProfileRow | PatientProfileRow[] | null;
+}
+
 @Injectable({
   providedIn: 'root'
 })
@@ -27,7 +41,7 @@ export class PatientService {
 
     const { data, error } = await this.supabase.client
       .from('profiles')
-      .select('*')
+      .select('firstName, lastName, email, phoneNumber')
       .eq('id', user.id)
       .eq('role', 'patient')
       .single();
@@ -64,25 +78,24 @@ export class PatientService {
   }
 
   private async loadPatients(): Promise<Patient[]> {
-    const { data: { user } } = await this.supabase.client.auth.getUser();
-    if (!user) {
-      return [];
-    }
+    const { data: { user }, error: authError } = await this.supabase.client.auth.getUser();
+    if (authError) throw authError;
+    if (!user) throw new Error('Utilisateur non connecté');
 
     const { data, error } = await this.supabase.client
       .from('rendez_vous')
       .select('date_rdv, statut, patient:profiles!rendez_vous_patient_id_fkey(id, firstName, lastName, email, phoneNumber)')
       .eq('medecin_id', user.id);
 
-    if (error || !data) {
-      return [];
-    }
+    if (error) throw error;
+    if (!data) throw new Error('Impossible de charger les patients.');
 
-    const today = new Date().toISOString().slice(0, 10);
+    const now = new Date();
+    const today = `${now.getFullYear()}-${`${now.getMonth() + 1}`.padStart(2, '0')}-${`${now.getDate()}`.padStart(2, '0')}`;
     const patients = new Map<string, Patient>();
 
-    for (const rdv of data as any[]) {
-      const profil = rdv.patient;
+    for (const rdv of data as RendezVousPatientRow[]) {
+      const profil = Array.isArray(rdv.patient) ? rdv.patient[0] : rdv.patient;
       if (!profil) {
         continue;
       }

@@ -1,22 +1,27 @@
 @use '../../../../variables' as colors;
+@use '../admin-content' as admin;
 
-.users-page-header p {
-  margin-top: 0.5rem;
-  color: colors.$ink-soft;
-}
-
-.users-page-header h1 {
-  font-size: clamp(1.75rem, 3vw, 2.4rem);
-  letter-spacing: -0.025em;
-}
+@include admin.page;
 
 .users-table-wrapper {
-  margin-top: 2.5rem;
   overflow-x: auto;
   background: colors.$white;
   border: 1px solid colors.$border;
   border-radius: var(--radius-md);
-  box-shadow: 0 6px 20px rgba(10, 30, 68, 0.035);
+  box-shadow: 0 8px 24px rgba(10, 30, 68, 0.045);
+  scrollbar-color: colors.$border transparent;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 .users-table {
@@ -26,17 +31,18 @@
 
   th {
     text-align: left;
-    font-size: 0.8rem;
+    font-size: 0.78rem;
     font-weight: 700;
     color: colors.$dark-blue;
-    padding: 0.9rem 1.25rem;
+    padding: 0.95rem 1.1rem;
     border-bottom: 1px solid colors.$border;
-    background: #f7faf9;
+    background: #f2f7f6;
     white-space: nowrap;
+    letter-spacing: 0.025em;
   }
 
   td {
-    padding: 0.9rem 1.25rem;
+    padding: 0.95rem 1.1rem;
     border-bottom: 1px solid colors.$border;
     font-size: 0.92rem;
     vertical-align: top;
@@ -47,10 +53,10 @@
   }
 
   tbody tr {
-    transition: background 0.15s ease;
+    transition: background 0.18s ease;
 
     &:hover {
-      background: colors.$bg;
+      background: #f6faf9;
     }
   }
 }
@@ -99,5 +105,11 @@
   &.inactive {
     background: rgba(colors.$red, 0.15);
     color: colors.$red;
+  }
+}
+
+@media (max-width: 760px) {
+  .users-table {
+    min-width: 680px;
   }
 }

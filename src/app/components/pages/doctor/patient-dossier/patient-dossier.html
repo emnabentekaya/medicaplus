@@ -4,6 +4,12 @@
 
     @if (isLoading()) {
       <p class="loading-state">Chargement du dossier...</p>
+    } @else if (loadError()) {
+      <div class="dossier-load-error" role="alert">
+        <strong>Le dossier n’a pas pu être chargé.</strong>
+        <p>Vérifiez votre connexion, puis réessayez.</p>
+        <button type="button" (click)="charger()">Réessayer</button>
+      </div>
     } @else {
       @if (patient(); as p) {
         <header class="doctor-dossier-header">
@@ -38,13 +44,18 @@
                   <strong>{{ formatDate(rdv.date_rdv) }}</strong>
                   <span>{{ formatTime(rdv.heure_debut) }} - {{ formatTime(rdv.heure_fin) }}</span>
                 </div>
-                <span class="status-badge" [class]="rdv.statut">{{ rdv.statut }}</span>
+                <span class="status-badge" [class]="statusClass(rdv)">
+                  {{ statusLabel(rdv) }}
+                </span>
               </div>
 
-              @if (isPast(rdv) && rdv.statut !== 'annule') {
+              @if (canAddNote(rdv)) {
                 <div class="feedback-section">
+                  <p class="feedback-context">
+                    Cette consultation est passée selon l’horaire prévu. Vous pouvez ajouter ou modifier une note à tout moment.
+                  </p>
                   @if (editingId() === rdv.id) {
-                    <label [for]="'feedback-' + rdv.id">Feedback de consultation</label>
+                    <label [for]="'feedback-' + rdv.id">Note de consultation</label>
                     <textarea
                       [id]="'feedback-' + rdv.id"
                       rows="3"
@@ -56,18 +67,21 @@
                       <button type="button" (click)="enregistrer(rdv.id)" [disabled]="savingId() === rdv.id">
                         {{ savingId() === rdv.id ? 'Enregistrement...' : 'Enregistrer' }}
                       </button>
-                      <button type="button" class="feedback-cancel" (click)="cancelEdit()">Annuler</button>
+                      <button type="button" class="feedback-cancel" [disabled]="savingId() === rdv.id" (click)="cancelEdit()">Annuler</button>
                     </div>
                   } @else if (rdv.feedback) {
                     @if (savedId() === rdv.id) {
-                      <p class="feedback-saved-message">✓ Feedback enregistré</p>
+                      <p class="feedback-saved-message" role="status">Note enregistrée</p>
                     }
-                    <span class="feedback-label">Feedback de consultation</span>
+                    <span class="feedback-label">Note de consultation</span>
                     <p class="feedback-text">{{ rdv.feedback }}</p>
                     <button type="button" class="feedback-edit-btn" (click)="startEdit(rdv.id ?? '')">Modifier</button>
                   } @else {
-                    <p class="feedback-empty">Aucun feedback enregistré pour cette consultation.</p>
-                    <button type="button" class="feedback-edit-btn" (click)="startEdit(rdv.id ?? '')">Ajouter un feedback</button>
+                    <p class="feedback-empty">Aucune note n’a encore été ajoutée.</p>
+                    <button type="button" class="feedback-edit-btn" (click)="startEdit(rdv.id ?? '')">Ajouter une note</button>
+                  }
+                  @if (feedbackErrorId() === rdv.id) {
+                    <p class="feedback-error" role="alert">La note n’a pas pu être enregistrée. Réessayez.</p>
                   }
                 </div>
               }

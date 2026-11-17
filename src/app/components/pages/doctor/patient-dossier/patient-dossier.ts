@@ -4,6 +4,11 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { Patient } from '../../../../models/patient.model';
 import { PatientService } from '../../../../services/patient.service';
 import { RendezVousMedecin, RendezVousService } from '../../../../services/rendez-vous.service';
+import {
+  rendezVousEstPasse,
+  rendezVousStatusClass,
+  rendezVousStatusLabel,
+} from '../../../../utils/rendez-vous-status';
 
 @Component({
   selector: 'app-doctor-patient-dossier',
@@ -20,17 +25,20 @@ export class DoctorPatientDossier implements OnInit {
   protected readonly patient = signal<Patient | null>(null);
   protected readonly rendezVous = signal<RendezVousMedecin[]>([]);
   protected readonly isLoading = signal(true);
+  protected readonly loadError = signal(false);
   protected readonly feedbackDrafts = signal<Record<string, string>>({});
   protected readonly savingId = signal<string | null>(null);
   protected readonly editingId = signal<string | null>(null);
   protected readonly savedId = signal<string | null>(null);
+  protected readonly feedbackErrorId = signal<string | null>(null);
 
   ngOnInit(): void {
     void this.charger();
   }
 
-  private async charger(): Promise<void> {
+  protected async charger(): Promise<void> {
     this.isLoading.set(true);
+    this.loadError.set(false);
     try {
       const [patient, rendezVous] = await Promise.all([
         this.patientService.getPatientInfo(this.patientId),
@@ -43,6 +51,7 @@ export class DoctorPatientDossier implements OnInit {
       );
     } catch (error) {
       console.error('Erreur lors du chargement du dossier patient', error);
+      this.loadError.set(true);
     } finally {
       this.isLoading.set(false);
     }
@@ -53,15 +62,24 @@ export class DoctorPatientDossier implements OnInit {
   }
 
   startEdit(id: string): void {
+    this.feedbackErrorId.set(null);
     this.savedId.set(null);
     this.editingId.set(id);
   }
 
   cancelEdit(): void {
+    const id = this.editingId();
+    const rdv = this.rendezVous().find((item) => item.id === id);
+    if (id) this.updateDraft(id, rdv?.feedback ?? '');
     this.editingId.set(null);
+    this.feedbackErrorId.set(null);
   }
 
   async enregistrer(id: string): Promise<void> {
+    if (this.savingId()) return;
+
+    this.feedbackErrorId.set(null);
+    this.savedId.set(null);
     this.savingId.set(id);
     try {
       const feedback = this.feedbackDrafts()[id] ?? '';
@@ -73,16 +91,26 @@ export class DoctorPatientDossier implements OnInit {
       this.savedId.set(id);
     } catch (error) {
       console.error('Erreur lors de l’enregistrement du feedback', error);
-      alert('Erreur lors de l’enregistrement du feedback.');
+      this.feedbackErrorId.set(id);
     } finally {
       this.savingId.set(null);
     }
   }
 
+  statusClass(rendezVous: RendezVousMedecin): string {
+    return rendezVousStatusClass(rendezVous.statut, this.isPast(rendezVous));
+  }
+
+  statusLabel(rendezVous: RendezVousMedecin): string {
+    return rendezVousStatusLabel(rendezVous.statut, this.isPast(rendezVous));
+  }
+
   isPast(rdv: RendezVousMedecin): boolean {
-    const time = String(rdv.heure_fin).slice(0, 8);
-    const normalise = time.length === 5 ? `${time}:00` : time;
-    return new Date(`${rdv.date_rdv}T${normalise}`).getTime() < Date.now();
+    return rendezVousEstPasse(rdv.date_rdv, rdv.heure_fin);
+  }
+
+  canAddNote(rdv: RendezVousMedecin): boolean {
+    return this.isPast(rdv) && this.statusClass(rdv) !== 'annule';
   }
 
   formatDate(date: string): string {

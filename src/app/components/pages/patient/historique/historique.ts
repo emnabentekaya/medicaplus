@@ -2,6 +2,11 @@ import { TitleCasePipe, UpperCasePipe } from '@angular/common';
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { RendezVousPatient, RendezVousService } from '../../../../services/rendez-vous.service';
+import {
+  rendezVousEstPasse,
+  rendezVousStatusClass,
+  rendezVousStatusLabel,
+} from '../../../../utils/rendez-vous-status';
 
 const titleCase = new TitleCasePipe();
 const upperCase = new UpperCasePipe();
@@ -19,6 +24,7 @@ export class PatientHistorique implements OnInit {
   protected readonly medecinId = this.route.snapshot.paramMap.get('medecinId') ?? '';
   protected readonly rendezVous = signal<RendezVousPatient[]>([]);
   protected readonly isLoading = signal(true);
+  protected readonly loadError = signal(false);
 
   ngOnInit(): void {
     void this.charger();
@@ -26,14 +32,20 @@ export class PatientHistorique implements OnInit {
 
   private async charger(): Promise<void> {
     this.isLoading.set(true);
+    this.loadError.set(false);
     try {
       this.rendezVous.set(await this.rdvService.getHistoriqueAvecMedecin(this.medecinId));
     } catch (error) {
       console.error('Erreur lors du chargement de l’historique', error);
       this.rendezVous.set([]);
+      this.loadError.set(true);
     } finally {
       this.isLoading.set(false);
     }
+  }
+
+  retry(): void {
+    void this.charger();
   }
 
   get nomMedecin(): string {
@@ -54,5 +66,19 @@ export class PatientHistorique implements OnInit {
 
   formatTime(time: string): string {
     return time.slice(0, 5);
+  }
+
+  statusClass(rendezVous: RendezVousPatient): string {
+    return rendezVousStatusClass(
+      rendezVous.statut,
+      rendezVousEstPasse(rendezVous.date_rdv, rendezVous.heure_fin),
+    );
+  }
+
+  statusLabel(rendezVous: RendezVousPatient): string {
+    return rendezVousStatusLabel(
+      rendezVous.statut,
+      rendezVousEstPasse(rendezVous.date_rdv, rendezVous.heure_fin),
+    );
   }
 }

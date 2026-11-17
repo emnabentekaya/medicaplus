@@ -14,7 +14,10 @@ import { RendezVousPatient, RendezVousService } from '../../../../services/rende
 export class PatientDashboard implements OnInit {
   private readonly rdvService = inject(RendezVousService);
   protected readonly isAppointmentsLoading = signal(true);
+  protected readonly appointmentsError = signal(false);
   protected readonly cancellingAppointmentId = signal<string | null>(null);
+  protected readonly pendingCancellationId = signal<string | null>(null);
+  protected readonly cancellationError = signal('');
   protected readonly upcomingAppointments = signal<RendezVousPatient[]>([]);
 
   ngOnInit(): void {
@@ -23,28 +26,45 @@ export class PatientDashboard implements OnInit {
 
   private async loadUpcomingAppointments(): Promise<void> {
     this.isAppointmentsLoading.set(true);
+    this.appointmentsError.set(false);
     try {
       this.upcomingAppointments.set(await this.rdvService.getProchainsRendezVousPatient());
     } catch (error) {
       console.error('Erreur lors du chargement des rendez-vous du patient', error);
       this.upcomingAppointments.set([]);
+      this.appointmentsError.set(true);
     } finally {
       this.isAppointmentsLoading.set(false);
     }
   }
 
-  async cancelAppointment(id?: string): Promise<void> {
+  retryAppointments(): void {
+    void this.loadUpcomingAppointments();
+  }
+
+  requestCancellation(id?: string): void {
     if (!id || this.cancellingAppointmentId()) return;
+    this.pendingCancellationId.set(id);
+    this.cancellationError.set('');
+  }
 
-    if (!confirm('Annuler ce rendez-vous ?')) return;
+  dismissCancellation(): void {
+    if (this.cancellingAppointmentId()) return;
+    this.pendingCancellationId.set(null);
+    this.cancellationError.set('');
+  }
 
+  async confirmCancellation(id?: string): Promise<void> {
+    if (!id || this.cancellingAppointmentId() || this.pendingCancellationId() !== id) return;
     this.cancellingAppointmentId.set(id);
+    this.cancellationError.set('');
     try {
       await this.rdvService.annulerRendezVous(id);
+      this.pendingCancellationId.set(null);
       await this.loadUpcomingAppointments();
     } catch (error) {
       console.error('Erreur lors de l’annulation du rendez-vous', error);
-      alert(`Impossible d’annuler ce rendez-vous. ${this.getErrorMessage(error)}`);
+      this.cancellationError.set('Impossible d’annuler ce rendez-vous. Réessayez dans quelques instants.');
     } finally {
       this.cancellingAppointmentId.set(null);
     }
@@ -60,14 +80,6 @@ export class PatientDashboard implements OnInit {
 
   formatTime(time: string): string {
     return time.slice(0, 5);
-  }
-
-  private getErrorMessage(error: unknown): string {
-    if (typeof error === 'object' && error !== null && 'message' in error) {
-      return String(error.message);
-    }
-
-    return 'Consultez la console pour plus de détails.';
   }
 }
 

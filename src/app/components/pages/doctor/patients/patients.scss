@@ -1,13 +1,26 @@
 @use '../../../../variables' as colors;
 
-.doctor-patients-header p {
-  margin-top: 0.5rem;
-  color: colors.$ink-soft;
+.doctor-patients-header {
+  h1 {
+    margin: 0;
+    color: colors.$extra-dark-blue;
+    font-size: clamp(1.75rem, 3vw, 2.35rem);
+    letter-spacing: -0.03em;
+  }
+
+  > div > p:last-child {
+    margin-top: 0.5rem;
+    color: colors.$ink-soft;
+  }
 }
 
-.doctor-patients-header h1 {
-  font-size: clamp(1.75rem, 3vw, 2.35rem);
-  letter-spacing: -0.025em;
+.doctor-patients-eyebrow {
+  margin: 0 0 0.4rem;
+  color: colors.$brand-green;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
 }
 
 .doctor-patients-stats {
@@ -25,7 +38,7 @@
   padding: 1.5rem;
   background: colors.$white;
   border: 1px solid colors.$border;
-  border-top: 3px solid colors.$brand-blue;
+  border-left: 4px solid colors.$brand-blue;
   border-radius: var(--radius-md);
   box-shadow: 0 8px 24px rgba(10, 30, 68, 0.04);
 
@@ -40,6 +53,16 @@
     font-size: 2rem;
     color: colors.$extra-dark-blue;
   }
+}
+
+.stat-value-skeleton {
+  display: inline-block;
+  width: 2.5rem;
+  height: 1.8rem;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(90deg, #e6f0ed 25%, #f3f8f6 50%, #e6f0ed 75%);
+  background-size: 200% 100%;
+  animation: doctor-patients-skeleton 1.4s ease-in-out infinite;
 }
 
 .doctor-patients-card {
@@ -106,6 +129,11 @@
     font-size: 0.92rem;
   }
 
+  th:first-child,
+  td:first-child {
+    min-width: 13rem;
+  }
+
   tr:last-child td {
     border-bottom: none;
   }
@@ -135,7 +163,48 @@
 }
 
 .doctor-patients-empty {
-  padding: 2.5rem;
-  text-align: center;
+  padding: 2.5rem 1rem;
   color: colors.$ink-soft;
+  text-align: center;
+
+  strong {
+    color: colors.$extra-dark-blue;
+  }
+
+  p {
+    margin: 0.45rem 0 0;
+  }
+}
+
+.doctor-patients-state {
+  padding: 2.5rem 1rem;
+  color: colors.$ink-soft;
+  text-align: center;
+}
+
+.doctor-patients-error {
+  strong {
+    color: colors.$red;
+  }
+
+  p {
+    margin: 0.45rem 0 1rem;
+  }
+
+  button {
+    min-height: 42px;
+    border: 1px solid colors.$border;
+    border-radius: 999px;
+    background: colors.$white;
+    color: colors.$extra-dark-blue;
+    padding: 0.55rem 1rem;
+    font: inherit;
+    font-size: 0.84rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+}
+
+@keyframes doctor-patients-skeleton {
+  to { background-position: -200% 0; }
 }

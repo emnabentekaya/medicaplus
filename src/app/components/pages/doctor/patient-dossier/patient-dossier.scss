@@ -18,6 +18,36 @@
   font-size: 0.9rem;
 }
 
+.dossier-load-error {
+  max-width: 36rem;
+  padding: 1.4rem;
+  border: 1px solid rgba(colors.$red, 0.2);
+  border-radius: var(--radius-md);
+  background: #fffafa;
+  color: colors.$ink-soft;
+
+  strong {
+    color: colors.$red;
+  }
+
+  p {
+    margin: 0.4rem 0 1rem;
+    font-size: 0.88rem;
+  }
+
+  button {
+    min-height: 42px;
+    border: 0;
+    border-radius: 999px;
+    background: colors.$brand-green;
+    color: colors.$white;
+    padding: 0.55rem 1rem;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+  }
+}
+
 .doctor-dossier-header h1 {
   color: colors.$extra-dark-blue;
   font-size: clamp(1.6rem, 3vw, 2.2rem);
@@ -113,9 +143,24 @@
   color: colors.$red;
 }
 
+.status-badge.confirme {
+  background: colors.$light-blue-soft;
+  color: colors.$dark-blue;
+}
+
 .status-badge.termine {
   background: colors.$light-green-soft;
-  color: colors.$light-green;
+  color: colors.$brand-green;
+}
+
+.status-badge.inconnu {
+  background: colors.$dark-blue-soft;
+  color: colors.$ink-soft;
+}
+
+.feedback-error {
+  color: colors.$red;
+  font-size: 0.84rem;
 }
 
 .feedback-section {
@@ -127,6 +172,13 @@
   gap: 0.6rem;
 }
 
+.feedback-context {
+  margin: 0;
+  color: colors.$ink-soft;
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
 .feedback-section label {
   font-size: 0.82rem;
   font-weight: 600;
@@ -134,11 +186,14 @@
 }
 
 .feedback-section textarea {
+  min-height: 6rem;
+  width: 100%;
   font: inherit;
   padding: 0.75rem 0.9rem;
   border: 1px solid colors.$border;
   border-radius: var(--radius-sm);
   resize: vertical;
+  color: colors.$extra-dark-blue;
 }
 
 .feedback-section textarea:focus-visible {

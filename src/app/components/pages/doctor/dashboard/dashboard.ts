@@ -1,6 +1,8 @@
 import { TitleCasePipe, UpperCasePipe } from '@angular/common';
 import { Component, computed, inject, OnInit, signal } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
+import { RouterLink } from '@angular/router';
+import { firstValueFrom } from 'rxjs';
+import { Patient } from '../../../../models/patient.model';
 import { PatientService } from '../../../../services/patient.service';
 import { RendezVousMedecin, RendezVousService } from '../../../../services/rendez-vous.service';
 import { SupabaseService } from '../../../../services/supabase.service';
@@ -10,7 +12,7 @@ const upperCase = new UpperCasePipe();
 
 @Component({
   selector: 'app-doctor-dashboard',
-  imports: [],
+  imports: [RouterLink],
   templateUrl: './dashboard.html',
   styleUrl: './dashboard.scss',
 })
@@ -18,13 +20,16 @@ export class DoctorDashboard implements OnInit {
   private readonly patientService = inject(PatientService);
   private readonly rdvService = inject(RendezVousService);
   private readonly supabase = inject(SupabaseService);
-  private readonly patients = toSignal(this.patientService.getPatients(), { initialValue: [] });
 
-  protected readonly nomMedecin = signal('Dr');
+  protected readonly nomMedecin = signal('');
   protected readonly isDoctorLoading = signal(true);
+  protected readonly doctorProfileError = signal(false);
   protected readonly isAppointmentsLoading = signal(true);
+  protected readonly appointmentsError = signal(false);
+  protected readonly isPatientsLoading = signal(true);
+  protected readonly patientsError = signal(false);
+  protected readonly patients = signal<Patient[]>([]);
   protected readonly upcomingAppointments = signal<Array<RendezVousMedecin & { patientName: string }>>([]);
-  protected readonly nextAppointment = computed(() => this.upcomingAppointments()[0] ?? null);
   protected readonly appointmentsToday = computed(() => {
     const now = new Date();
     const today = `${now.getFullYear()}-${`${now.getMonth() + 1}`.padStart(2, '0')}-${`${now.getDate()}`.padStart(2, '0')}`;
@@ -36,12 +41,16 @@ export class DoctorDashboard implements OnInit {
   ngOnInit(): void {
     void this.loadDoctorProfile();
     void this.loadUpcomingAppointments();
+    void this.loadPatients();
   }
 
-  private async loadDoctorProfile(): Promise<void> {
+  protected async loadDoctorProfile(): Promise<void> {
+    this.isDoctorLoading.set(true);
+    this.doctorProfileError.set(false);
     try {
-      const { data: { user } } = await this.supabase.client.auth.getUser();
-      if (!user) return;
+      const { data: { user }, error: authError } = await this.supabase.client.auth.getUser();
+      if (authError) throw authError;
+      if (!user) throw new Error('Utilisateur non connecté');
 
       const { data, error } = await this.supabase.client
         .from('profiles')
@@ -49,22 +58,27 @@ export class DoctorDashboard implements OnInit {
         .eq('id', user.id)
         .single();
 
-      if (error || !data) return;
+      if (error) throw error;
+      if (!data) throw new Error('Profil médecin introuvable.');
       const nom = `${titleCase.transform(data.firstName ?? '')} ${upperCase.transform(data.lastName ?? '')}`.trim();
-      this.nomMedecin.set(nom || 'Dr');
+      this.nomMedecin.set(nom);
     } catch (error) {
       console.error('Erreur lors du chargement du profil médecin', error);
+      this.doctorProfileError.set(true);
     } finally {
       this.isDoctorLoading.set(false);
     }
   }
 
-  private async loadUpcomingAppointments(): Promise<void> {
+  protected async loadUpcomingAppointments(): Promise<void> {
     this.isAppointmentsLoading.set(true);
+    this.appointmentsError.set(false);
     try {
       const appointments = await this.rdvService.getProchainsRendezVousMedecin();
       this.upcomingAppointments.set(appointments.map((appointment) => {
-        const patient = appointment.patient;
+        const patient = Array.isArray(appointment.patient)
+          ? appointment.patient[0]
+          : appointment.patient;
         const patientName = `${titleCase.transform(patient?.firstName ?? '')} ${upperCase.transform(patient?.lastName ?? '')}`.trim();
 
         return {
@@ -75,8 +89,23 @@ export class DoctorDashboard implements OnInit {
     } catch (error) {
       console.error('Erreur lors du chargement des rendez-vous du médecin', error);
       this.upcomingAppointments.set([]);
+      this.appointmentsError.set(true);
     } finally {
       this.isAppointmentsLoading.set(false);
+    }
+  }
+
+  protected async loadPatients(): Promise<void> {
+    this.isPatientsLoading.set(true);
+    this.patientsError.set(false);
+    try {
+      this.patients.set(await firstValueFrom(this.patientService.getPatients()));
+    } catch (error) {
+      console.error('Erreur lors du chargement des patients du médecin', error);
+      this.patients.set([]);
+      this.patientsError.set(true);
+    } finally {
+      this.isPatientsLoading.set(false);
     }
   }
 

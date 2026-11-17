@@ -43,7 +43,7 @@ export interface ProfileRendezVous {
 }
 
 export interface RendezVousMedecin extends RendezVous {
-  patient?: ProfileRendezVous | null;
+  patient?: ProfileRendezVous | ProfileRendezVous[] | null;
 }
 
 export interface RendezVousPatient extends RendezVous {
@@ -66,8 +66,9 @@ export class RendezVousService {
 
   // --- CÔTÉ MÉDECIN ---
   async getMesHoraires(): Promise<HoraireMedecin[]> {
-    const { data: { user } } = await this.supabase.client.auth.getUser();
-    if (!user) return [];
+    const { data: { user }, error: authError } = await this.supabase.client.auth.getUser();
+    if (authError) throw authError;
+    if (!user) throw new Error('Utilisateur non connecté');
 
     const { data, error } = await this.supabase.client
       .from('horaires_medecin')
@@ -148,13 +149,15 @@ export class RendezVousService {
   }
 
   async getProchainsRendezVousPatient(): Promise<RendezVousPatient[]> {
-    const { data: { user } } = await this.supabase.client.auth.getUser();
-    if (!user) return [];
+    const { data: { user }, error: authError } = await this.supabase.client.auth.getUser();
+    if (authError) throw authError;
+    if (!user) throw new Error('Utilisateur non connecté');
 
     const { data, error } = await this.supabase.client
       .from('rendez_vous')
-      .select('*, medecin:doctors!rendez_vous_medecin_id_fkey(id, profil:profiles!doctors_id_fkey(id, firstName, lastName))')
+      .select('id, date_rdv, heure_debut, heure_fin, statut, medecin:doctors!rendez_vous_medecin_id_fkey(id, profil:profiles!doctors_id_fkey(id, firstName, lastName))')
       .eq('patient_id', user.id)
+      .gte('date_rdv', this.toDateKey(new Date()))
       .order('date_rdv', { ascending: true })
       .order('heure_debut', { ascending: true });
 
@@ -165,8 +168,9 @@ export class RendezVousService {
   }
 
   async getProchainsRendezVousMedecin(): Promise<RendezVousMedecin[]> {
-    const { data: { user } } = await this.supabase.client.auth.getUser();
-    if (!user) return [];
+    const { data: { user }, error: authError } = await this.supabase.client.auth.getUser();
+    if (authError) throw authError;
+    if (!user) throw new Error('Utilisateur non connecté');
 
     const { data, error } = await this.supabase.client
       .from('rendez_vous')
@@ -182,8 +186,9 @@ export class RendezVousService {
   }
 
   async getHistoriqueAvecPatient(patientId: string): Promise<RendezVousMedecin[]> {
-    const { data: { user } } = await this.supabase.client.auth.getUser();
-    if (!user) return [];
+    const { data: { user }, error: authError } = await this.supabase.client.auth.getUser();
+    if (authError) throw authError;
+    if (!user) throw new Error('Utilisateur non connecté');
 
     const { data, error } = await this.supabase.client
       .from('rendez_vous')
@@ -216,8 +221,9 @@ export class RendezVousService {
   }
 
   async getMesMedecins(): Promise<MedecinVu[]> {
-    const { data: { user } } = await this.supabase.client.auth.getUser();
-    if (!user) return [];
+    const { data: { user }, error: authError } = await this.supabase.client.auth.getUser();
+    if (authError) throw authError;
+    if (!user) throw new Error('Utilisateur non connecté');
 
     const { data, error } = await this.supabase.client
       .from('rendez_vous')
@@ -244,12 +250,13 @@ export class RendezVousService {
   }
 
   async getHistoriqueAvecMedecin(medecinId: string): Promise<RendezVousPatient[]> {
-    const { data: { user } } = await this.supabase.client.auth.getUser();
-    if (!user) return [];
+    const { data: { user }, error: authError } = await this.supabase.client.auth.getUser();
+    if (authError) throw authError;
+    if (!user) throw new Error('Utilisateur non connecté');
 
     const { data, error } = await this.supabase.client
       .from('rendez_vous')
-      .select('*, medecin:doctors!rendez_vous_medecin_id_fkey(id, profil:profiles!doctors_id_fkey(id, firstName, lastName))')
+      .select('id, medecin_id, patient_id, date_rdv, heure_debut, heure_fin, statut, feedback, medecin:doctors!rendez_vous_medecin_id_fkey(id, profil:profiles!doctors_id_fkey(id, firstName, lastName))')
       .eq('patient_id', user.id)
       .eq('medecin_id', medecinId)
       .order('date_rdv', { ascending: false })
@@ -279,18 +286,25 @@ export class RendezVousService {
 
   async getPlanningSemaine(medecinId: string, dateReference: string, jours = 7): Promise<JourDisponibilite[]> {
     const dateBase = new Date(`${dateReference}T00:00:00`);
+    const dateFin = new Date(dateBase);
+    dateFin.setDate(dateFin.getDate() + jours);
     const result: JourDisponibilite[] = [];
 
     const [horairesResult, rdvResult] = await Promise.all([
       this.supabase.client
         .from('horaires_medecin')
-        .select('*')
+        .select('jour_semaine, heure_debut, heure_fin, duree_consultation_min')
         .eq('medecin_id', medecinId),
       this.supabase.client
         .from('rendez_vous')
-        .select('date_rdv, heure_debut, heure_fin, statut')
+        .select('date_rdv, heure_debut, statut')
         .eq('medecin_id', medecinId)
+        .gte('date_rdv', dateReference)
+        .lt('date_rdv', this.toDateKey(dateFin))
     ]);
+
+    if (horairesResult.error) throw horairesResult.error;
+    if (rdvResult.error) throw rdvResult.error;
 
     const horaires = horairesResult.data ?? [];
     const reservationsParDate = new Map<string, Set<string>>();

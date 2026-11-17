@@ -3,14 +3,19 @@
 
   <div class="welcome">
     <div>
-      <h1>Bienvenue dans votre espace santé !</h1>
+      <span class="welcome-eyebrow">Votre espace personnel</span>
+      <h1>Bienvenue dans votre espace santé</h1>
       <p>
-        Gérez facilement vos rendez-vous, consultations
-        et résultats médicaux.
+        Retrouvez vos rendez-vous et les consultations de vos médecins en un seul endroit.
       </p>
     </div>
 
-    <div class="welcome-icon">✚</div>
+    <div class="welcome-icon" aria-hidden="true">
+      <svg viewBox="0 0 64 64">
+        <path d="M32 6 53 14v16c0 14-8.5 23.5-21 29C19.5 53.5 11 44 11 30V14L32 6Z"></path>
+        <path d="M32 20v24M20 32h24"></path>
+      </svg>
+    </div>
   </div>
 
   <h2 class="section-title">Accès rapide</h2>
@@ -18,43 +23,75 @@
   <div class="cards">
 
     <a routerLink="/patient/rendez-vous" class="card">
-      <div class="card-icon">▣</div>
+      <div class="card-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <rect x="3" y="5" width="18" height="16" rx="2"></rect>
+          <path d="M16 3v4M8 3v4M3 10h18M8 14h3M8 17h7"></path>
+        </svg>
+      </div>
       <h3>Mes rendez-vous</h3>
-      <p>Consultez et gérez vos rendez-vous médicaux.</p>
-      <span>Accéder →</span>
+      <p>Consultez vos prochains rendez-vous ou trouvez un créneau.</p>
+      <span>Voir mes rendez-vous <span class="card-arrow" aria-hidden="true">→</span></span>
     </a>
 
     <a routerLink="/patient/consultations" class="card">
-      <div class="card-icon">▤</div>
+      <div class="card-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <path d="M6 3h9l4 4v14H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"></path>
+          <path d="M14 3v5h5M8 12h8M8 16h8"></path>
+        </svg>
+      </div>
       <h3>Mes consultations</h3>
-      <p>Retrouvez l'historique de vos consultations.</p>
-      <span>Accéder →</span>
+      <p>Retrouvez les médecins consultés et l’historique de vos rendez-vous.</p>
+      <span>Voir mes consultations <span class="card-arrow" aria-hidden="true">→</span></span>
     </a>
 
-<!--    <a routerLink="/patient/resultats" class="card">-->
-<!--      <div class="card-icon">▧</div>-->
-<!--      <h3>Mes résultats</h3>-->
-<!--      <p>Accédez à vos résultats d'analyses médicales.</p>-->
-<!--      <span>Accéder →</span>-->
-<!--    </a>-->
-
     <a routerLink="/patient/profil" class="card">
-      <div class="card-icon">◉</div>
+      <div class="card-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <circle cx="12" cy="8" r="4"></circle>
+          <path d="M4 21a8 8 0 0 1 16 0"></path>
+        </svg>
+      </div>
       <h3>Mon profil</h3>
-      <p>Consultez vos informations personnelles.</p>
-      <span>Accéder →</span>
+      <p>Vérifiez les coordonnées associées à votre compte.</p>
+      <span>Consulter mon profil <span class="card-arrow" aria-hidden="true">→</span></span>
     </a>
 
   </div>
 
   <section class="upcoming-appointments" aria-live="polite">
-    <h2>Prochains rendez-vous</h2>
+    <div class="appointments-heading">
+      <div>
+        <h2>Prochains rendez-vous</h2>
+        <p>Les rendez-vous confirmés à venir apparaîtront ici.</p>
+      </div>
+      <a routerLink="/patient/rendez-vous">Prendre rendez-vous <span aria-hidden="true">→</span></a>
+    </div>
 
     @if (isAppointmentsLoading()) {
-      <p class="appointments-loading" role="status">Chargement de vos rendez-vous...</p>
+      <div class="appointments-loading" role="status" aria-label="Chargement des rendez-vous">
+        <span class="loading-skeleton"></span>
+        <span class="loading-skeleton"></span>
+      </div>
+    } @else if (appointmentsError()) {
+      <div class="appointments-message error" role="alert">
+        <p>Impossible de charger vos rendez-vous pour le moment.</p>
+        <button type="button" (click)="retryAppointments()">Réessayer</button>
+      </div>
     } @else if (upcomingAppointments().length === 0) {
       <div class="appointments-empty">
-        <p>Aucun rendez-vous à venir pour le moment.</p>
+        <div class="empty-calendar-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <rect x="3" y="5" width="18" height="16" rx="2"></rect>
+            <path d="M16 3v4M8 3v4M3 10h18"></path>
+          </svg>
+        </div>
+        <div>
+          <strong>Aucun rendez-vous à venir</strong>
+          <p>Vous pouvez choisir un médecin et réserver un créneau quand vous le souhaitez.</p>
+        </div>
+        <a routerLink="/patient/rendez-vous">Trouver un créneau</a>
       </div>
     } @else {
       <div class="appointments-list">
@@ -70,26 +107,37 @@
                 <strong>Dr {{ appointment.medecin?.profil?.firstName ?? '' | titlecase }} {{ appointment.medecin?.profil?.lastName ?? '' | uppercase }}</strong>
               </div>
             </div>
-            <button
-              type="button"
-              class="cancel-btn"
-              [disabled]="cancellingAppointmentId() === appointment.id"
-              (click)="cancelAppointment(appointment.id)">
-              {{ cancellingAppointmentId() === appointment.id ? 'Annulation...' : 'Annuler' }}
-            </button>
+            @if (pendingCancellationId() === appointment.id) {
+              <div class="cancel-confirmation" role="group" aria-label="Confirmer l’annulation">
+                <p>Annuler ce rendez-vous ?</p>
+                <button
+                  type="button"
+                  class="cancel-confirm"
+                  [disabled]="cancellingAppointmentId() === appointment.id"
+                  (click)="confirmCancellation(appointment.id)">
+                  {{ cancellingAppointmentId() === appointment.id ? 'Annulation...' : 'Oui, annuler' }}
+                </button>
+                <button type="button" class="cancel-keep" (click)="dismissCancellation()">
+                  Garder
+                </button>
+              </div>
+            } @else {
+              <button
+                type="button"
+                class="cancel-btn"
+                [disabled]="cancellingAppointmentId() !== null"
+                (click)="requestCancellation(appointment.id)">
+                Annuler
+              </button>
+            }
+            @if (cancellationError() && pendingCancellationId() === appointment.id) {
+              <p class="cancellation-error" role="alert">{{ cancellationError() }}</p>
+            }
           </article>
         }
       </div>
     }
   </section>
-
-  <div class="information">
-    <h3>Votre santé, notre priorité</h3>
-    <p>
-      MédicaPlus vous permet de centraliser vos informations
-      médicales et de faciliter le suivi de votre santé.
-    </p>
-  </div>
 
 </div>
 

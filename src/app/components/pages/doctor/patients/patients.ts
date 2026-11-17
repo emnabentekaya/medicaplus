@@ -1,7 +1,8 @@
 import { TitleCasePipe, UpperCasePipe } from '@angular/common';
-import { Component, computed, inject, signal } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
+import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { firstValueFrom } from 'rxjs';
+import { Patient } from '../../../../models/patient.model';
 import { PatientService } from '../../../../services/patient.service';
 
 @Component({
@@ -10,10 +11,12 @@ import { PatientService } from '../../../../services/patient.service';
   templateUrl: './patients.html',
   styleUrl: './patients.scss',
 })
-export class DoctorPatients {
+export class DoctorPatients implements OnInit {
   private readonly patientService = inject(PatientService);
-  private readonly patients = toSignal(this.patientService.getPatients(), { initialValue: [] });
 
+  protected readonly patients = signal<Patient[]>([]);
+  protected readonly isLoading = signal(true);
+  protected readonly loadError = signal(false);
   protected readonly searchTerm = signal('');
 
   protected readonly filteredPatients = computed(() => {
@@ -33,6 +36,24 @@ export class DoctorPatients {
   protected readonly withUpcomingCount = computed(
     () => this.patients().filter((patient) => patient.prochainRendezVous !== null).length,
   );
+
+  ngOnInit(): void {
+    void this.loadPatients();
+  }
+
+  protected async loadPatients(): Promise<void> {
+    this.isLoading.set(true);
+    this.loadError.set(false);
+    try {
+      this.patients.set(await firstValueFrom(this.patientService.getPatients()));
+    } catch (error) {
+      console.error('Erreur lors du chargement des patients du médecin', error);
+      this.patients.set([]);
+      this.loadError.set(true);
+    } finally {
+      this.isLoading.set(false);
+    }
+  }
 
   updateSearch(value: string): void {
     this.searchTerm.set(value);

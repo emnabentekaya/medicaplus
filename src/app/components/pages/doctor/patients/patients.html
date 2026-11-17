@@ -1,18 +1,37 @@
 <section class="doctor-patients section">
   <div class="container">
     <header class="doctor-patients-header">
-      <h1>Mes patients</h1>
-      <p>Les patients ayant au moins un rendez-vous dans votre planning.</p>
+      <div>
+        <p class="doctor-patients-eyebrow">Suivi des patients</p>
+        <h1>Mes patients</h1>
+        <p>Retrouvez les patients associés à vos rendez-vous et accédez à leur dossier.</p>
+      </div>
     </header>
 
     <div class="doctor-patients-stats">
       <article class="doctor-stat-card">
         <span>Patients suivis</span>
-        <strong>{{ totalPatients() }}</strong>
+        <strong>
+          @if (isLoading()) {
+            <span class="stat-value-skeleton" aria-hidden="true"></span>
+          } @else if (loadError()) {
+            —
+          } @else {
+            {{ totalPatients() }}
+          }
+        </strong>
       </article>
       <article class="doctor-stat-card">
         <span>Avec un prochain rendez-vous</span>
-        <strong>{{ withUpcomingCount() }}</strong>
+        <strong>
+          @if (isLoading()) {
+            <span class="stat-value-skeleton" aria-hidden="true"></span>
+          } @else if (loadError()) {
+            —
+          } @else {
+            {{ withUpcomingCount() }}
+          }
+        </strong>
       </article>
     </div>
 
@@ -24,11 +43,20 @@
           placeholder="Rechercher un patient"
           aria-label="Rechercher un patient"
           [value]="searchTerm()"
+          [disabled]="isLoading() || loadError()"
           (input)="updateSearch($any($event.target).value)"
         />
       </div>
 
-      @if (filteredPatients().length > 0) {
+      @if (isLoading()) {
+        <div class="doctor-patients-state" role="status">Chargement de vos patients...</div>
+      } @else if (loadError()) {
+        <div class="doctor-patients-state doctor-patients-error" role="alert">
+          <strong>La liste des patients n’a pas pu être chargée.</strong>
+          <p>Vérifiez votre connexion, puis réessayez.</p>
+          <button type="button" (click)="loadPatients()">Réessayer</button>
+        </div>
+      } @else if (filteredPatients().length > 0) {
         <div class="doctor-patients-table-wrapper">
           <table class="doctor-patients-table">
             <thead>
@@ -59,7 +87,14 @@
           </table>
         </div>
       } @else {
-        <p class="doctor-patients-empty">Aucun patient trouvé.</p>
+        <div class="doctor-patients-empty">
+          <strong>{{ searchTerm().trim() ? 'Aucun résultat' : 'Aucun patient pour le moment' }}</strong>
+          <p>
+            {{ searchTerm().trim()
+              ? 'Essayez avec un autre nom, une adresse e-mail ou un numéro de téléphone.'
+              : 'Les patients associés à vos rendez-vous apparaîtront ici.' }}
+          </p>
+        </div>
       }
     </div>
   </div>

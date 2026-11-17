@@ -1,91 +1,117 @@
 <section class="doctor-dashboard section">
   <div class="container">
     <header class="doctor-dashboard-header">
-      <h1>Bonjour Dr
+      <div>
+        <p class="doctor-dashboard-eyebrow">Votre espace professionnel</p>
+        <h1>Bonjour Dr
         @if (isDoctorLoading()) {
           <span class="doctor-name-skeleton" aria-label="Chargement du nom du médecin"></span>
         } @else {
-          {{ nomMedecin() }}
+          {{ nomMedecin() || 'Médecin' }}
         }
-      </h1>
-      <p>Voici le résumé de votre activité.</p>
+        </h1>
+        <p>Voici le résumé de votre activité.</p>
+      </div>
+      <a routerLink="/medecin/disponibilites" class="dashboard-header-action">Gérer mes disponibilités</a>
     </header>
+
+    @if (doctorProfileError()) {
+      <div class="dashboard-inline-error" role="alert">
+        <span>Le nom du profil n’a pas pu être chargé.</span>
+        <button type="button" (click)="loadDoctorProfile()">Réessayer</button>
+      </div>
+    }
 
     <div class="doctor-dashboard-stats">
       <article class="doctor-stat-card">
-        <span>Rendez-vous aujourd'hui</span>
+        <span>Rendez-vous aujourd’hui</span>
         <strong>
           @if (isAppointmentsLoading()) {
             <span class="stat-value-skeleton" aria-hidden="true"></span>
+          } @else if (appointmentsError()) {
+            <span class="stat-unavailable" aria-label="Indisponible">—</span>
           } @else {
             {{ appointmentsToday() }}
           }
         </strong>
+        <small>dans votre agenda</small>
       </article>
       <article class="doctor-stat-card">
         <span>Rendez-vous à venir</span>
         <strong>
           @if (isAppointmentsLoading()) {
             <span class="stat-value-skeleton" aria-hidden="true"></span>
+          } @else if (appointmentsError()) {
+            <span class="stat-unavailable" aria-label="Indisponible">—</span>
           } @else {
             {{ upcomingAppointments().length }}
           }
         </strong>
-      </article>
-      <article class="doctor-stat-card">
-        <span>Consultations terminées</span>
-        <strong>0</strong>
+        <small>confirmés et à venir</small>
       </article>
       <article class="doctor-stat-card">
         <span>Patients suivis</span>
-        <strong>{{ patientsSuivis() }}</strong>
+        <strong>
+          @if (isPatientsLoading()) {
+            <span class="stat-value-skeleton" aria-hidden="true"></span>
+          } @else if (patientsError()) {
+            <span class="stat-unavailable" aria-label="Indisponible">—</span>
+          } @else {
+            {{ patientsSuivis() }}
+          }
+        </strong>
+        <small>liés à vos rendez-vous</small>
       </article>
     </div>
 
-    <article class="doctor-next-appointment">
-
-      @if (isAppointmentsLoading()) {
-        <div class="appointment-loading" role="status">Chargement du prochain rendez-vous...</div>
-      } @else if (nextAppointment(); as appointment) {
-        <span class="doctor-next-appointment-label">Prochain rendez-vous</span>
-        <div class="doctor-next-appointment-content">
-          <div class="doctor-next-appointment-date">
-            <strong>{{ formatDate(appointment.date_rdv) }}</strong>
-            <span>{{ formatTime(appointment.heure_debut) }}</span>
-          </div>
-          <div class="doctor-next-appointment-patient">
-            <span>Patient</span>
-            <strong>{{ appointment.patientName }}</strong>
-            <small>Jusqu'à {{ formatTime(appointment.heure_fin) }}</small>
-          </div>
-        </div>
-      } @else {
-        <strong>Aucun rendez-vous à venir</strong>
-      }
-    </article>
+    @if (patientsError()) {
+      <div class="dashboard-inline-error" role="alert">
+        <span>Le nombre de patients suivis n’a pas pu être chargé.</span>
+        <button type="button" (click)="loadPatients()">Réessayer</button>
+      </div>
+    }
 
     <div class="doctor-agenda">
       <div class="doctor-agenda-heading">
-        <h2>Mon agenda</h2>
+        <div>
+          <p class="doctor-dashboard-eyebrow">À suivre</p>
+          <h2>Mon agenda</h2>
+        </div>
         @if (!isAppointmentsLoading()) {
-          <span>{{ upcomingAppointments().length }} à venir</span>
+          <span>{{ upcomingAppointments().length }} rendez-vous</span>
         }
       </div>
       @if (isAppointmentsLoading()) {
         <div class="doctor-agenda-loading" role="status">Chargement de l’agenda...</div>
+      } @else if (appointmentsError()) {
+        <div class="doctor-agenda-empty doctor-agenda-error" role="alert">
+          <strong>Votre agenda n’a pas pu être chargé.</strong>
+          <p>Vérifiez votre connexion, puis réessayez.</p>
+          <button type="button" (click)="loadUpcomingAppointments()">Réessayer</button>
+        </div>
       } @else if (upcomingAppointments().length === 0) {
         <div class="doctor-agenda-empty">
-          <p>Aucun rendez-vous aujourd'hui.</p>
+          <strong>Aucun rendez-vous à venir</strong>
+          <p>Vos prochains rendez-vous confirmés apparaîtront ici.</p>
+          <a routerLink="/medecin/disponibilites">Consulter mes disponibilités</a>
         </div>
       } @else {
         <div class="doctor-agenda-list">
           @for (appointment of upcomingAppointments(); track appointment.id) {
             <article class="doctor-agenda-item">
-              <div>
+              <div class="agenda-date">
                 <strong>{{ formatDate(appointment.date_rdv) }}</strong>
-                <span>{{ formatTime(appointment.heure_debut) }} - {{ formatTime(appointment.heure_fin) }}</span>
+                <span>{{ formatTime(appointment.heure_debut) }} – {{ formatTime(appointment.heure_fin) }}</span>
               </div>
-              <small>{{ appointment.patientName }}</small>
+              <div class="agenda-patient">
+                <span>Patient</span>
+                <strong>{{ appointment.patientName }}</strong>
+              </div>
+              @if (appointment.patient_id) {
+                <a [routerLink]="['/medecin/patients', appointment.patient_id]" aria-label="Ouvrir le dossier de {{ appointment.patientName }}">
+                  Voir le dossier
+                </a>
+              }
             </article>
           }
         </div>

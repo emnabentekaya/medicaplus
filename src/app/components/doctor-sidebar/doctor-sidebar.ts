@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, input, output } from '@angular/core';
 import { NgOptimizedImage } from '@angular/common';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { SupabaseService } from '../../services/supabase.service';
@@ -12,6 +12,9 @@ import { SupabaseService } from '../../services/supabase.service';
 export class DoctorSidebar {
   private readonly supabase = inject(SupabaseService);
   private readonly router = inject(Router);
+
+  readonly menuOpen = input(false);
+  readonly navigationSelected = output<void>();
 
   async logout(): Promise<void> {
     await this.supabase.client.auth.signOut();

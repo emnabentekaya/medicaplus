@@ -3,11 +3,26 @@
   <a routerLink="/patient/consultations" class="back-link">← Mes consultations</a>
 
   @if (isLoading()) {
-    <p class="loading-state">Chargement...</p>
+    <div class="loading-state" role="status">
+      <span class="loading-skeleton"></span>
+      <span class="loading-skeleton"></span>
+      <p>Chargement de votre historique...</p>
+    </div>
+  } @else if (loadError()) {
+    <div class="empty-state error-state" role="alert">
+      <h2>L’historique n’a pas pu être chargé</h2>
+      <p>Vérifiez votre connexion, puis réessayez.</p>
+      <button type="button" class="retry-button" (click)="retry()">Réessayer</button>
+    </div>
   } @else if (rendezVous().length === 0) {
     <div class="empty-state">
-      <div class="empty-icon">▤</div>
-      <h3>Aucun historique</h3>
+      <div class="empty-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <path d="M6 3h9l4 4v14H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"></path>
+          <path d="M14 3v5h5M8 12h8M8 16h8"></path>
+        </svg>
+      </div>
+      <h2>Aucun historique pour le moment</h2>
       <p>Aucun rendez-vous trouvé avec ce médecin.</p>
     </div>
   } @else {
@@ -24,7 +39,9 @@
               <strong>{{ formatDate(rdv.date_rdv) }}</strong>
               <span>{{ formatTime(rdv.heure_debut) }} - {{ formatTime(rdv.heure_fin) }}</span>
             </div>
-            <span class="status-badge" [class]="rdv.statut">{{ rdv.statut }}</span>
+            <span class="status-badge" [class]="statusClass(rdv)">
+              {{ statusLabel(rdv) }}
+            </span>
           </div>
 
           @if (rdv.feedback) {
