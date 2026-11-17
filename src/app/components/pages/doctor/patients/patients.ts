@@ -1,10 +1,12 @@
+import { TitleCasePipe, UpperCasePipe } from '@angular/common';
 import { Component, computed, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
+import { RouterLink } from '@angular/router';
 import { PatientService } from '../../../../services/patient.service';
 
 @Component({
   selector: 'app-doctor-patients',
-  imports: [],
+  imports: [RouterLink, TitleCasePipe, UpperCasePipe],
   templateUrl: './patients.html',
   styleUrl: './patients.scss',
 })

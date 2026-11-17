@@ -1,7 +1,11 @@
 
+import { TitleCasePipe, UpperCasePipe } from '@angular/common';
 import { Component, signal } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { SupabaseService } from '../../../services/supabase.service';
+
+const titleCase = new TitleCasePipe();
+const upperCase = new UpperCasePipe();
 
 @Component({
   selector: 'app-patient',
@@ -32,7 +36,7 @@ export class Patient {
         .single();
 
       if (data) {
-        this.patientName.set(`${data.firstName} ${data.lastName}`);
+        this.patientName.set(`${titleCase.transform(data.firstName)} ${upperCase.transform(data.lastName)}`);
       }
     }
   }

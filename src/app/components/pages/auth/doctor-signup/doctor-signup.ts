@@ -39,6 +39,13 @@ export class DoctorSignup {
     'Gynécologie',
     'Ophtalmologie',
     'Orthopédie',
+    'Urologie',
+    'Oncologie',
+    'Neurologie',
+    'Pneumologie',
+    'Rhumatologie',
+    'Endocrinologie',
+    'Stomatologiee',
     'Autre spécialité',
   ];
 
@@ -49,7 +56,10 @@ export class DoctorSignup {
       email: ['', [Validators.required, Validators.email, Validators.maxLength(120)]],
       telephone: ['', [Validators.required, Validators.pattern(/^[0-9+().\s-]{8,22}$/)]],
       specialite: ['', [Validators.required]],
-      identifiantProfessionnel: ['', [Validators.required, Validators.minLength(4), Validators.maxLength(40)]],
+      numeroOrdre: [
+        '',
+        [Validators.required, Validators.minLength(4), Validators.maxLength(40)],
+      ],
       password: ['', [Validators.required, Validators.minLength(8), Validators.maxLength(72)]],
       confirmPassword: ['', [Validators.required]],
     },
@@ -65,7 +75,7 @@ export class DoctorSignup {
     this.submitting.set(true);
     this.errorMessage.set('');
 
-    const { prenom, nom, email, telephone, specialite, identifiantProfessionnel, password } =
+    const { prenom, nom, email, telephone, specialite, numeroOrdre, password } =
       this.form.getRawValue();
 
     const { data, error } = await this.supabase.client.auth.signUp({
@@ -78,7 +88,7 @@ export class DoctorSignup {
           phoneNumber: telephone,
           role: 'medecin',
           specialty: specialite,
-          professionalId: identifiantProfessionnel,
+          professionalId: numeroOrdre,
         },
       },
     });
@@ -97,7 +107,7 @@ export class DoctorSignup {
       {
         id: data.user.id,
         specialty: specialite,
-        professionalId: identifiantProfessionnel,
+        professionalId: numeroOrdre,
       },
     ]);
 

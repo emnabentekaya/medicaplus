@@ -26,7 +26,7 @@
               <option value="">-- Sélectionnez --</option>
               @for (m of filteredMedecins(); track m.id) {
                 <option [value]="m.id">
-                  Dr. {{ m.firstName }} {{ m.lastName }} - {{ m.specialty }}
+                  Dr. {{ m.firstName | titlecase }} {{ m.lastName | uppercase }} - {{ m.specialty }}
                 </option>
               }
             </select>
@@ -81,17 +81,6 @@
       </div>
     }
 
-    @case ('consultations') {
-      <div class="empty-state">
-        <div class="empty-icon">▤</div>
-        <h3>Historique des consultations</h3>
-        <p>
-          Vous retrouverez ici l'historique
-          de vos consultations médicales.
-        </p>
-      </div>
-    }
-
     @case ('resultats') {
       <div class="empty-state">
         <div class="empty-icon">▧</div>
@@ -110,11 +99,11 @@
         <div class="profile-card">
           <div class="profile-field">
             <span>Prénom</span>
-            <strong>{{ p.firstName }}</strong>
+            <strong>{{ p.firstName | titlecase }}</strong>
           </div>
           <div class="profile-field">
             <span>Nom</span>
-            <strong>{{ p.lastName }}</strong>
+            <strong>{{ p.lastName | uppercase }}</strong>
           </div>
           <div class="profile-field">
             <span>Email</span>

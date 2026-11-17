@@ -1,6 +1,10 @@
+import { TitleCasePipe, UpperCasePipe } from '@angular/common';
 import { Injectable, computed, inject, signal } from '@angular/core';
 import { Utilisateur } from '../models/utilisateur.model';
 import { SupabaseService } from './supabase.service';
+
+const titleCase = new TitleCasePipe();
+const upperCase = new UpperCasePipe();
 
 interface ProfileRow {
   id: string;
@@ -39,7 +43,7 @@ export class UtilisateurService {
     this.utilisateurs.set(
       data.map((row) => ({
         id: row.id,
-        nom: `${row.firstName} ${row.lastName}`,
+        nom: `${titleCase.transform(row.firstName)} ${upperCase.transform(row.lastName)}`,
         role: row.role,
         email: row.email,
         telephone: row.phoneNumber,

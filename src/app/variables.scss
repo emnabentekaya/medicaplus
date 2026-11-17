@@ -17,4 +17,6 @@ $border: #dbe3e0;
 // Teintes claires dérivées, pour les fonds (badges, survols)
 $dark-blue-soft: color.scale($dark-blue, $lightness: 90%);
 $light-blue-soft: color.scale($light-blue, $lightness: 85%);
+$light-green-soft: color.scale($light-green, $lightness: 85%);
+$red-soft: color.scale($red, $lightness: 85%);
 $ink-soft: color.scale($extra-dark-blue, $lightness: 45%);

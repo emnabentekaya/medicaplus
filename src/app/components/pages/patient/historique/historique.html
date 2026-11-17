@@ -1,0 +1,41 @@
+<div class="content-page">
+
+  <a routerLink="/patient/consultations" class="back-link">← Mes consultations</a>
+
+  @if (isLoading()) {
+    <p class="loading-state">Chargement...</p>
+  } @else if (rendezVous().length === 0) {
+    <div class="empty-state">
+      <div class="empty-icon">▤</div>
+      <h3>Aucun historique</h3>
+      <p>Aucun rendez-vous trouvé avec ce médecin.</p>
+    </div>
+  } @else {
+    <div class="page-heading">
+      <h1>{{ nomMedecin }}</h1>
+      <p>Historique de vos rendez-vous avec ce médecin.</p>
+    </div>
+
+    <div class="historique-list">
+      @for (rdv of rendezVous(); track rdv.id) {
+        <article class="historique-item">
+          <div class="historique-item-header">
+            <div>
+              <strong>{{ formatDate(rdv.date_rdv) }}</strong>
+              <span>{{ formatTime(rdv.heure_debut) }} - {{ formatTime(rdv.heure_fin) }}</span>
+            </div>
+            <span class="status-badge" [class]="rdv.statut">{{ rdv.statut }}</span>
+          </div>
+
+          @if (rdv.feedback) {
+            <div class="feedback-readonly">
+              <span>Notes du médecin</span>
+              <p>{{ rdv.feedback }}</p>
+            </div>
+          }
+        </article>
+      }
+    </div>
+  }
+
+</div>

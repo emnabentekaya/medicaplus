@@ -1,0 +1,32 @@
+<div class="content-page">
+
+  <div class="page-heading">
+    <h1>Mes consultations</h1>
+    <p>Retrouvez l'historique de vos consultations, médecin par médecin.</p>
+  </div>
+
+  @if (isLoading()) {
+    <p class="loading-state">Chargement...</p>
+  } @else if (medecins().length === 0) {
+    <div class="empty-state">
+      <div class="empty-icon">▤</div>
+      <h3>Aucune consultation</h3>
+      <p>
+        Vous n'avez pas encore eu de rendez-vous avec un médecin.
+      </p>
+    </div>
+  } @else {
+    <div class="medecins-list">
+      @for (m of medecins(); track m.id) {
+        <article class="medecin-card">
+          <div>
+            <strong>Dr. {{ m.firstName | titlecase }} {{ m.lastName | uppercase }}</strong>
+            <span>{{ m.specialty }}</span>
+          </div>
+          <a [routerLink]="['/patient/historique', m.id]">Voir l'historique</a>
+        </article>
+      }
+    </div>
+  }
+
+</div>

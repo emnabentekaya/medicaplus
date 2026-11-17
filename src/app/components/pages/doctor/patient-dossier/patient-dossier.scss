@@ -1,0 +1,219 @@
+@use '../../../../variables' as colors;
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 1.5rem;
+  color: colors.$ink-soft;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.back-link:hover {
+  color: colors.$dark-blue;
+}
+
+.loading-state,
+.empty-state-text {
+  color: colors.$ink-soft;
+  font-size: 0.9rem;
+}
+
+.doctor-dossier-header h1 {
+  color: colors.$extra-dark-blue;
+  font-size: 1.5rem;
+  margin: 0 0 0.4rem;
+}
+
+.doctor-dossier-header p {
+  color: colors.$ink-soft;
+  font-size: 0.9rem;
+}
+
+.patient-info-card {
+  margin-top: 1.5rem;
+  background: colors.$white;
+  border: 1px solid colors.$border;
+  border-radius: var(--radius-sm);
+  padding: 1.4rem 1.75rem;
+  display: flex;
+  gap: 3rem;
+  max-width: 36rem;
+}
+
+.profile-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.profile-field span {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: colors.$ink-soft;
+}
+
+.profile-field strong {
+  color: colors.$extra-dark-blue;
+  font-size: 0.98rem;
+}
+
+.section-title {
+  margin: 2.25rem 0 1.25rem;
+  color: colors.$extra-dark-blue;
+  font-size: 1.2rem;
+}
+
+.dossier-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.dossier-item {
+  background: colors.$white;
+  border: 1px solid colors.$border;
+  border-left: 3px solid colors.$light-blue;
+  border-radius: var(--radius-sm);
+  padding: 1.25rem 1.5rem;
+}
+
+.dossier-item-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.dossier-item-header strong {
+  display: block;
+  color: colors.$extra-dark-blue;
+}
+
+.dossier-item-header span {
+  font-size: 0.85rem;
+  color: colors.$ink-soft;
+}
+
+.status-badge {
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.3rem 0.7rem;
+  border-radius: var(--radius-sm);
+  text-transform: capitalize;
+  background: colors.$light-blue-soft;
+  color: colors.$light-blue;
+  flex-shrink: 0;
+}
+
+.status-badge.annule {
+  background: colors.$red-soft;
+  color: colors.$red;
+}
+
+.status-badge.termine {
+  background: colors.$light-green-soft;
+  color: colors.$light-green;
+}
+
+.feedback-section {
+  margin-top: 1.1rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid colors.$border;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.feedback-section label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: colors.$ink-soft;
+}
+
+.feedback-section textarea {
+  font: inherit;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid colors.$border;
+  border-radius: var(--radius-sm);
+  resize: vertical;
+}
+
+.feedback-section textarea:focus-visible {
+  outline: 2px solid colors.$light-blue;
+  outline-offset: 1px;
+}
+
+.feedback-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.feedback-actions button {
+  font: inherit;
+  font-weight: 600;
+  font-size: 0.85rem;
+  padding: 0.6rem 1.2rem;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: colors.$dark-blue;
+  color: #fff;
+  cursor: pointer;
+}
+
+.feedback-actions button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.feedback-cancel {
+  background: transparent !important;
+  color: colors.$ink-soft !important;
+}
+
+.feedback-saved-message {
+  color: colors.$light-green;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+.feedback-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: colors.$ink-soft;
+}
+
+.feedback-text {
+  color: colors.$extra-dark-blue;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.feedback-empty {
+  color: colors.$ink-soft;
+  font-size: 0.88rem;
+  font-style: italic;
+  margin: 0;
+}
+
+.feedback-edit-btn {
+  align-self: flex-start;
+  font: inherit;
+  font-weight: 600;
+  font-size: 0.82rem;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: colors.$dark-blue;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+  .patient-info-card {
+    flex-direction: column;
+    gap: 1rem;
+  }
+}

@@ -11,11 +11,11 @@
       <div class="profile-card">
         <div class="profile-field">
           <span>Prénom</span>
-          <strong>{{ p.firstName }}</strong>
+          <strong>{{ p.firstName | titlecase }}</strong>
         </div>
         <div class="profile-field">
           <span>Nom</span>
-          <strong>{{ p.lastName }}</strong>
+          <strong>{{ p.lastName | uppercase }}</strong>
         </div>
         <div class="profile-field">
           <span>Email</span>
@@ -30,7 +30,7 @@
           <strong>{{ p.doctors?.specialty }}</strong>
         </div>
         <div class="profile-field">
-          <span>Identifiant professionnel</span>
+          <span>Numéro d'ordre</span>
           <strong>{{ p.doctors?.professionalId }}</strong>
         </div>
       </div>

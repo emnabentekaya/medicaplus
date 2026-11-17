@@ -39,6 +39,30 @@ export class PatientService {
     return data;
   }
 
+  // Récupérer les infos d'un patient précis (dossier côté médecin)
+  async getPatientInfo(patientId: string): Promise<Patient | null> {
+    const { data, error } = await this.supabase.client
+      .from('profiles')
+      .select('id, firstName, lastName, email, phoneNumber')
+      .eq('id', patientId)
+      .eq('role', 'patient')
+      .single();
+
+    if (error || !data) {
+      return null;
+    }
+
+    return {
+      id: data.id,
+      prenom: data.firstName ?? '',
+      nom: data.lastName ?? '',
+      email: data.email ?? '',
+      telephone: data.phoneNumber ?? '',
+      nombreRendezVous: 0,
+      prochainRendezVous: null,
+    };
+  }
+
   private async loadPatients(): Promise<Patient[]> {
     const { data: { user } } = await this.supabase.client.auth.getUser();
     if (!user) {

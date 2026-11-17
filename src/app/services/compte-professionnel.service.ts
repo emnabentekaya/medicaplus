@@ -1,7 +1,11 @@
+import { TitleCasePipe, UpperCasePipe } from '@angular/common';
 import { Injectable, inject, signal } from '@angular/core';
 import { CompteProfessionnel, StatutCompteProfessionnel } from '../models/compte-professionnel.model';
 import { SupabaseService } from './supabase.service';
 import { UtilisateurService } from './utilisateur.service';
+
+const titleCase = new TitleCasePipe();
+const upperCase = new UpperCasePipe();
 
 interface ProfileRow {
   id: string;
@@ -67,7 +71,7 @@ export class CompteProfessionnelService {
     return data.map((row) => ({
       id: row.id,
       type: 'medecin' as const,
-      nom: `Dr ${row.firstName} ${row.lastName}`,
+      nom: `Dr ${titleCase.transform(row.firstName)} ${upperCase.transform(row.lastName)}`,
       email: row.email,
       telephone: row.phoneNumber,
       specialiteOuAnalyses: row.doctors?.specialty ?? '',

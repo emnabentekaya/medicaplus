@@ -1,8 +1,12 @@
+import { TitleCasePipe, UpperCasePipe } from '@angular/common';
 import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { PatientService } from '../../../../services/patient.service';
 import { RendezVousMedecin, RendezVousService } from '../../../../services/rendez-vous.service';
 import { SupabaseService } from '../../../../services/supabase.service';
+
+const titleCase = new TitleCasePipe();
+const upperCase = new UpperCasePipe();
 
 @Component({
   selector: 'app-doctor-dashboard',
@@ -46,7 +50,8 @@ export class DoctorDashboard implements OnInit {
         .single();
 
       if (error || !data) return;
-      this.nomMedecin.set(`${data.firstName ?? ''} ${data.lastName ?? ''}`.trim() || 'Dr');
+      const nom = `${titleCase.transform(data.firstName ?? '')} ${upperCase.transform(data.lastName ?? '')}`.trim();
+      this.nomMedecin.set(nom || 'Dr');
     } catch (error) {
       console.error('Erreur lors du chargement du profil médecin', error);
     } finally {
@@ -60,7 +65,7 @@ export class DoctorDashboard implements OnInit {
       const appointments = await this.rdvService.getProchainsRendezVousMedecin();
       this.upcomingAppointments.set(appointments.map((appointment) => {
         const patient = appointment.patient;
-        const patientName = `${patient?.firstName ?? ''} ${patient?.lastName ?? ''}`.trim();
+        const patientName = `${titleCase.transform(patient?.firstName ?? '')} ${upperCase.transform(patient?.lastName ?? '')}`.trim();
 
         return {
           ...appointment,

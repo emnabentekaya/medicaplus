@@ -10,7 +10,7 @@
         <article class="doctor-card">
           <span class="doctor-card-avatar">{{ medecin.prenom[0] }}{{ medecin.nom[0] }}</span>
           <div class="doctor-card-body">
-            <h2>Dr {{ medecin.prenom }} {{ medecin.nom }}</h2>
+            <h2>Dr {{ medecin.prenom | titlecase }} {{ medecin.nom | uppercase }}</h2>
             <span class="doctor-card-specialty">{{ medecin.specialite }}</span>
             <dl class="doctor-card-contact">
               <div>

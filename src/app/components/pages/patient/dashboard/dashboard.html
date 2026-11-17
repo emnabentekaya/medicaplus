@@ -31,12 +31,12 @@
       <span>Accéder →</span>
     </a>
 
-    <a routerLink="/patient/resultats" class="card">
-      <div class="card-icon">▧</div>
-      <h3>Mes résultats</h3>
-      <p>Accédez à vos résultats d'analyses médicales.</p>
-      <span>Accéder →</span>
-    </a>
+<!--    <a routerLink="/patient/resultats" class="card">-->
+<!--      <div class="card-icon">▧</div>-->
+<!--      <h3>Mes résultats</h3>-->
+<!--      <p>Accédez à vos résultats d'analyses médicales.</p>-->
+<!--      <span>Accéder →</span>-->
+<!--    </a>-->
 
     <a routerLink="/patient/profil" class="card">
       <div class="card-icon">◉</div>
@@ -67,7 +67,7 @@
               </div>
               <div class="appointment-doctor">
                 <span>Médecin</span>
-                <strong>Dr {{ appointment.medecin?.profil?.firstName ?? '' }} {{ appointment.medecin?.profil?.lastName ?? '' }}</strong>
+                <strong>Dr {{ appointment.medecin?.profil?.firstName ?? '' | titlecase }} {{ appointment.medecin?.profil?.lastName ?? '' | uppercase }}</strong>
               </div>
             </div>
             <button

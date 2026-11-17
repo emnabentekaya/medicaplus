@@ -43,10 +43,11 @@
     </div>
 
     <article class="doctor-next-appointment">
-      <span class="doctor-next-appointment-label">Prochain rendez-vous</span>
+
       @if (isAppointmentsLoading()) {
         <div class="appointment-loading" role="status">Chargement du prochain rendez-vous...</div>
       } @else if (nextAppointment(); as appointment) {
+        <span class="doctor-next-appointment-label">Prochain rendez-vous</span>
         <div class="doctor-next-appointment-content">
           <div class="doctor-next-appointment-date">
             <strong>{{ formatDate(appointment.date_rdv) }}</strong>
@@ -60,7 +61,6 @@
         </div>
       } @else {
         <strong>Aucun rendez-vous à venir</strong>
-        <span>Les prochains rendez-vous confirmés apparaîtront ici.</span>
       }
     </article>
 

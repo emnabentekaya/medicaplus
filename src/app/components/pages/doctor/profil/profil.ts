@@ -1,3 +1,4 @@
+import { TitleCasePipe, UpperCasePipe } from '@angular/common';
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { MedecinService } from '../../../../services/medecin.service';
 
@@ -11,7 +12,7 @@ interface MonProfilMedecin {
 
 @Component({
   selector: 'app-doctor-profil',
-  imports: [],
+  imports: [TitleCasePipe, UpperCasePipe],
   templateUrl: './profil.html',
   styleUrl: './profil.scss',
 })
