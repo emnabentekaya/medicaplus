@@ -42,6 +42,7 @@
   <main class="main-content">
 
     <header class="topbar">
+
       <button class="menu-toggle" (click)="toggleMenu()">
         ☰
       </button>
@@ -51,12 +52,23 @@
         <p>Bienvenue sur votre espace MédicaPlus</p>
       </div>
 
+      <!-- Informations du patient -->
       <div class="topbar-user">
+
         <span class="user-avatar">
-          {{ patientName().charAt(0).toUpperCase() }}
+
+          @if (patientImage()) {
+            <img [src]="patientImage()" alt="Photo du patient">
+          } @else {
+            {{ patientName().charAt(0).toUpperCase() }}
+          }
+
         </span>
+
         <span>{{ patientName() }}</span>
+
       </div>
+
     </header>
 
     <section class="page-content">
@@ -66,4 +78,3 @@
   </main>
 
 </div>
-

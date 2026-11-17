@@ -1,3 +1,4 @@
+
 @use '../../../variables' as colors;
 
 .doctors-page-header {
@@ -42,22 +43,35 @@
 
   .doctor-card-avatar {
     flex-shrink: 0;
-    display: inline-flex;
+    display: flex;
     align-items: center;
     justify-content: center;
-    width: 48px;
-    height: 48px;
+    width: 64px;
+    height: 64px;
     border-radius: 50%;
+    overflow: hidden;
     background: colors.$dark-blue-soft;
     color: colors.$dark-blue;
     font-weight: 700;
     font-size: 0.95rem;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
   }
 
-  .doctor-card-body h2 {
-    font-family: var(--font-body);
-    font-size: 1.05rem;
-    font-weight: 700;
+  .doctor-card-body {
+    min-width: 0;
+    flex: 1;
+
+    h2 {
+      font-family: var(--font-body);
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
   }
 
   .doctor-card-specialty {
@@ -81,6 +95,7 @@
       display: flex;
       gap: 0.4rem;
       font-size: 0.88rem;
+      overflow-wrap: anywhere;
     }
 
     dt {

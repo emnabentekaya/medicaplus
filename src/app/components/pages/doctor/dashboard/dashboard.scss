@@ -1,4 +1,9 @@
+
 @use '../../../../variables' as colors;
+
+/* ==============================
+   En-tête du tableau de bord
+================================= */
 
 .doctor-dashboard-header p {
   margin-top: 0.5rem;
@@ -30,6 +35,43 @@
   height: 1.8rem;
 }
 
+/* ==============================
+   Photo et identité du médecin
+================================= */
+
+.doctor-dashboard-identity {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+}
+
+.doctor-dashboard-avatar {
+  width: 75px;
+  height: 75px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid colors.$light-blue;
+  background: colors.$light-blue-soft;
+}
+
+.doctor-dashboard-avatar-fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: colors.$extra-dark-blue;
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.doctor-dashboard-welcome {
+  min-width: 0;
+}
+
+/* ==============================
+   Statistiques
+================================= */
+
 .doctor-dashboard-stats {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -59,6 +101,10 @@
     color: colors.$extra-dark-blue;
   }
 }
+
+/* ==============================
+   Prochain rendez-vous
+================================= */
 
 .doctor-next-appointment {
   margin-top: 1.5rem;
@@ -115,13 +161,9 @@
   font-size: 0.88rem;
 }
 
-@media (max-width: 480px) {
-  .doctor-next-appointment-content {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 0.9rem;
-  }
-}
+/* ==============================
+   Agenda
+================================= */
 
 .doctor-agenda {
   margin-top: 2.5rem;
@@ -202,6 +244,10 @@
   color: colors.$ink-soft;
 }
 
+/* ==============================
+   Responsive
+================================= */
+
 @media (max-width: 900px) {
   .doctor-dashboard-stats {
     grid-template-columns: repeat(2, 1fr);
@@ -211,6 +257,22 @@
 @media (max-width: 480px) {
   .doctor-dashboard-stats {
     grid-template-columns: 1fr;
+  }
+
+  .doctor-dashboard-identity {
+    align-items: flex-start;
+    gap: 0.8rem;
+  }
+
+  .doctor-dashboard-avatar {
+    width: 60px;
+    height: 60px;
+  }
+
+  .doctor-next-appointment-content {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.9rem;
   }
 
   .doctor-agenda-item {

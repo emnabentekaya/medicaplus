@@ -16,8 +16,12 @@ const upperCase = new UpperCasePipe();
   styleUrl: './patient.scss'
 })
 export class Patient {
+
   menuOpen = signal(false);
+
   patientName = signal('Patient');
+
+  patientImage = signal<string | null>(null);
 
   constructor(
     private supabase: SupabaseService,
@@ -27,19 +31,35 @@ export class Patient {
   }
 
   async loadPatient() {
-    const { data: { user } } = await this.supabase.client.auth.getUser();
+
+    const { data: { user } } =
+      await this.supabase.client.auth.getUser();
 
     if (user) {
-      const { data } = await this.supabase.client
+
+      const { data, error } = await this.supabase.client
         .from('profiles')
-        .select('"firstName", "lastName"')
+        .select('"firstName", "lastName", image_url')
         .eq('id', user.id)
         .single();
 
-      if (data) {
-        this.patientName.set(`${titleCase.transform(data.firstName)} ${upperCase.transform(data.lastName)}`);
+      if (error) {
+        console.error('Erreur chargement profil :', error);
+        return;
       }
+
+      if (data) {
+
+        this.patientName.set(
+          `${titleCase.transform(data.firstName || '')} ${upperCase.transform(data.lastName || '')}`.trim()
+        );
+
+        this.patientImage.set(data.image_url || null);
+
+      }
+
     }
+
   }
 
   toggleMenu() {
@@ -55,5 +75,5 @@ export class Patient {
     await this.supabase.client.auth.signOut();
     this.router.navigate(['/connexion/patient']);
   }
-}
 
+}
