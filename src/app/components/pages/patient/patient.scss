@@ -7,47 +7,6 @@
   background: colors.$bg;
 }
 
-/* Sidebar */
-
-.sidebar {
-  width: 260px;
-  min-height: 100dvh;
-  background: colors.$extra-dark-blue;
-  padding: 1.75rem 1.5rem;
-  display: flex;
-  flex-direction: column;
-  flex-shrink: 0;
-  z-index: 10;
-}
-
-.logo {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  font-family: var(--font-display);
-  font-size: 1.15rem;
-  font-weight: 600;
-  color: #fff;
-}
-
-.logo-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 30px;
-  height: 30px;
-  background: colors.$dark-blue;
-  color: #fff;
-  border-radius: 8px;
-}
-
-.patient-label {
-  margin-top: 2.5rem;
-  font-size: 0.78rem;
-  color: #8fa89f;
-  font-weight: 600;
-}
-
 .user-avatar {
   width: 2.5rem;
   height: 2.5rem;
@@ -69,65 +28,6 @@
   height: 100%;
   object-fit: cover;
   border-radius: 50%;
-}
-
-.menu-title {
-  font-size: 0.72rem;
-  font-weight: 600;
-  color: #8fa89f;
-  margin: 1.25rem 0.5rem 0.75rem;
-}
-
-.navigation {
-  margin-top: 1rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-}
-
-.navigation a {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  padding: 0.7rem 0.75rem;
-  border-radius: var(--radius-sm);
-  color: #cfe3dc;
-  font-size: 0.92rem;
-  font-weight: 600;
-  transition: background 0.2s ease, color 0.2s ease;
-}
-
-.navigation a span {
-  font-size: 1.1rem;
-}
-
-.navigation a:hover {
-  background: rgba(255, 255, 255, 0.06);
-}
-
-.navigation a.active {
-  background: colors.$dark-blue;
-  color: #fff;
-}
-
-.logout-btn {
-  margin-top: auto;
-  padding: 0.5rem 0;
-  border: none;
-  background: transparent;
-  color: #8fa89f;
-  text-align: left;
-  cursor: pointer;
-  font-size: 0.88rem;
-  font-weight: 600;
-}
-
-.logout-btn:hover {
-  color: #fff;
-}
-
-.logout-btn span {
-  margin-right: 0.6rem;
 }
 
 /* Contenu principal */
@@ -193,20 +93,6 @@
 /* Responsive */
 
 @media (max-width: 760px) {
-
-  .sidebar {
-    position: fixed;
-    top: 0;
-    left: -280px;
-    width: 260px;
-    height: 100dvh;
-    transition: left 0.3s ease;
-  }
-
-  .sidebar.open {
-    left: 0;
-  }
-
   .menu-toggle {
     display: block;
   }

@@ -10,7 +10,35 @@
     min-width: 0;
   }
 
+  .menu-toggle {
+    display: none;
+  }
+
+  .overlay {
+    display: none;
+  }
+
   @media (max-width: 760px) {
-    flex-direction: column;
+    .menu-toggle {
+      display: block;
+      margin: 1rem 1rem 0;
+      padding: 0.5rem 0.75rem;
+      border: none;
+      border-radius: var(--radius-sm);
+      background: colors.$white;
+      border: 1px solid colors.$border;
+      font-size: 1.2rem;
+      line-height: 1;
+      color: colors.$extra-dark-blue;
+      cursor: pointer;
+    }
+
+    .overlay {
+      display: block;
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 30, 68, 0.45);
+      z-index: 5;
+    }
   }
 }

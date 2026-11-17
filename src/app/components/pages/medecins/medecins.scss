@@ -32,11 +32,14 @@
 .doctor-card {
   display: flex;
   gap: 1rem;
-  padding: 1.5rem;
+  padding: 1.5rem 1rem;
   background: colors.$white;
   border: 1px solid colors.$border;
   border-left: 3px solid colors.$dark-blue;
   border-radius: var(--radius-sm);
+  @media (max-width: 750px) {
+    gap: 0.5rem;
+  }
 
   .doctor-card-avatar {
     flex-shrink: 0;
@@ -97,7 +100,7 @@
 
     dt {
       color: colors.$ink-soft;
-      min-width: 5.5rem;
+      min-width: 2.5rem;
     }
 
     dd {
@@ -105,5 +108,14 @@
       color: colors.$extra-dark-blue;
       font-weight: 600;
     }
+  }
+}
+.container {
+  @media (max-width: 750px) {
+    margin-inline: 0;
+    padding-inline: 0.5rem;
+
+
+
   }
 }

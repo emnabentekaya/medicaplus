@@ -25,8 +25,8 @@
     <nav class="navbar-nav" id="primary-navigation" [class.open]="menuOpen()">
       <div class="services">
         <a routerLink="/" routerLinkActive="is-active" [routerLinkActiveOptions]="{ exact: true }"
-            (click)="closeMenu()">Accueil</a>
-        <a routerLink="/nos-medecins" routerLinkActive="is-active" (click)="closeMenu()">Nos médecins</a></div>
+            (click)="closeMenu()" class="section">Accueil</a>
+        <a routerLink="/nos-medecins" routerLinkActive="is-active" (click)="closeMenu()" class="section">Nos médecins</a></div>
       <a routerLink="/connexion" class="btn btn-secondary navbar-login" (click)="closeMenu()">Se connecter</a>
     </nav>
   </div>

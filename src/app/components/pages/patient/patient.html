@@ -2,61 +2,36 @@
 <div class="patient-layout">
 
   <!-- Menu latéral -->
-  <aside class="sidebar" [class.open]="menuOpen()">
+  <app-dashboard-sidebar
+    label="Espace patient"
+    [isOpen]="menuOpen()"
+    (linkClick)="closeMenu()"
+    (logoutClick)="logout()"
+  >
+    <p class="menu-title">MENU PRINCIPAL</p>
 
-    <a routerLink="/" class="logo">
-      <span class="logo-icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none">
-          <path d="M12 3v18M3 12h18" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" />
-        </svg>
-      </span>
-      <span>MédicaPlus</span>
+    <a routerLink="/patient/dashboard" routerLinkActive="active">
+      <span>⌂</span>
+      Tableau de bord
     </a>
 
-    <p class="patient-label">Espace patient</p>
+    <a routerLink="/patient/rendez-vous" routerLinkActive="active">
+      <span>▣</span>
+      Mes rendez-vous
+    </a>
 
-    <nav class="navigation">
+    <a routerLink="/patient/consultations" routerLinkActive="active">
+      <span>▤</span>
+      Mes consultations
+    </a>
 
-      <p class="menu-title">MENU PRINCIPAL</p>
+    <p class="menu-title">MON COMPTE</p>
 
-      <a routerLink="/patient/dashboard"
-         routerLinkActive="active"
-         (click)="closeMenu()">
-        <span>⌂</span>
-        Tableau de bord
-      </a>
-
-      <a routerLink="/patient/rendez-vous"
-         routerLinkActive="active"
-         (click)="closeMenu()">
-        <span>▣</span>
-        Mes rendez-vous
-      </a>
-
-      <a routerLink="/patient/consultations"
-         routerLinkActive="active"
-         (click)="closeMenu()">
-        <span>▤</span>
-        Mes consultations
-      </a>
-
-      <p class="menu-title">MON COMPTE</p>
-
-      <a routerLink="/patient/profil"
-         routerLinkActive="active"
-         (click)="closeMenu()">
-        <span>◉</span>
-        Mon profil
-      </a>
-
-    </nav>
-
-    <button class="logout-btn" (click)="logout()">
-      <span>↪</span>
-      Déconnexion
-    </button>
-
-  </aside>
+    <a routerLink="/patient/profil" routerLinkActive="active">
+      <span>◉</span>
+      Mon profil
+    </a>
+  </app-dashboard-sidebar>
 
   <!-- Fond sombre sur téléphone -->
   @if (menuOpen()) {

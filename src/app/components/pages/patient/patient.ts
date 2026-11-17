@@ -2,6 +2,7 @@
 import { TitleCasePipe, UpperCasePipe } from '@angular/common';
 import { Component, signal } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { DashboardSidebar } from '../../dashboard-sidebar/dashboard-sidebar';
 import { SupabaseService } from '../../../services/supabase.service';
 
 const titleCase = new TitleCasePipe();
@@ -10,7 +11,7 @@ const upperCase = new UpperCasePipe();
 @Component({
   selector: 'app-patient',
   standalone: true,
-  imports: [RouterLink, RouterLinkActive, RouterOutlet],
+  imports: [RouterLink, RouterLinkActive, RouterOutlet, DashboardSidebar],
   templateUrl: './patient.html',
   styleUrl: './patient.scss'
 })
@@ -70,6 +71,7 @@ export class Patient {
   }
 
   async logout() {
+    this.closeMenu();
     await this.supabase.client.auth.signOut();
     this.router.navigate(['/connexion/patient']);
   }

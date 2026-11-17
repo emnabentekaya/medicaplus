@@ -1,6 +1,24 @@
 <div class="admin-layout">
-  <app-admin-sidebar />
+  <app-dashboard-sidebar
+    label="Espace administrateur"
+    [isOpen]="menuOpen()"
+    (linkClick)="closeMenu()"
+    (logoutClick)="logout()"
+  >
+    <a routerLink="/admin/comptes-a-valider" routerLinkActive="is-active">Comptes à valider</a>
+    <a routerLink="/admin/utilisateurs" routerLinkActive="is-active">Utilisateurs actuels</a>
+    <a routerLink="/admin/comptes-rejetes" routerLinkActive="is-active">Comptes rejetés</a>
+  </app-dashboard-sidebar>
+
+  @if (menuOpen()) {
+    <div class="overlay" (click)="closeMenu()"></div>
+  }
+
   <main class="admin-layout-content">
+    <button class="menu-toggle" type="button" (click)="toggleMenu()" aria-label="Ouvrir le menu">
+      ☰
+    </button>
+
     <router-outlet />
   </main>
 </div>

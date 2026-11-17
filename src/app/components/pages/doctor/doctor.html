@@ -1,6 +1,25 @@
 <div class="doctor-layout">
-  <app-doctor-sidebar />
+  <app-dashboard-sidebar
+    label="Espace médecin"
+    [isOpen]="menuOpen()"
+    (linkClick)="closeMenu()"
+    (logoutClick)="logout()"
+  >
+    <a routerLink="/medecin/dashboard" routerLinkActive="is-active">Tableau de bord</a>
+    <a routerLink="/medecin/patients" routerLinkActive="is-active">Mes patients</a>
+    <a routerLink="/medecin/disponibilites" routerLinkActive="is-active">Mes disponibilités</a>
+    <a routerLink="/medecin/profil" routerLinkActive="is-active">Mon profil</a>
+  </app-dashboard-sidebar>
+
+  @if (menuOpen()) {
+    <div class="overlay" (click)="closeMenu()"></div>
+  }
+
   <main class="doctor-layout-content">
+    <button class="menu-toggle" type="button" (click)="toggleMenu()" aria-label="Ouvrir le menu">
+      ☰
+    </button>
+
     <router-outlet />
   </main>
 </div>
