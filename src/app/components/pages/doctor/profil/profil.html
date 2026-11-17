@@ -1,41 +1,268 @@
-<section class="doctor-profil section">
-  <div class="container">
-    <header class="doctor-profil-header">
-      <h1>Mon profil</h1>
-      <p>Vos informations personnelles et professionnelles.</p>
-    </header>
 
-    @if (isLoading()) {
-      <p class="loading-state">Chargement du profil...</p>
-    } @else if (profil(); as p) {
-      <div class="profile-card">
+<div class="content-page">
+
+  <div class="page-heading">
+    <h1>Mon profil</h1>
+    <p>Gérez vos informations personnelles et professionnelles.</p>
+  </div>
+
+  @if (isProfilLoading()) {
+
+    <p class="loading-state">Chargement du profil...</p>
+
+  } @else if (profil(); as p) {
+
+    <div class="profile-card">
+
+      <!-- PHOTO ET AVATAR -->
+
+      <div class="profile-photo-section">
+
+        <div class="profile-avatar">
+
+          @if (p.image_url) {
+            <img [src]="p.image_url" alt="Photo de profil">
+          } @else {
+            <span>
+              {{ (p.firstName || 'M').charAt(0).toUpperCase() }}{{ (p.lastName || '').charAt(0).toUpperCase() }}
+            </span>
+          }
+
+        </div>
+
+        <div class="photo-actions">
+
+          <h3>Photo de profil</h3>
+          <p>JPG, PNG ou WEBP (2 Mo maximum)</p>
+
+          <input
+            #photoInput
+            type="file"
+            accept="image/jpeg,image/png,image/webp"
+            hidden
+            (change)="changerPhoto($event)">
+
+          <div class="photo-buttons">
+
+            <button
+              type="button"
+              class="btn-secondary"
+              [disabled]="isUploadingPhoto()"
+              (click)="ouvrirSelectionPhoto(photoInput)">
+              {{ isUploadingPhoto() ? 'Chargement...' : (p.image_url ? 'Changer la photo' : 'Ajouter une photo') }}
+            </button>
+
+            @if (p.image_url) {
+              <button
+                type="button"
+                class="btn-danger"
+                [disabled]="isUploadingPhoto()"
+                (click)="supprimerPhoto()">
+                Supprimer
+              </button>
+            }
+
+            <button
+              type="button"
+              class="btn-secondary"
+              [disabled]="isUploadingPhoto()"
+              (click)="showAvatarGallery.update(v => !v)">
+              Choisir un avatar MédicaPlus
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- GALERIE DES AVATARS -->
+
+      @if (showAvatarGallery()) {
+
+        <div class="avatar-gallery">
+
+          <h3>Choisissez votre avatar</h3>
+
+          <p class="avatar-description">
+            Sélectionnez un portrait pour personnaliser votre profil.
+          </p>
+
+          <div class="avatar-grid">
+
+            @for (avatar of avatarsPatients; track avatar.url) {
+
+              <button
+                type="button"
+                class="avatar-option"
+                [class.selected]="p.image_url === avatar.url"
+                [disabled]="isUploadingPhoto()"
+                (click)="choisirAvatar(avatar.url)"
+                [attr.aria-label]="avatar.nom">
+
+                <img [src]="avatar.url" [alt]="avatar.nom">
+
+              </button>
+
+            }
+
+          </div>
+
+        </div>
+
+      }
+
+      <div class="profile-divider"></div>
+
+      <!-- MESSAGES -->
+
+      @if (messageProfil()) {
+        <div class="profile-message success">
+          {{ messageProfil() }}
+        </div>
+      }
+
+      @if (erreurProfil()) {
+        <div class="profile-message error">
+          {{ erreurProfil() }}
+        </div>
+      }
+
+      <!-- AFFICHAGE DU PROFIL -->
+
+      @if (!isEditing()) {
+
         <div class="profile-field">
           <span>Prénom</span>
           <strong>{{ p.firstName | titlecase }}</strong>
         </div>
+
         <div class="profile-field">
           <span>Nom</span>
           <strong>{{ p.lastName | uppercase }}</strong>
         </div>
+
         <div class="profile-field">
           <span>Email</span>
           <strong>{{ p.email }}</strong>
         </div>
+
         <div class="profile-field">
           <span>Téléphone</span>
           <strong>{{ p.phoneNumber }}</strong>
         </div>
+
         <div class="profile-field">
           <span>Spécialité</span>
           <strong>{{ p.doctors?.specialty }}</strong>
         </div>
+
         <div class="profile-field">
           <span>Numéro d'ordre</span>
           <strong>{{ p.doctors?.professionalId }}</strong>
         </div>
-      </div>
-    } @else {
-      <p class="empty-state-text">Impossible de charger votre profil pour le moment.</p>
-    }
-  </div>
-</section>
+
+        <button
+          type="button"
+          class="btn-primary"
+          (click)="commencerModification()">
+          Modifier mes informations
+        </button>
+
+      } @else {
+
+        <!-- FORMULAIRE DE MODIFICATION -->
+
+        <div class="profile-form">
+
+          <div class="profile-input-group">
+            <label>Prénom</label>
+            <input
+              type="text"
+              [value]="p.firstName || ''"
+              disabled>
+            <small>Le prénom ne peut pas être modifié.</small>
+          </div>
+
+          <div class="profile-input-group">
+            <label>Nom</label>
+            <input
+              type="text"
+              [value]="p.lastName || ''"
+              disabled>
+            <small>Le nom ne peut pas être modifié.</small>
+          </div>
+
+          <div class="profile-input-group">
+            <label for="email">Email</label>
+            <input
+              id="email"
+              type="email"
+              [ngModel]="editEmail()"
+              (ngModelChange)="editEmail.set($event)"
+              placeholder="Votre adresse email">
+          </div>
+
+          <div class="profile-input-group">
+            <label for="phoneNumber">Téléphone</label>
+            <input
+              id="phoneNumber"
+              type="tel"
+              [ngModel]="editPhoneNumber()"
+              (ngModelChange)="editPhoneNumber.set($event)"
+              placeholder="Votre numéro de téléphone">
+          </div>
+
+          <div class="profile-input-group">
+            <label>Spécialité</label>
+            <input
+              type="text"
+              [value]="p.doctors?.specialty || ''"
+              disabled>
+          </div>
+
+          <div class="profile-input-group">
+            <label>Numéro d'ordre</label>
+            <input
+              type="text"
+              [value]="p.doctors?.professionalId || ''"
+              disabled>
+          </div>
+
+          <div class="profile-form-actions">
+
+            <button
+              type="button"
+              class="btn-secondary"
+              [disabled]="isSaving()"
+              (click)="annulerModification()">
+              Annuler
+            </button>
+
+            <button
+              type="button"
+              class="btn-primary"
+              [disabled]="isSaving()"
+              (click)="enregistrerProfil()">
+              {{ isSaving() ? 'Enregistrement...' : 'Enregistrer' }}
+            </button>
+
+          </div>
+
+        </div>
+
+      }
+
+    </div>
+
+  } @else {
+
+    <div class="empty-state">
+      <div class="empty-icon">◉</div>
+      <h3>Informations personnelles</h3>
+      <p>Impossible de charger votre profil pour le moment.</p>
+    </div>
+
+  }
+
+</div>

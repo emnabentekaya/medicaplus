@@ -1,126 +1,212 @@
-@use '../../../../variables' as colors;
 
-.doctor-patients-header p {
-  margin-top: 0.5rem;
-  color: colors.$ink-soft;
+.doctor-patients {
+  padding: 40px 0;
+  min-height: 100vh;
+  background: #f7f9fc;
 }
 
+.doctor-patients-header {
+  margin-bottom: 30px;
+
+  h1 {
+    margin: 0 0 8px;
+    color: #1e293b;
+    font-size: 28px;
+    font-weight: 700;
+  }
+
+  p {
+    margin: 0;
+    color: #64748b;
+    font-size: 14px;
+  }
+}
+
+/* Statistiques */
 .doctor-patients-stats {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1.25rem;
-  margin-top: 2.5rem;
-  max-width: 560px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-bottom: 30px;
 }
 
 .doctor-stat-card {
+  padding: 22px;
+  background: #fff;
+  border: 1px solid #e8edf4;
+  border-radius: 12px;
   display: flex;
   flex-direction: column;
-  gap: 0.6rem;
-  padding: 1.5rem;
-  background: colors.$white;
-  border: 1px solid colors.$border;
-  border-left: 3px solid colors.$light-blue;
-  border-radius: var(--radius-sm);
+  gap: 12px;
 
   span {
-    font-size: 0.82rem;
-    color: colors.$ink-soft;
-    font-weight: 600;
+    color: #64748b;
+    font-size: 14px;
   }
 
   strong {
-    font-family: var(--font-display);
-    font-size: 2rem;
-    color: colors.$extra-dark-blue;
+    color: #1e293b;
+    font-size: 28px;
+    font-weight: 700;
   }
 }
 
+/* Carte du tableau */
 .doctor-patients-card {
-  margin-top: 2.5rem;
-  background: colors.$white;
-  border: 1px solid colors.$border;
-  border-radius: var(--radius-sm);
+  padding: 24px;
+  background: #fff;
+  border: 1px solid #e8edf4;
+  border-radius: 12px;
   overflow: hidden;
 }
 
 .doctor-patients-card-heading {
   display: flex;
-  align-items: center;
   justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 1rem;
-  padding: 1.25rem 1.5rem;
-  border-bottom: 1px solid colors.$border;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 24px;
 
   h2 {
-    font-size: 1.05rem;
+    margin: 0;
+    color: #1e293b;
+    font-size: 18px;
+    font-weight: 600;
   }
 
   input {
-    font: inherit;
-    padding: 0.55rem 0.9rem;
-    border: 1px solid colors.$border;
-    border-radius: var(--radius-sm);
-    min-width: 220px;
-  }
+    width: 280px;
+    max-width: 100%;
+    padding: 11px 14px;
+    border: 1px solid #dbe2ea;
+    border-radius: 8px;
+    outline: none;
+    color: #334155;
+    font-size: 14px;
+    background: #fff;
 
-  input:focus-visible {
-    outline: 2px solid colors.$light-blue;
-    outline-offset: 1px;
+    &:focus {
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+    }
   }
 }
 
+/* Tableau */
 .doctor-patients-table-wrapper {
+  width: 100%;
   overflow-x: auto;
 }
 
 .doctor-patients-table {
   width: 100%;
   border-collapse: collapse;
-  min-width: 640px;
+  text-align: left;
 
   th {
-    text-align: left;
-    font-size: 0.8rem;
-    font-weight: 700;
-    color: colors.$ink-soft;
-    padding: 0.9rem 1.5rem;
-    border-bottom: 1px solid colors.$border;
+    padding: 15px 12px;
+    color: #64748b;
+    background: #f8fafc;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    border-bottom: 1px solid #e8edf4;
   }
 
   td {
-    padding: 0.9rem 1.5rem;
-    border-bottom: 1px solid colors.$border;
-    font-size: 0.92rem;
+    padding: 16px 12px;
+    color: #334155;
+    font-size: 14px;
+    border-bottom: 1px solid #edf1f5;
+    vertical-align: middle;
   }
 
-  tr:last-child td {
+  tbody tr:last-child td {
     border-bottom: none;
   }
+
+  tbody tr:hover {
+    background: #fafcff;
+  }
+}
+
+/* Photo et identité du patient */
+.doctor-patient-identity {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 190px;
+}
+
+.doctor-patient-avatar {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+  background: #e8efff;
+  border: 1px solid #e2e8f0;
+}
+
+.doctor-patient-avatar-fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #3156a3;
+  font-size: 14px;
+  font-weight: 700;
 }
 
 .doctor-patients-link {
-  color: colors.$dark-blue;
+  color: #2563eb;
   font-weight: 600;
+  text-decoration: none;
+  transition: color 0.2s;
+
+  &:hover {
+    color: #1d4ed8;
+    text-decoration: underline;
+  }
 }
 
-.doctor-patients-link:hover {
-  text-decoration: underline;
-}
-
+/* Coordonnées */
 .doctor-patients-contact {
   display: block;
-  font-size: 0.85rem;
-  color: colors.$ink-soft;
+  margin: 3px 0;
+  color: #64748b;
+  font-size: 13px;
 }
 
+/* Prochain rendez-vous */
 .muted {
-  color: colors.$ink-soft;
+  color: #94a3b8;
 }
 
+/* Aucun résultat */
 .doctor-patients-empty {
-  padding: 2.5rem;
+  padding: 30px;
+  color: #64748b;
   text-align: center;
-  color: colors.$ink-soft;
+  font-size: 14px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .doctor-patients-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .doctor-patients-card-heading {
+    align-items: stretch;
+    flex-direction: column;
+
+    input {
+      width: 100%;
+    }
+  }
+
+  .doctor-patients-card {
+    padding: 16px;
+  }
 }
