@@ -1,19 +1,10 @@
 @use '../../../variables' as colors;
+@use '../../workspace-responsive' as workspaceResponsive;
+
+@include workspaceResponsive.shell;
 
 .admin-layout {
-  display: flex;
-  min-height: 100dvh;
   background:
     radial-gradient(ellipse at 92% 0, rgba(22, 136, 181, 0.045), transparent 34rem),
     colors.$bg;
-
-  .admin-layout-content {
-    flex: 1;
-    min-width: 0;
-    min-height: 100dvh;
-  }
-
-  @media (max-width: 760px) {
-    flex-direction: column;
-  }
 }

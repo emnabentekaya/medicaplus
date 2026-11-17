@@ -411,8 +411,11 @@
   }
 
   .hero-image-caption {
-    right: -0.5rem;
+    right: 0.65rem;
+    left: 0.65rem;
     bottom: 1rem;
+    max-width: none;
+    padding: 0.7rem 0.75rem;
   }
 
   .directory-cta,

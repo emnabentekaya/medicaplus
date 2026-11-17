@@ -176,6 +176,8 @@
   color: colors.$extra-dark-blue;
   font-size: 0.92rem;
   line-height: 1.6;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
 }
 
 .retry-button {
@@ -198,4 +200,16 @@
 
 @keyframes skeleton-shimmer {
   to { background-position: -150% 0; }
+}
+
+@media (max-width: 480px) {
+  .historique-item {
+    padding: 1rem;
+  }
+
+  .historique-item-header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
 }

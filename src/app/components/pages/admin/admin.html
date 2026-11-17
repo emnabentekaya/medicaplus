@@ -1,6 +1,51 @@
-<div class="admin-layout">
-  <app-admin-sidebar />
-  <main class="admin-layout-content">
-    <router-outlet />
+<div class="admin-layout workspace-layout" (keydown.escape)="closeMenu()">
+  <app-admin-sidebar
+    [menuOpen]="menuOpen()"
+    (navigationSelected)="closeMenu()" />
+
+  @if (menuOpen()) {
+    <button
+      type="button"
+      class="workspace-overlay"
+      aria-label="Fermer le menu"
+      (click)="closeMenu()">
+    </button>
+  }
+
+  <main class="admin-layout-content workspace-main">
+    <header class="workspace-topbar">
+      <button
+        type="button"
+        class="workspace-menu-toggle"
+        aria-controls="admin-navigation"
+        [attr.aria-expanded]="menuOpen()"
+        [attr.aria-label]="menuOpen() ? 'Fermer le menu' : 'Ouvrir le menu'"
+        (click)="toggleMenu()">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          @if (menuOpen()) {
+            <path d="m6 6 12 12M18 6 6 18"></path>
+          } @else {
+            <path d="M4 6h16M4 12h16M4 18h16"></path>
+          }
+        </svg>
+      </button>
+      <div class="workspace-topbar-heading">
+        <h2>Espace administrateur</h2>
+        <p>Gestion des comptes et des utilisateurs</p>
+      </div>
+      <div class="workspace-topbar-user">
+        <span class="workspace-avatar" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="8" r="4"></circle>
+            <path d="M4 21a8 8 0 0 1 16 0"></path>
+          </svg>
+        </span>
+        <span class="workspace-topbar-user-label">Administrateur</span>
+      </div>
+    </header>
+
+    <section class="workspace-page-content" aria-label="Contenu de l’espace administrateur">
+      <router-outlet />
+    </section>
   </main>
 </div>

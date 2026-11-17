@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { AdminSidebar } from '../../admin-sidebar/admin-sidebar';
 
@@ -8,4 +8,14 @@ import { AdminSidebar } from '../../admin-sidebar/admin-sidebar';
   templateUrl: './admin.html',
   styleUrl: './admin.scss',
 })
-export class Admin {}
+export class Admin {
+  protected readonly menuOpen = signal(false);
+
+  protected toggleMenu(): void {
+    this.menuOpen.update((open) => !open);
+  }
+
+  protected closeMenu(): void {
+    this.menuOpen.set(false);
+  }
+}

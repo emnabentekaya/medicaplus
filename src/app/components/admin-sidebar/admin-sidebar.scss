@@ -1,50 +1,9 @@
 @use '../workspace-sidebar' as workspace;
+@use '../workspace-responsive' as workspaceResponsive;
 
 :host {
   display: flex;
 }
 
 @include workspace.base;
-
-.admin-sidebar {
-  @media (max-width: 760px) {
-    width: 100%;
-    min-height: auto;
-    flex-direction: row;
-    align-items: center;
-    gap: 1.5rem;
-    padding: 1rem 1.25rem;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    position: relative;
-    height: auto;
-    min-height: 0;
-    border-right: 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-
-    .admin-sidebar-brand,
-    .admin-sidebar-logout {
-      flex-shrink: 0;
-    }
-
-    .admin-sidebar-label {
-      display: none;
-    }
-
-    .admin-sidebar-nav {
-      flex-direction: row;
-      flex-shrink: 0;
-      margin-top: 0;
-
-      a {
-        white-space: nowrap;
-      }
-    }
-
-    .admin-sidebar-logout {
-      margin-top: 0;
-      margin-left: auto;
-      white-space: nowrap;
-    }
-  }
-}
+@include workspaceResponsive.sidebar-drawer;

@@ -1,195 +1,28 @@
-@use '../../../variables' as colors;
 @use '../../workspace-sidebar' as workspace;
-
-.patient-layout {
-  display: flex;
-  min-height: 100dvh;
-  background: colors.$bg;
-}
+@use '../../workspace-responsive' as workspaceResponsive;
 
 @include workspace.base;
+@include workspaceResponsive.shell;
+@include workspaceResponsive.sidebar-drawer;
 
 .sidebar {
   z-index: 10;
+}
+
+.patient-layout .workspace-avatar {
+  width: 2.5rem;
+  height: 2.5rem;
+  flex-basis: 2.5rem;
 }
 
 .patient-label {
   margin-top: 2.25rem;
 }
 
-.user-avatar {
-  width: 2.5rem;
-  height: 2.5rem;
-  border-radius: 50%;
-  background: linear-gradient(145deg, colors.$brand-green, colors.$brand-blue);
-  color: #fff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: 700;
-  flex-shrink: 0;
-}
-
 .menu-title {
+  margin: 1.25rem 0 0.75rem 0.5rem;
+  color: #a4bbb5;
   font-size: 0.72rem;
   font-weight: 700;
-  color: #a4bbb5;
   letter-spacing: 0.08em;
-  margin: 1.25rem 0.5rem 0.75rem;
-}
-
-/* Contenu principal */
-
-.main-content {
-  flex: 1;
-  min-width: 0;
-  min-height: 100dvh;
-}
-
-.topbar {
-  position: sticky;
-  top: 0;
-  z-index: 4;
-  min-height: 72px;
-  background: colors.$white;
-  border-bottom: 1px solid colors.$border;
-  box-shadow: 0 6px 20px rgba(10, 30, 68, 0.035);
-  padding: 1rem clamp(1rem, 3vw, 2rem);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-}
-
-.topbar h2 {
-  margin: 0 0 0.15rem;
-  font-size: 1.02rem;
-  color: colors.$extra-dark-blue;
-}
-
-.topbar-heading {
-  min-width: 0;
-  margin-right: auto;
-
-  p {
-    margin: 0;
-    font-size: 0.8rem;
-    color: colors.$ink-soft;
-  }
-}
-
-.topbar-user {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  font-size: 0.85rem;
-  color: colors.$extra-dark-blue;
-  font-weight: 600;
-}
-
-.topbar .user-avatar {
-  width: 2.1rem;
-  height: 2.1rem;
-}
-
-.page-content {
-  min-width: 0;
-  padding: clamp(1rem, 3vw, 2rem);
-}
-
-.menu-toggle {
-  display: none;
-  align-items: center;
-  justify-content: center;
-  flex: 0 0 44px;
-  width: 44px;
-  height: 44px;
-  border: 1px solid colors.$border;
-  border-radius: 12px;
-  background: colors.$white;
-  color: colors.$extra-dark-blue;
-  cursor: pointer;
-  transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
-
-  svg {
-    width: 21px;
-    height: 21px;
-    fill: none;
-    stroke: currentColor;
-    stroke-linecap: round;
-    stroke-width: 1.8;
-  }
-
-  &:hover {
-    background: colors.$bg;
-    border-color: colors.$light-blue;
-  }
-
-  &:active {
-    transform: scale(0.96);
-  }
-}
-
-.overlay {
-  display: none;
-  border: 0;
-  padding: 0;
-}
-
-@media (max-width: 760px) {
-  .sidebar {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: min(300px, calc(100vw - 2rem));
-    height: 100dvh;
-    transform: translateX(-105%);
-    transition: transform 0.28s cubic-bezier(0.2, 0.75, 0.25, 1);
-    box-shadow: 16px 0 42px rgba(10, 30, 68, 0.2);
-  }
-
-  .sidebar.open {
-    transform: translateX(0);
-  }
-
-  .menu-toggle {
-    display: flex;
-  }
-
-  .topbar {
-    justify-content: flex-start;
-    gap: 1rem;
-    padding: 1rem;
-  }
-
-  .topbar-heading h2 {
-    font-size: 0.96rem;
-  }
-
-  .topbar-heading p,
-  .topbar-user-name {
-    display: none;
-  }
-
-  .topbar-user {
-    margin-left: auto;
-  }
-
-  .page-content {
-    padding: 1.125rem;
-  }
-
-  .overlay {
-    display: block;
-    position: fixed;
-    inset: 0;
-    background: rgba(10, 30, 68, 0.45);
-    z-index: 5;
-    animation: overlay-in 0.2s ease-out both;
-  }
-}
-
-@keyframes overlay-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
 }

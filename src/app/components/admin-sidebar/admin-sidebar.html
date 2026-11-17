@@ -1,4 +1,8 @@
-<aside class="workspace-sidebar admin-sidebar">
+<aside
+  id="admin-navigation"
+  class="workspace-sidebar admin-sidebar"
+  [class.open]="menuOpen()"
+  aria-label="Navigation administrateur">
   <a routerLink="/" class="workspace-sidebar-brand admin-sidebar-brand">
     <img class="sidebar-logo-mark" ngSrc="/medicaplus-mark.png" width="99" height="99" alt="">
     <span><span class="sidebar-name-strong">Médica</span>Plus</span>
@@ -7,14 +11,14 @@
   <p class="workspace-sidebar-label admin-sidebar-label">Espace administrateur</p>
 
   <nav class="workspace-sidebar-nav admin-sidebar-nav" aria-label="Navigation administrateur">
-    <a routerLink="/admin/comptes-a-valider" routerLinkActive="is-active">
+    <a routerLink="/admin/comptes-a-valider" routerLinkActive="is-active" (click)="navigationSelected.emit()">
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <path d="M8 3h8l3 3v15H5V3h3Z"></path>
         <path d="M9 3v5h6V3M8 13h8M8 17h5"></path>
       </svg>
       <span>Comptes à valider</span>
     </a>
-    <a routerLink="/admin/utilisateurs" routerLinkActive="is-active">
+    <a routerLink="/admin/utilisateurs" routerLinkActive="is-active" (click)="navigationSelected.emit()">
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <path d="M16 20v-1.5a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4V20"></path>
         <circle cx="9.5" cy="7" r="4"></circle>
@@ -22,7 +26,7 @@
       </svg>
       <span>Utilisateurs</span>
     </a>
-    <a routerLink="/admin/comptes-rejetes" routerLinkActive="is-active">
+    <a routerLink="/admin/comptes-rejetes" routerLinkActive="is-active" (click)="navigationSelected.emit()">
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <circle cx="12" cy="12" r="9"></circle>
         <path d="m9 9 6 6m0-6-6 6"></path>

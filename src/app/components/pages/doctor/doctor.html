@@ -1,4 +1,4 @@
-<div class="doctor-layout">
+<div class="doctor-layout workspace-layout" (keydown.escape)="closeMenu()">
   <app-doctor-sidebar
     [menuOpen]="menuOpen()"
     (navigationSelected)="closeMenu()" />
@@ -6,17 +6,17 @@
   @if (menuOpen()) {
     <button
       type="button"
-      class="doctor-overlay"
+      class="doctor-overlay workspace-overlay"
       aria-label="Fermer le menu"
       (click)="closeMenu()">
     </button>
   }
 
-  <main class="doctor-layout-content">
-    <header class="doctor-topbar">
+  <main class="doctor-layout-content workspace-main">
+    <header class="doctor-topbar workspace-topbar">
       <button
         type="button"
-        class="doctor-menu-toggle"
+        class="doctor-menu-toggle workspace-menu-toggle"
         aria-controls="doctor-navigation"
         [attr.aria-expanded]="menuOpen()"
         [attr.aria-label]="menuOpen() ? 'Fermer le menu' : 'Ouvrir le menu'"
@@ -30,23 +30,23 @@
         </svg>
       </button>
 
-      <div class="doctor-topbar-heading">
+      <div class="doctor-topbar-heading workspace-topbar-heading">
         <h2>Espace médecin</h2>
         <p>Votre activité, vos patients et vos disponibilités</p>
       </div>
 
-      <div class="doctor-topbar-user">
-        <span class="doctor-user-avatar" aria-hidden="true">
+      <div class="doctor-topbar-user workspace-topbar-user">
+        <span class="doctor-user-avatar workspace-avatar" aria-hidden="true">
           <svg viewBox="0 0 24 24">
             <circle cx="12" cy="8" r="4"></circle>
             <path d="M4 21a8 8 0 0 1 16 0"></path>
           </svg>
         </span>
-        <span>Professionnel de santé</span>
+        <span class="workspace-topbar-user-label">Professionnel de santé</span>
       </div>
     </header>
 
-    <section class="doctor-page-content" aria-label="Contenu de l’espace médecin">
+    <section class="doctor-page-content workspace-page-content" aria-label="Contenu de l’espace médecin">
       <router-outlet />
     </section>
   </main>

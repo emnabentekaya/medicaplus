@@ -57,14 +57,18 @@
           <button type="button" (click)="loadPatients()">Réessayer</button>
         </div>
       } @else if (filteredPatients().length > 0) {
-        <div class="doctor-patients-table-wrapper">
+        <div
+          class="doctor-patients-table-wrapper responsive-scroll"
+          tabindex="0"
+          aria-label="Tableau des patients. Faites défiler horizontalement pour voir toutes les colonnes.">
           <table class="doctor-patients-table">
+            <caption class="visually-hidden">Patients associés aux rendez-vous du médecin</caption>
             <thead>
               <tr>
-                <th>Patient</th>
-                <th>Contact</th>
-                <th>Rendez-vous</th>
-                <th>Prochain rendez-vous</th>
+                <th scope="col">Patient</th>
+                <th scope="col">Contact</th>
+                <th scope="col">Rendez-vous</th>
+                <th scope="col">Prochain rendez-vous</th>
               </tr>
             </thead>
             <tbody>

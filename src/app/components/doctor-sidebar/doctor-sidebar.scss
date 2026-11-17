@@ -1,32 +1,13 @@
 @use '../workspace-sidebar' as workspace;
+@use '../workspace-responsive' as workspaceResponsive;
 
 :host {
   display: flex;
 }
 
 @include workspace.base;
-
-.doctor-sidebar {
-  z-index: 10;
-}
+@include workspaceResponsive.sidebar-drawer;
 
 .doctor-sidebar-label {
   margin-top: 2.25rem;
-}
-
-@media (max-width: 760px) {
-  .doctor-sidebar {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: min(300px, calc(100vw - 2rem));
-    height: 100dvh;
-    transform: translateX(-105%);
-    transition: transform 0.28s cubic-bezier(0.2, 0.75, 0.25, 1);
-    box-shadow: 16px 0 42px rgba(10, 30, 68, 0.2);
-  }
-
-  .doctor-sidebar.open {
-    transform: translateX(0);
-  }
 }

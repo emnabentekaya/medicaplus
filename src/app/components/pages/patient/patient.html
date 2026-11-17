@@ -1,5 +1,5 @@
 
-<div class="patient-layout">
+<div class="patient-layout workspace-layout" (keydown.escape)="closeMenu()">
 
   <aside
     id="patient-navigation"
@@ -74,18 +74,18 @@
   @if (menuOpen()) {
     <button
       type="button"
-      class="overlay"
+      class="overlay workspace-overlay"
       aria-label="Fermer le menu"
       (click)="closeMenu()">
     </button>
   }
 
-  <main class="main-content">
+  <main class="main-content workspace-main">
 
-    <header class="topbar">
+    <header class="topbar workspace-topbar">
       <button
         type="button"
-        class="menu-toggle"
+        class="menu-toggle workspace-menu-toggle"
         aria-controls="patient-navigation"
         [attr.aria-expanded]="menuOpen()"
         [attr.aria-label]="menuOpen() ? 'Fermer le menu' : 'Ouvrir le menu'"
@@ -99,20 +99,20 @@
         </svg>
       </button>
 
-      <div class="topbar-heading">
+      <div class="topbar-heading workspace-topbar-heading">
         <h2>Mon espace santé</h2>
         <p>Bienvenue sur votre espace MédicaPlus</p>
       </div>
 
-      <div class="topbar-user">
-        <span class="user-avatar" aria-hidden="true">
+      <div class="topbar-user workspace-topbar-user">
+        <span class="user-avatar workspace-avatar" aria-hidden="true">
           {{ patientName().charAt(0).toUpperCase() }}
         </span>
-        <span class="topbar-user-name">{{ patientName() }}</span>
+        <span class="topbar-user-name workspace-topbar-user-label">{{ patientName() }}</span>
       </div>
     </header>
 
-    <section class="page-content" aria-label="Contenu de l’espace patient">
+    <section class="page-content workspace-page-content" aria-label="Contenu de l’espace patient">
       <router-outlet />
     </section>
 
