@@ -1,121 +1,169 @@
-<section class="hero section light-section">
-  <div class="container hero-grid">
-    <div class="hero-content">
-      <h1>Une seule plateforme pour vos rendez-vous, vos consultations et vos résultats.</h1>
-      <p class="hero-lead">
-        MédicaPlus réunit patients, médecins et laboratoire d'une même mini-clinique : prenez
-        rendez-vous en ligne, suivez vos consultations et consultez vos résultats d'analyses
-        avec l'avis de votre médecin, le tout depuis un seul endroit.
-      </p>
-      <div class="hero-actions">
-        <a routerLink="/nos-medecins" class="btn btn-primary">Trouver un médecin</a>
-        <a href="#parcours" class="btn btn-secondary">Découvrir le parcours patient</a>
+<div class="home-page">
+  <section class="hero" aria-labelledby="home-title">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <p class="eyebrow">Votre espace santé en ligne</p>
+        <h1 id="home-title">Vos rendez-vous médicaux, plus simplement.</h1>
+        <p class="hero-lead">
+          Recherchez un médecin, consultez ses disponibilités et réservez un créneau depuis
+          un seul espace.
+        </p>
+        <div class="hero-actions">
+          <a routerLink="/nos-medecins" class="btn btn-primary">Trouver un médecin</a>
+          <a href="#parcours" class="hero-secondary-link">
+            Comment ça marche
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+        <ul class="hero-highlights" aria-label="Les services MédicaPlus">
+          <li>Annuaire de médecins</li>
+          <li>Disponibilités consultables</li>
+          <li>Suivi des rendez-vous</li>
+        </ul>
+      </div>
+
+      <figure class="hero-visual">
+        <img
+          ngSrc="/images/medicaplus-ehealth-hero.avif"
+          width="626"
+          height="351"
+          priority
+          alt="Illustration de la santé numérique avec un stéthoscope et une tablette"
+        >
+        <figcaption class="hero-image-caption">
+          <span class="caption-mark" aria-hidden="true">+</span>
+          <span>
+            <strong>Un parcours plus clair</strong>
+            <small>De la recherche du médecin au suivi du rendez-vous</small>
+          </span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="benefits section" aria-labelledby="benefits-title">
+    <div class="container">
+      <header class="section-heading">
+        <p class="eyebrow">MédicaPlus au quotidien</p>
+        <h2 id="benefits-title">L’essentiel de votre suivi, au même endroit</h2>
+        <p>Des outils simples pour organiser vos échanges avec les professionnels de santé.</p>
+      </header>
+
+      <div class="benefits-grid">
+        <article class="benefit-card">
+          <span class="benefit-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <circle cx="9" cy="8" r="3" />
+              <path d="M3.5 19v-1.5a5.5 5.5 0 0 1 11 0V19M16 5.5a3 3 0 0 1 0 5.8M17 14a4.5 4.5 0 0 1 3.5 4.4V19" />
+            </svg>
+          </span>
+          <h3>Trouvez un médecin</h3>
+          <p>Parcourez l’annuaire et consultez les spécialités des médecins.</p>
+        </article>
+
+        <article class="benefit-card">
+          <span class="benefit-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <rect x="3.5" y="5" width="17" height="16" rx="2" />
+              <path d="M7.5 3v4M16.5 3v4M3.5 10h17M8 14h2M14 14h2M8 17h2" />
+            </svg>
+          </span>
+          <h3>Choisissez un créneau</h3>
+          <p>Consultez les disponibilités et sélectionnez une date qui vous convient.</p>
+        </article>
+
+        <article class="benefit-card">
+          <span class="benefit-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 1 4 16.5z" />
+              <path d="M4 16.5A2.5 2.5 0 0 1 6.5 14H20M8 7h8M8 10h6" />
+            </svg>
+          </span>
+          <h3>Gardez le fil</h3>
+          <p>Retrouvez vos rendez-vous et leur historique dans votre espace patient.</p>
+        </article>
+      </div>
+      <div class="directory-cta">
+        <p>Vous savez déjà ce dont vous avez besoin ?</p>
+        <a routerLink="/nos-medecins">Parcourir l’annuaire <span aria-hidden="true">→</span></a>
       </div>
     </div>
+  </section>
 
-    <div class="hero-visual" aria-hidden="true">
-      <svg viewBox="0 0 360 320" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <rect class="panel-back" x="40" y="40" width="220" height="220" rx="24" />
-        <rect class="panel-card" x="80" y="70" width="200" height="190" rx="18" stroke-width="2" />
-        <rect class="panel-header" x="80" y="70" width="200" height="46" rx="18" />
-        <circle cx="110" cy="93" r="6" fill="#fff" />
-        <circle cx="132" cy="93" r="6" fill="#fff" opacity="0.6" />
-        <g class="panel-lines" stroke-width="2">
-          <line x1="104" y1="150" x2="256" y2="150" />
-          <line x1="104" y1="182" x2="256" y2="182" />
-          <line x1="104" y1="214" x2="200" y2="214" />
-        </g>
-        <circle class="panel-badge" cx="258" cy="214" r="28" />
-        <path
-          class="panel-check"
-          d="M246 214l8 8 16-16"
-          stroke-width="4"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          fill="none"
-        />
-      </svg>
-    </div>
-  </div>
-</section>
+  <section class="journey section" id="parcours" aria-labelledby="journey-title">
+    <div class="container">
+      <header class="section-heading">
+        <p class="eyebrow">Comment ça marche</p>
+        <h2 id="journey-title">Un parcours simple en trois étapes</h2>
+      </header>
 
-<section class="comparison section dark-section">
-  <div class="container comparison-grid">
-    <div class="comparison-col before">
-      <h3>Avant</h3>
-      <ul>
-        @for (item of comparaisons; track item.avant) {
-          <li>{{ item.avant }}</li>
+      <ol class="journey-steps">
+        @for (etape of etapes; track etape.numero) {
+          <li class="journey-step">
+            <span class="journey-number">{{ etape.numero }}</span>
+            <h3>{{ etape.titre }}</h3>
+            <p>{{ etape.description }}</p>
+          </li>
         }
-      </ul>
+      </ol>
     </div>
-    <div class="comparison-divider" aria-hidden="true"></div>
-    <div class="comparison-col after">
-      <h3>Avec MédicaPlus</h3>
-      <ul>
-        @for (item of comparaisons; track item.avec) {
-          <li>{{ item.avec }}</li>
-        }
-      </ul>
+  </section>
+
+  <section class="spaces section" aria-labelledby="spaces-title">
+    <div class="container">
+      <header class="section-heading">
+        <p class="eyebrow">Un espace selon votre rôle</p>
+        <h2 id="spaces-title">MédicaPlus accompagne patients et médecins</h2>
+      </header>
+
+      <div class="spaces-grid">
+        <article class="space-card">
+          <span class="space-label">Pour les patients</span>
+          <h3>Organisez vos rendez-vous</h3>
+          <p>Recherchez un médecin et retrouvez vos rendez-vous dans votre espace personnel.</p>
+          <a routerLink="/connexion/patient">Accéder à l’espace patient <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="space-card">
+          <span class="space-label">Pour les médecins</span>
+          <h3>Gérez vos disponibilités</h3>
+          <p>Configurez votre planning et consultez les informations liées à vos patients.</p>
+          <a routerLink="/connexion/medecin">Accéder à l’espace médecin <span aria-hidden="true">→</span></a>
+        </article>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="journey section light-section" id="parcours">
-  <div class="container">
-    <h2>Le parcours du patient</h2>
-    <p class="section-lead">Cinq étapes, du rendez-vous à l'avis médical.</p>
+  <section class="faq section" aria-labelledby="faq-title">
+    <div class="container faq-layout">
+      <header class="section-heading">
+        <p class="eyebrow">Besoin d’aide ?</p>
+        <h2 id="faq-title">Questions fréquentes</h2>
+      </header>
 
-    <ol class="journey-steps">
-      @for (etape of etapes; track etape.numero) {
-        <li class="journey-step">
-          <span class="journey-number">{{ etape.numero }}</span>
-          <h3>{{ etape.titre }}</h3>
-          <p>{{ etape.description }}</p>
-        </li>
-      }
-    </ol>
-  </div>
-</section>
+      <div class="faq-list">
+        <details>
+          <summary>Comment prendre rendez-vous ?</summary>
+          <p>Choisissez un médecin et un créneau disponible dans l’annuaire. Connectez-vous à votre espace patient pour confirmer la réservation.</p>
+        </details>
+        <details>
+          <summary>Où retrouver mes rendez-vous ?</summary>
+          <p>Connectez-vous à votre espace patient pour consulter vos rendez-vous à venir et votre historique.</p>
+        </details>
+        <details>
+          <summary>Comment un médecin peut-il gérer ses disponibilités ?</summary>
+          <p>Depuis son espace médecin, il peut configurer ses plages horaires et consulter son planning.</p>
+        </details>
+      </div>
+    </div>
+  </section>
 
-<!--<section class="roles section dark-section">-->
-<!--  <div class="container">-->
-<!--    <h2>Un espace pour chaque rôle</h2>-->
-<!--    <p class="section-lead">Chacun accède uniquement à ce qui le concerne.</p>-->
-
-<!--    <div class="roles-grid">-->
-<!--      @for (espace of espaces; track espace.titre) {-->
-<!--        <div class="role-item">-->
-<!--          <div class="role-header">-->
-<!--            <span class="role-badge">{{ espace.initiale }}</span>-->
-<!--            <h3>{{ espace.titre }}</h3>-->
-<!--          </div>-->
-<!--          <p>{{ espace.description }}</p>-->
-<!--        </div>-->
-<!--      }-->
-<!--    </div>-->
-<!--  </div>-->
-<!--</section>-->
-
-<!--<section class="team section light-section">-->
-<!--  <div class="container">-->
-<!--    <h2>Notre équipe</h2>-->
-<!--    <p class="section-lead">Le projet est conçu et développé par quatre étudiants.</p>-->
-
-<!--    <div class="team-grid">-->
-<!--      @for (membre of equipe; track membre.nom) {-->
-<!--        <div class="team-item">-->
-<!--          <span class="team-avatar">{{ membre.initiales }}</span>-->
-<!--          <p>{{ membre.nom }}</p>-->
-<!--        </div>-->
-<!--      }-->
-<!--    </div>-->
-<!--  </div>-->
-<!--</section>-->
-
-<section class="cta">
-  <div class="container cta-inner">
-    <h2>Moins d'administratif, plus de temps pour les soins.</h2>
-    <a routerLink="/nos-medecins" class="btn btn-primary btn-on-dark">Voir nos médecins</a>
-  </div>
-</section>
+  <section class="cta" aria-labelledby="cta-title">
+    <div class="container cta-inner">
+      <div>
+        <p class="eyebrow">Commencez simplement</p>
+        <h2 id="cta-title">Trouvez votre prochain créneau avec MédicaPlus.</h2>
+      </div>
+      <a routerLink="/nos-medecins" class="btn btn-light">Trouver un médecin</a>
+    </div>
+  </section>
+</div>

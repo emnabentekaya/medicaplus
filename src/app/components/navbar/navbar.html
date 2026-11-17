@@ -1,11 +1,7 @@
 <header class="navbar">
   <div class="container navbar-bar">
     <a routerLink="/" class="navbar-brand" (click)="closeMenu()">
-      <span class="navbar-mark" aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="none">
-          <path d="M12 3v18M3 12h18" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" />
-        </svg>
-      </span>
+      <img class="navbar-mark" ngSrc="/medicaplus-mark.png" width="99" height="99" alt="">
       <span class="navbar-name"><span class="navbar-name-strong">Médica</span>Plus</span>
     </a>
 
@@ -14,7 +10,7 @@
       type="button"
       [attr.aria-expanded]="menuOpen()"
       aria-controls="primary-navigation"
-      aria-label="Ouvrir le menu"
+      [attr.aria-label]="menuOpen() ? 'Fermer le menu' : 'Ouvrir le menu'"
       (click)="toggleMenu()"
     >
       <span></span>
@@ -27,7 +23,28 @@
         <a routerLink="/" routerLinkActive="is-active" [routerLinkActiveOptions]="{ exact: true }"
             (click)="closeMenu()">Accueil</a>
         <a routerLink="/nos-medecins" routerLinkActive="is-active" (click)="closeMenu()">Nos médecins</a></div>
-      <a routerLink="/connexion" class="btn btn-secondary navbar-login" (click)="closeMenu()">Se connecter</a>
+      <div class="navbar-spaces">
+        <a routerLink="/connexion/patient" class="navbar-space-link" (click)="closeMenu()">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="8" r="3.25" />
+            <path d="M5 20v-1.5a7 7 0 0 1 14 0V20" />
+          </svg>
+          <span>Espace patient</span>
+        </a>
+        <a routerLink="/connexion/medecin" class="navbar-space-link" (click)="closeMenu()">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+            <path d="M9 5V3.5h6V5M5 8h14a2 2 0 0 1 2 2v9H3v-9a2 2 0 0 1 2-2Z" />
+            <path d="M12 11v5m-2.5-2.5h5" />
+          </svg>
+          <span>Espace médecin</span>
+        </a>
+      </div>
+      <a routerLink="/connexion" class="btn btn-primary navbar-login" (click)="closeMenu()">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+          <path d="M10 17l5-5-5-5m5 5H3m9-9h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6" />
+        </svg>
+        <span>Se connecter</span>
+      </a>
     </nav>
   </div>
 </header>

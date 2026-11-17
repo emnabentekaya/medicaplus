@@ -20,11 +20,16 @@ export class PatientLogin {
   protected readonly submitted = signal(false);
   protected readonly submitting = signal(false);
   protected readonly errorMessage = signal('');
+  protected readonly passwordVisible = signal(false);
 
   protected readonly form = this.fb.nonNullable.group({
     email: ['', [Validators.required, Validators.email]],
     password: ['', [Validators.required]],
   });
+
+  togglePasswordVisibility(): void {
+    this.passwordVisible.update((visible) => !visible);
+  }
 
   async submit(): Promise<void> {
     if (this.form.invalid) {
@@ -45,7 +50,11 @@ export class PatientLogin {
         });
 
       if (error || !data.user) {
-        this.errorMessage.set('Email ou mot de passe incorrect.');
+        this.errorMessage.set(
+          error?.message === 'Email not confirmed'
+            ? 'Confirmez votre adresse email avant de vous connecter (vérifiez votre boîte de réception).'
+            : 'Email ou mot de passe incorrect.',
+        );
         return;
       }
 

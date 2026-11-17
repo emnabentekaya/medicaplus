@@ -30,6 +30,10 @@ export class DoctorSignup {
   protected readonly submitted = signal(false);
   protected readonly submitting = signal(false);
   protected readonly errorMessage = signal('');
+  protected readonly passwordVisible = signal(false);
+  protected readonly confirmPasswordVisible = signal(false);
+  protected readonly confirmationRequired = signal(false);
+  protected readonly registeredEmail = signal('');
 
   protected readonly specialites = [
     'Médecine générale',
@@ -65,6 +69,14 @@ export class DoctorSignup {
     },
     { validators: [passwordsMatch] },
   );
+
+  togglePasswordVisibility(): void {
+    this.passwordVisible.update((visible) => !visible);
+  }
+
+  toggleConfirmPasswordVisibility(): void {
+    this.confirmPasswordVisible.update((visible) => !visible);
+  }
 
   async submit(): Promise<void> {
     if (this.form.invalid) {
@@ -102,6 +114,9 @@ export class DoctorSignup {
       this.submitting.set(false);
       return;
     }
+
+    this.confirmationRequired.set(!data.session);
+    this.registeredEmail.set(email);
 
     const { error: doctorInsertError } = await this.supabase.client.from('doctors').insert([
       {

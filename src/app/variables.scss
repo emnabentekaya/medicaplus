@@ -4,15 +4,18 @@
 $white: #ffffff;
 $extra-dark-blue: #0a1e44;
 $dark-blue: #0f2a5c;
-$bright-blue: #35d0e8;
-$light-blue: #4a8dff;
-$light-green: #1fb59a;
-$red: #ff6b7a;
+$brand-blue: #1688b5;
+$brand-green: #16834f;
+$brand-green-hover: color.scale($brand-green, $lightness: -12%);
+$bright-blue: #1688b5;
+$light-blue: #207a9a;
+$light-green: $brand-green;
+$red: #b42336;
 $purple: #9a74ff;
 
 // Neutres
-$bg: #f5f7f6;
-$border: #dbe3e0;
+$bg: #f3f7f6;
+$border: #dce5e2;
 
 // Teintes claires dérivées, pour les fonds (badges, survols)
 $dark-blue-soft: color.scale($dark-blue, $lightness: 90%);

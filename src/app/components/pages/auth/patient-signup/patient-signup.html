@@ -7,18 +7,17 @@
   <h2>Créer un compte</h2>
 
   @if (submitted()) {
-<!--    <p class="auth-note">-->
-<!--      Votre inscription a été enregistrée avec succès.-->
-<!--      Si une confirmation par email est demandée, consultez votre boîte-->
-<!--      de réception avant de vous connecter.-->
-<!--    </p>-->
-
-    <a class="btn btn-primary" routerLink="/connexion/patient">
-      Se connecter
-    </a>
+    <p class="auth-success" role="status">
+      @if (confirmationRequired()) {
+        Un email de confirmation a été envoyé à {{ registeredEmail() }}. Confirmez votre adresse avant de vous connecter.
+      } @else {
+        Votre compte est créé. Vous pouvez maintenant vous connecter.
+      }
+    </p>
+    <a class="btn btn-primary" routerLink="/connexion/patient">Aller à la connexion</a>
   } @else {
     @if (errorMessage()) {
-      <p class="field-error">{{ errorMessage() }}</p>
+      <p class="field-error" role="alert">{{ errorMessage() }}</p>
     }
 
     <form
@@ -81,29 +80,55 @@
         }
       </label>
 
-      <label class="field">
-        <span>Mot de passe</span>
+      <div class="field">
+        <label for="patient-signup-password">Mot de passe</label>
+        <span class="password-input">
         <input
-          type="password"
+          id="patient-signup-password"
+          [type]="passwordVisible() ? 'text' : 'password'"
           formControlName="password"
           autocomplete="new-password"
           placeholder="8 caractères minimum"
         />
+          <button
+            class="password-toggle"
+            type="button"
+            [attr.aria-label]="passwordVisible() ? 'Masquer le mot de passe' : 'Afficher le mot de passe'"
+            [attr.aria-pressed]="passwordVisible()"
+            aria-controls="patient-signup-password"
+            (click)="togglePasswordVisibility()"
+          >
+            <span aria-hidden="true">{{ passwordVisible() ? 'Masquer' : 'Afficher' }}</span>
+          </button>
+        </span>
 
         @if (form.controls.password.touched && form.controls.password.invalid) {
           <span class="field-error">
             Le mot de passe doit contenir au moins 8 caractères.
           </span>
         }
-      </label>
+      </div>
 
-      <label class="field">
-        <span>Confirmer le mot de passe</span>
+      <div class="field">
+        <label for="patient-signup-confirm-password">Confirmer le mot de passe</label>
+        <span class="password-input">
         <input
-          type="password"
+          id="patient-signup-confirm-password"
+          [type]="confirmPasswordVisible() ? 'text' : 'password'"
           formControlName="confirmPassword"
           autocomplete="new-password"
         />
+          <button
+            class="password-toggle"
+            type="button"
+            [attr.aria-label]="confirmPasswordVisible() ? 'Masquer la confirmation du mot de passe' : 'Afficher la confirmation du mot de passe'"
+            [attr.aria-pressed]="confirmPasswordVisible()"
+            aria-controls="patient-signup-confirm-password"
+            (click)="toggleConfirmPasswordVisibility()"
+          >
+            <span aria-hidden="true">{{ confirmPasswordVisible() ? 'Masquer' : 'Afficher' }}</span>
+          </button>
+        </span>
 
         @if (form.controls.confirmPassword.touched && form.hasError('passwordMismatch')) {
           <span class="field-error">
@@ -114,7 +139,7 @@
             Confirmez votre mot de passe.
           </span>
         }
-      </label>
+      </div>
 
       <button
         type="submit"
@@ -124,10 +149,10 @@
         {{ submitting() ? 'Création en cours...' : 'Créer mon compte' }}
       </button>
     </form>
-  }
 
-  <p class="auth-note">
-    Vous avez déjà un compte ?
-    <a routerLink="/connexion/patient">Se connecter</a>
-  </p>
+    <p class="auth-note">
+      Vous avez déjà un compte ?
+      <a routerLink="/connexion/patient">Se connecter</a>
+    </p>
+  }
 </app-auth-layout>

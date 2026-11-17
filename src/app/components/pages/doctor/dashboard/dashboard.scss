@@ -6,6 +6,11 @@
 }
 
 .doctor-dashboard-header h1 {
+  font-size: clamp(1.75rem, 3vw, 2.35rem);
+  letter-spacing: -0.025em;
+}
+
+.doctor-dashboard-header h1 {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
@@ -41,11 +46,12 @@
   display: flex;
   flex-direction: column;
   gap: 0.6rem;
-  padding: 1.5rem;
+  padding: 1.35rem;
   background: colors.$white;
   border: 1px solid colors.$border;
-  border-left: 3px solid colors.$light-blue;
-  border-radius: var(--radius-sm);
+  border-top: 3px solid colors.$brand-blue;
+  border-radius: var(--radius-md);
+  box-shadow: 0 8px 24px rgba(10, 30, 68, 0.04);
 
   span {
     font-size: 0.82rem;
@@ -65,14 +71,15 @@
   padding: 1.25rem 1.5rem;
   background: colors.$white;
   border: 1px solid colors.$border;
-  border-left: 4px solid colors.$light-blue;
-  border-radius: var(--radius-sm);
+  border-left: 4px solid colors.$brand-green;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
 }
 
 .doctor-next-appointment-label {
   font-size: 0.8rem;
   font-weight: 600;
-  color: colors.$light-blue;
+  color: colors.$brand-green;
 }
 
 .appointment-loading,
@@ -164,8 +171,8 @@
   padding: 1rem 1.1rem;
   background: colors.$white;
   border: 1px solid colors.$border;
-  border-left: 4px solid colors.$light-blue;
-  border-radius: var(--radius-sm);
+  border-left: 4px solid colors.$brand-blue;
+  border-radius: var(--radius-md);
 }
 
 .doctor-agenda-item > div {
@@ -198,7 +205,7 @@
   text-align: center;
   background: colors.$white;
   border: 1px dashed colors.$border;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-md);
   color: colors.$ink-soft;
 }
 

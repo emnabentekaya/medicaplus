@@ -11,33 +11,36 @@
 .sidebar {
   width: 260px;
   min-height: 100dvh;
-  background: colors.$extra-dark-blue;
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  background: linear-gradient(180deg, colors.$extra-dark-blue, #102c46);
   padding: 1.75rem 1.5rem;
   display: flex;
   flex-direction: column;
   flex-shrink: 0;
   z-index: 10;
+  border-right: 1px solid rgba(255, 255, 255, 0.06);
 }
 
 .logo {
   display: inline-flex;
   align-items: center;
-  gap: 0.6rem;
+  gap: 0.55rem;
   font-family: var(--font-display);
   font-size: 1.15rem;
   font-weight: 600;
   color: #fff;
 }
 
-.logo-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 30px;
-  height: 30px;
-  background: colors.$dark-blue;
-  color: #fff;
-  border-radius: 8px;
+.sidebar-logo-mark {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+}
+
+.sidebar-name-strong {
+  color: #72d39f;
 }
 
 .patient-label {
@@ -51,7 +54,7 @@
   width: 2.5rem;
   height: 2.5rem;
   border-radius: 50%;
-  background: colors.$dark-blue;
+  background: linear-gradient(145deg, colors.$brand-green, colors.$brand-blue);
   color: #fff;
   display: flex;
   align-items: center;
@@ -95,8 +98,9 @@
 }
 
 .navigation a.active {
-  background: colors.$dark-blue;
+  background: rgba(22, 131, 79, 0.24);
   color: #fff;
+  box-shadow: inset 3px 0 #63d391;
 }
 
 .logout-btn {
@@ -130,7 +134,8 @@
   min-height: 72px;
   background: colors.$white;
   border-bottom: 1px solid colors.$border;
-  padding: 1rem 1.75rem;
+  box-shadow: 0 4px 16px rgba(10, 30, 68, 0.025);
+  padding: 1rem clamp(1rem, 3vw, 2rem);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -165,16 +170,23 @@
 }
 
 .page-content {
-  padding: 1.875rem;
+  padding: clamp(1rem, 3vw, 2rem);
 }
 
 .menu-toggle {
   display: none;
-  border: none;
-  background: transparent;
+  width: 44px;
+  height: 44px;
+  border: 1px solid colors.$border;
+  border-radius: 12px;
+  background: colors.$white;
   font-size: 1.4rem;
   color: colors.$extra-dark-blue;
   cursor: pointer;
+
+  &:hover {
+    background: colors.$bg;
+  }
 }
 
 .overlay {
@@ -187,14 +199,16 @@
   .sidebar {
     position: fixed;
     top: 0;
-    left: -280px;
+    left: 0;
     width: 260px;
     height: 100dvh;
-    transition: left 0.3s ease;
+    transform: translateX(-105%);
+    transition: transform 0.3s ease;
+    box-shadow: 12px 0 32px rgba(10, 30, 68, 0.16);
   }
 
   .sidebar.open {
-    left: 0;
+    transform: translateX(0);
   }
 
   .menu-toggle {

@@ -36,6 +36,10 @@ export class PatientSignup {
   protected readonly submitted = signal(false);
   protected readonly submitting = signal(false);
   protected readonly errorMessage = signal('');
+  protected readonly passwordVisible = signal(false);
+  protected readonly confirmPasswordVisible = signal(false);
+  protected readonly confirmationRequired = signal(false);
+  protected readonly registeredEmail = signal('');
 
   protected readonly form = this.fb.nonNullable.group(
     {
@@ -67,6 +71,14 @@ export class PatientSignup {
     },
     { validators: [passwordsMatch] }
   );
+
+  togglePasswordVisibility(): void {
+    this.passwordVisible.update((visible) => !visible);
+  }
+
+  toggleConfirmPasswordVisibility(): void {
+    this.confirmPasswordVisible.update((visible) => !visible);
+  }
 
   async submit(): Promise<void> {
     if (this.form.invalid) {
@@ -109,6 +121,8 @@ export class PatientSignup {
         return;
       }
 
+      this.registeredEmail.set(email);
+      this.confirmationRequired.set(!data.session);
       this.submitted.set(true);
     } catch {
       this.errorMessage.set(

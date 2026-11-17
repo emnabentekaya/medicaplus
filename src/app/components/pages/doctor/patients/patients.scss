@@ -5,6 +5,11 @@
   color: colors.$ink-soft;
 }
 
+.doctor-patients-header h1 {
+  font-size: clamp(1.75rem, 3vw, 2.35rem);
+  letter-spacing: -0.025em;
+}
+
 .doctor-patients-stats {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -20,8 +25,9 @@
   padding: 1.5rem;
   background: colors.$white;
   border: 1px solid colors.$border;
-  border-left: 3px solid colors.$light-blue;
-  border-radius: var(--radius-sm);
+  border-top: 3px solid colors.$brand-blue;
+  border-radius: var(--radius-md);
+  box-shadow: 0 8px 24px rgba(10, 30, 68, 0.04);
 
   span {
     font-size: 0.82rem;
@@ -40,8 +46,9 @@
   margin-top: 2.5rem;
   background: colors.$white;
   border: 1px solid colors.$border;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-md);
   overflow: hidden;
+  box-shadow: 0 6px 20px rgba(10, 30, 68, 0.035);
 }
 
 .doctor-patients-card-heading {
@@ -61,13 +68,15 @@
     font: inherit;
     padding: 0.55rem 0.9rem;
     border: 1px solid colors.$border;
-    border-radius: var(--radius-sm);
+    border-radius: 999px;
     min-width: 220px;
+    min-height: 42px;
   }
 
   input:focus-visible {
-    outline: 2px solid colors.$light-blue;
-    outline-offset: 1px;
+    outline: none;
+    border-color: colors.$brand-blue;
+    box-shadow: 0 0 0 3px rgba(22, 136, 181, 0.14);
   }
 }
 
@@ -84,9 +93,11 @@
     text-align: left;
     font-size: 0.8rem;
     font-weight: 700;
-    color: colors.$ink-soft;
+    color: colors.$dark-blue;
     padding: 0.9rem 1.5rem;
     border-bottom: 1px solid colors.$border;
+    background: #f7faf9;
+    white-space: nowrap;
   }
 
   td {
@@ -98,10 +109,14 @@
   tr:last-child td {
     border-bottom: none;
   }
+
+  tbody tr:hover {
+    background: colors.$bg;
+  }
 }
 
 .doctor-patients-link {
-  color: colors.$dark-blue;
+  color: colors.$brand-green;
   font-weight: 600;
 }
 

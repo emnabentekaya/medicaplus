@@ -56,8 +56,12 @@ export class MedecinService {
         .returns<ProfileRow[]>(),
     ).pipe(
       map(({ data, error }) => {
-        if (error || !data) {
-          return [];
+        if (error) {
+          throw error;
+        }
+
+        if (!data) {
+          throw new Error('La liste des médecins est indisponible.');
         }
 
         return data.map((row) => ({

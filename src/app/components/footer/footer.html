@@ -1,8 +1,11 @@
 <footer class="footer">
   <div class="container footer-grid">
     <div class="footer-brand">
-      <span class="footer-name"><span class="footer-name-strong">Médica</span>Plus</span>
-      <p>La plateforme qui réunit rendez-vous, consultations et résultats d'analyses d'une mini-clinique en un seul endroit.</p>
+      <a routerLink="/" class="footer-logo-link">
+        <img class="footer-logo-mark" ngSrc="/medicaplus-mark.png" width="99" height="99" alt="">
+        <span><span class="footer-name-strong">Médica</span>Plus</span>
+      </a>
+      <p>Recherchez un médecin, consultez ses disponibilités et organisez vos rendez-vous en ligne.</p>
     </div>
 
     <div class="footer-column">
@@ -16,9 +19,8 @@
     <div class="footer-column">
       <h4>Espaces</h4>
       <ul>
-        <li>Espace patient</li>
-        <li><a routerLink="/medecin">Espace médecin</a></li>
-<!--        <li>Espace laboratoire</li>-->
+        <li><a routerLink="/connexion/patient">Espace patient</a></li>
+        <li><a routerLink="/connexion/medecin">Espace médecin</a></li>
         <li><a routerLink="/admin">Espace administrateur</a></li>
       </ul>
     </div>

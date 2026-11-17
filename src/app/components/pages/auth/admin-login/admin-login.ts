@@ -18,11 +18,16 @@ export class AdminLogin {
 
   protected readonly submitting = signal(false);
   protected readonly errorMessage = signal('');
+  protected readonly passwordVisible = signal(false);
 
   protected readonly form = this.fb.nonNullable.group({
     email: ['', [Validators.required, Validators.email]],
     password: ['', [Validators.required]],
   });
+
+  togglePasswordVisibility(): void {
+    this.passwordVisible.update((visible) => !visible);
+  }
 
   async submit(): Promise<void> {
     if (this.form.invalid) {
@@ -35,42 +40,48 @@ export class AdminLogin {
 
     const { email, password } = this.form.getRawValue();
 
-    const { data, error } = await this.supabase.client.auth.signInWithPassword({ email, password });
+    try {
+      const { data, error } = await this.supabase.client.auth.signInWithPassword({
+        email,
+        password,
+      });
 
-    if (error || !data.user) {
-      this.errorMessage.set('Email ou mot de passe incorrect.');
+      if (error || !data.user) {
+        this.errorMessage.set('Email ou mot de passe incorrect.');
+        return;
+      }
+
+      const { data: profile, error: profileError } = await this.supabase.client
+        .from('profiles')
+        .select('role, status')
+        .eq('id', data.user.id)
+        .single<Pick<Profile, 'role' | 'status'>>();
+
+      if (profileError || !profile) {
+        this.errorMessage.set('Impossible de récupérer votre profil. Réessayez.');
+        await this.supabase.client.auth.signOut();
+        return;
+      }
+
+      if (profile.role !== 'admin') {
+        this.errorMessage.set("Ce compte n'est pas un compte administrateur.");
+        await this.supabase.client.auth.signOut();
+        return;
+      }
+
+      if (profile.status !== 'actif') {
+        this.errorMessage.set("Ce compte administrateur n'est pas actif.");
+        await this.supabase.client.auth.signOut();
+        return;
+      }
+
+      await this.router.navigate(['/admin']);
+    } catch {
+      this.errorMessage.set(
+        'Une erreur est survenue. Vérifiez votre connexion et réessayez.',
+      );
+    } finally {
       this.submitting.set(false);
-      return;
     }
-
-    const { data: profile, error: profileError } = await this.supabase.client
-      .from('profiles')
-      .select('role, status')
-      .eq('id', data.user.id)
-      .single<Pick<Profile, 'role' | 'status'>>();
-
-    if (profileError || !profile) {
-      this.errorMessage.set('Impossible de récupérer votre profil. Réessayez.');
-      await this.supabase.client.auth.signOut();
-      this.submitting.set(false);
-      return;
-    }
-
-    if (profile.role !== 'admin') {
-      this.errorMessage.set("Ce compte n'est pas un compte administrateur.");
-      await this.supabase.client.auth.signOut();
-      this.submitting.set(false);
-      return;
-    }
-
-    if (profile.status !== 'actif') {
-      this.errorMessage.set('Ce compte administrateur n\'est pas actif.');
-      await this.supabase.client.auth.signOut();
-      this.submitting.set(false);
-      return;
-    }
-
-    this.submitting.set(false);
-    void this.router.navigate(['/admin']);
   }
 }

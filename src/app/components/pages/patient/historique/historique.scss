@@ -23,8 +23,9 @@
 
 .page-heading h1 {
   color: colors.$extra-dark-blue;
-  font-size: 1.5rem;
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
   margin: 0 0 0.6rem;
+  letter-spacing: -0.025em;
 }
 
 .page-heading p {
@@ -35,7 +36,7 @@
 .empty-state {
   background: colors.$white;
   border: 1px dashed colors.$border;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-md);
   padding: 3rem 1.5rem;
   text-align: center;
 }
@@ -68,9 +69,10 @@
 .historique-item {
   background: colors.$white;
   border: 1px solid colors.$border;
-  border-left: 3px solid colors.$light-blue;
-  border-radius: var(--radius-sm);
-  padding: 1.25rem 1.5rem;
+  border-left: 3px solid colors.$brand-blue;
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+  box-shadow: 0 6px 20px rgba(10, 30, 68, 0.035);
 }
 
 .historique-item-header {

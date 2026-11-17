@@ -4,23 +4,33 @@
   background: colors.$extra-dark-blue;
   color: #dce9e4;
   margin-top: auto;
+  border-top: 4px solid colors.$brand-green;
 
   .footer-grid {
     display: grid;
-    grid-template-columns: 1.4fr repeat(3, 1fr);
-    gap: 2.5rem;
-    padding-block: 4rem 2.5rem;
+    grid-template-columns: minmax(15rem, 1.5fr) repeat(3, minmax(0, 1fr));
+    gap: clamp(1.5rem, 4vw, 3.5rem);
+    padding-block: 3.5rem 2.5rem;
   }
 
-  .footer-name {
+  .footer-logo-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
     font-family: var(--font-display);
     font-size: 1.25rem;
     font-weight: 600;
     color: #fff;
+  }
 
-    .footer-name-strong {
-      color: #8fd4bd;
-    }
+  .footer-logo-mark {
+    width: 36px;
+    height: 36px;
+    object-fit: contain;
+  }
+
+  .footer-name-strong {
+    color: #72d39f;
   }
 
   .footer-brand p {
@@ -52,7 +62,7 @@
     }
 
     a:hover {
-      color: #fff;
+      color: #72d39f;
     }
   }
 
@@ -68,7 +78,7 @@
 
   @media (max-width: 760px) {
     .footer-grid {
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 

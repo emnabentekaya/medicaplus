@@ -5,6 +5,13 @@
   color: colors.$ink-soft;
 }
 
+.pending-accounts-header h1,
+.rejected-accounts-header h1,
+.users-page-header h1 {
+  font-size: clamp(1.75rem, 3vw, 2.4rem);
+  letter-spacing: -0.025em;
+}
+
 .requests-list {
   display: flex;
   flex-direction: column;
@@ -16,11 +23,12 @@
   display: flex;
   align-items: flex-start;
   gap: 1.25rem;
-  padding: 1.5rem;
+  padding: clamp(1rem, 3vw, 1.5rem);
   background: colors.$white;
   border: 1px solid colors.$border;
-  border-left: 3px solid colors.$light-blue;
-  border-radius: var(--radius-sm);
+  border-left: 3px solid colors.$brand-blue;
+  border-radius: var(--radius-md);
+  box-shadow: 0 6px 20px rgba(10, 30, 68, 0.035);
 
   .request-card-badge {
     flex-shrink: 0;
@@ -31,7 +39,7 @@
     height: 44px;
     border-radius: 50%;
     background: colors.$light-blue-soft;
-    color: colors.$light-blue;
+    color: colors.$dark-blue;
     font-weight: 700;
 
     &.lab {
@@ -103,7 +111,8 @@
     gap: 0.6rem;
 
     .btn {
-      padding: 0.85rem 5.75rem;
+      width: 100%;
+      min-width: 7rem;
     }
   }
 
@@ -116,7 +125,19 @@
 
       .btn {
         flex: 1;
+        padding-inline: 1rem;
       }
+    }
+  }
+
+  @media (max-width: 480px) {
+    .request-card-contact {
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .request-card-actions {
+      flex-direction: column;
     }
   }
 }
@@ -127,6 +148,6 @@
   border: 1px solid colors.$red;
 
   &:hover {
-    background: rgba(255, 107, 122, 0.12);
+    background: rgba(colors.$red, 0.1);
   }
 }

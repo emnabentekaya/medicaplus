@@ -6,8 +6,9 @@
   h1 {
     margin: 0;
     color: colors.$extra-dark-blue;
-    font-size: clamp(2rem, 3vw, 2.6rem);
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
     font-family: var(--font-display);
+    letter-spacing: -0.025em;
   }
 
   p {
@@ -26,9 +27,9 @@
 .doctor-disponibilites-card {
   background: colors.$white;
   border: 1px solid colors.$border;
-  border-radius: var(--radius-sm);
-  padding: 1.5rem;
-  box-shadow: 0 10px 30px rgba(10, 30, 68, 0.04);
+  border-radius: var(--radius-md);
+  padding: clamp(1.1rem, 3vw, 1.6rem);
+  box-shadow: var(--shadow-card);
 
   h3 {
     margin: 0 0 1.25rem;
@@ -64,35 +65,37 @@
   input {
     width: 100%;
     border: 1px solid colors.$border;
-    border-radius: 0.75rem;
+    border-radius: 10px;
     background: #f9fbfd;
     color: colors.$extra-dark-blue;
     padding: 0.8rem 0.9rem;
     font-size: 0.95rem;
     transition: border-color 0.2s ease, box-shadow 0.2s ease;
 
-    &:focus {
+    &:focus-visible {
       outline: none;
-      border-color: colors.$light-blue;
-      box-shadow: 0 0 0 3px rgba(74, 141, 255, 0.12);
+      border-color: colors.$brand-blue;
+      box-shadow: 0 0 0 3px rgba(22, 136, 181, 0.14);
     }
   }
 }
 
 .doctor-disponibilites-btn-primary {
   align-self: flex-start;
+  min-height: 44px;
   border: none;
-  border-radius: 0.8rem;
-  background: linear-gradient(135deg, colors.$light-blue, colors.$bright-blue);
+  border-radius: 999px;
+  background: colors.$brand-green;
   color: colors.$white;
   font-weight: 700;
-  padding: 0.8rem 1.25rem;
+  padding: 0.7rem 1.4rem;
   cursor: pointer;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 
   &:hover {
     transform: translateY(-1px);
-    box-shadow: 0 10px 20px rgba(74, 141, 255, 0.2);
+    background: colors.$brand-green-hover;
+    box-shadow: 0 8px 18px rgba(22, 131, 79, 0.2);
   }
 }
 
@@ -113,8 +116,8 @@
   padding: 1rem 1rem 1rem 1.1rem;
   border: 1px solid colors.$border;
   border-left: 4px solid colors.$light-green;
-  border-radius: 0.9rem;
-  background: colors.$white;
+  border-radius: var(--radius-sm);
+  background: #f9fbfa;
 }
 
 .doctor-disponibilites-item-text {
@@ -138,13 +141,18 @@
   background: rgba(colors.$red, 0.08);
   color: colors.$red;
   font-weight: 600;
-  border-radius: 0.7rem;
+  border-radius: 999px;
   padding: 0.55rem 0.8rem;
   cursor: pointer;
   transition: all 0.2s ease;
 
   &:hover {
     background: rgba(colors.$red, 0.12);
+  }
+
+  &:focus-visible {
+    outline: 2px solid colors.$red;
+    outline-offset: 2px;
   }
 }
 
@@ -153,7 +161,7 @@
   margin: 0;
   padding: 1.5rem;
   border: 1px dashed colors.$border;
-  border-radius: 0.85rem;
+  border-radius: var(--radius-md);
   background: colors.$bg;
   color: colors.$ink-soft;
   text-align: center;

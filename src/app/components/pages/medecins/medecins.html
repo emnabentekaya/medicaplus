@@ -1,30 +1,129 @@
-<section class="doctors-page section">
+<section class="doctors-page section" aria-labelledby="doctors-title">
   <div class="container">
     <header class="doctors-page-header">
-      <h1>Nos médecins</h1>
-      <p>Consultez la liste de nos médecins disponibles et leur spécialité.</p>
+      <p class="eyebrow">Annuaire médical</p>
+      <h1 id="doctors-title">Trouvez le médecin qui vous convient</h1>
+      <p>Découvrez les médecins disponibles et explorez leurs spécialités.</p>
     </header>
 
-    <div class="doctors-grid">
-      @for (medecin of medecins$ | async; track medecin.id) {
-        <article class="doctor-card">
-          <span class="doctor-card-avatar">{{ medecin.prenom[0] }}{{ medecin.nom[0] }}</span>
-          <div class="doctor-card-body">
-            <h2>Dr {{ medecin.prenom | titlecase }} {{ medecin.nom | uppercase }}</h2>
-            <span class="doctor-card-specialty">{{ medecin.specialite }}</span>
-            <dl class="doctor-card-contact">
-              <div>
-                <dt>Téléphone</dt>
-                <dd>{{ medecin.telephone }}</dd>
-              </div>
-              <div>
-                <dt>Email</dt>
-                <dd>{{ medecin.email }}</dd>
-              </div>
-            </dl>
-          </div>
-        </article>
+    <div class="doctors-toolbar" role="search">
+      <label class="doctor-search">
+        <span class="sr-only">Rechercher par nom ou spécialité</span>
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="10.8" cy="10.8" r="6.8" />
+          <path d="m16 16 4.5 4.5" />
+        </svg>
+        <input
+          type="search"
+          autocomplete="off"
+          placeholder="Nom ou spécialité"
+          [value]="searchTerm()"
+          (input)="updateSearch($event)"
+        >
+      </label>
+
+      <label class="doctor-specialty-filter">
+        <span class="sr-only">Filtrer par spécialité</span>
+        <select [value]="specialtyFilter()" (change)="updateSpecialty($event)">
+          <option value="">Toutes les spécialités</option>
+          @for (specialty of specialties(); track specialty) {
+            <option [value]="specialty">{{ specialty }}</option>
+          }
+        </select>
+      </label>
+
+      @if (hasFilters()) {
+        <button class="clear-filters" type="button" (click)="clearFilters()">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="m7 7 10 10M17 7 7 17" />
+          </svg>
+          <span>Effacer les filtres</span>
+        </button>
       }
     </div>
+
+    @let state = directoryState();
+    @if (state.status === 'loading') {
+      <p class="directory-feedback" role="status">Chargement des médecins…</p>
+    } @else if (state.status === 'error') {
+      <div class="directory-feedback" role="alert">
+        <h2>Annuaire temporairement indisponible</h2>
+        <p>La liste des médecins n’a pas pu être chargée. Réessayez dans quelques instants.</p>
+      </div>
+    } @else if (state.medecins.length === 0) {
+      <div class="directory-feedback">
+        <h2>Aucun médecin disponible pour le moment</h2>
+        <p>La liste sera affichée ici dès que des médecins seront disponibles.</p>
+      </div>
+    } @else if (filteredDoctors().length === 0) {
+      <div class="directory-feedback">
+        <h2>Aucun résultat pour cette recherche</h2>
+        <p>Essayez un autre nom ou choisissez une autre spécialité.</p>
+        <button class="btn btn-secondary" type="button" (click)="clearFilters()">
+          Réinitialiser la recherche
+        </button>
+      </div>
+    } @else {
+      <p class="directory-count" aria-live="polite">
+        {{ filteredDoctors().length }}
+        @if (filteredDoctors().length === 1) {
+          médecin trouvé
+        } @else {
+          médecins trouvés
+        }
+      </p>
+
+      <div class="doctors-grid">
+        @for (medecin of filteredDoctors(); track medecin.id) {
+          <article class="doctor-card">
+            <header class="doctor-card-heading">
+              <span class="doctor-card-avatar" aria-hidden="true">
+                {{ medecin.prenom.charAt(0) | uppercase }}{{ medecin.nom.charAt(0) | uppercase }}
+              </span>
+              <div class="doctor-card-name">
+                <p>Médecin</p>
+                <h2>Dr {{ medecin.prenom | titlecase }} {{ medecin.nom | uppercase }}</h2>
+              </div>
+            </header>
+
+            <div class="doctor-card-specialty">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M6 4v5a4 4 0 0 0 8 0V4M4 3h4M12 3h4M10 13v1a4 4 0 0 0 8 0v-1" />
+                <circle cx="18" cy="12" r="1.5" />
+              </svg>
+              <span>{{ medecin.specialite }}</span>
+            </div>
+
+            <div class="doctor-card-contact">
+              <div class="doctor-contact-row">
+                <span class="doctor-contact-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M5 4.5h2.3l1.4 4.1-1.8 1.8a15 15 0 0 0 6.7 6.7l1.8-1.8 4.1 1.4V19a1.5 1.5 0 0 1-1.6 1.5A15.5 15.5 0 0 1 3.5 6.1 1.5 1.5 0 0 1 5 4.5Z" />
+                  </svg>
+                </span>
+                @if (telephoneHref(medecin.telephone); as phoneLink) {
+                  <a [href]="phoneLink" [attr.aria-label]="'Téléphone : ' + formatPhoneNumber(medecin.telephone)">
+                    {{ formatPhoneNumber(medecin.telephone) }}
+                  </a>
+                } @else {
+                  <span class="doctor-contact-value">{{ formatPhoneNumber(medecin.telephone) }}</span>
+                }
+              </div>
+              <div class="doctor-contact-row">
+                <span class="doctor-contact-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <rect x="3.5" y="5.5" width="17" height="13" rx="2" />
+                    <path d="m4.5 7 7.5 6 7.5-6" />
+                  </svg>
+                </span>
+                <a [href]="'mailto:' + medecin.email" [attr.aria-label]="'Email : ' + medecin.email">
+                  {{ medecin.email }}
+                </a>
+              </div>
+            </div>
+          </article>
+        }
+      </div>
+    }
   </div>
 </section>

@@ -8,13 +8,20 @@
   --font-display: 'Fraunces', Georgia, serif;
   --font-body: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 
-  --container-width: 1540px;
-  --radius-sm: 6px;
-  --radius-md: 10px;
+  --container-width: 1320px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --shadow-card: 0 12px 32px rgba(10, 30, 68, 0.07);
+  --shadow-card-hover: 0 18px 40px rgba(10, 30, 68, 0.12);
 }
 
 * {
   box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 html,
@@ -62,6 +69,12 @@ button {
   font-family: inherit;
 }
 
+input,
+select,
+textarea {
+  font: inherit;
+}
+
 img {
   max-width: 100%;
   display: block;
@@ -86,11 +99,11 @@ img {
   width: 100%;
   max-width: var(--container-width);
   margin-inline: auto;
-  padding-inline: 1.5rem;
+  padding-inline: clamp(1rem, 3vw, 2rem);
 }
 
 .section {
-  padding-block: 5rem;
+  padding-block: clamp(3.5rem, 7vw, 5.5rem);
 }
 
 .light-section {
@@ -120,38 +133,68 @@ img {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  padding: 0.85rem 1.75rem;
-  border-radius: var(--radius-sm);
+  min-height: 44px;
+  padding: 0.7rem 1.35rem;
+  border-radius: 999px;
   font-weight: 600;
   font-size: 0.95rem;
   border: 1px solid transparent;
   cursor: pointer;
-  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
 }
 
 .btn-primary {
-  background: colors.$dark-blue;
+  background: colors.$brand-green;
   color: #fff;
 }
 
 .btn-primary:hover {
-  background: colors.$extra-dark-blue;
+  background: colors.$brand-green-hover;
+  box-shadow: 0 8px 18px rgba(22, 131, 79, 0.2);
+  transform: translateY(-1px);
 }
 
 .btn-secondary {
   background: transparent;
   color: colors.$dark-blue;
-  border-color: colors.$dark-blue;
+  border-color: colors.$border;
 }
 
 .btn-secondary:hover {
-  background: colors.$dark-blue-soft;
+  background: colors.$light-blue-soft;
+  border-color: colors.$brand-blue;
+}
+
+.btn:disabled {
+  opacity: 0.62;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
 }
 
 .auth-form {
   display: flex;
   flex-direction: column;
   gap: 1.25rem;
+}
+
+.auth-layout-form-inner > h2 {
+  margin: 0 0 1.5rem;
+  color: colors.$extra-dark-blue;
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 3vw, 1.8rem);
+  letter-spacing: -0.025em;
+  text-align: center;
+}
+
+.auth-layout-form-inner .auth-form > .btn {
+  width: 100%;
+  min-height: 48px;
 }
 
 .field {
@@ -167,17 +210,20 @@ img {
 .field select {
   font: inherit;
   font-weight: 400;
+  min-height: 46px;
   padding: 0.7rem 0.9rem;
   border: 1px solid colors.$border;
-  border-radius: var(--radius-sm);
+  border-radius: 10px;
   background: colors.$white;
   color: colors.$extra-dark-blue;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .field input:focus-visible,
 .field select:focus-visible {
-  outline: 2px solid colors.$light-blue;
-  outline-offset: 1px;
+  outline: none;
+  border-color: colors.$brand-blue;
+  box-shadow: 0 0 0 3px rgba(22, 136, 181, 0.15);
 }
 
 .field-error {
@@ -186,13 +232,70 @@ img {
   color: colors.$red;
 }
 
+.auth-success {
+  margin-bottom: 1rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid rgba(22, 131, 79, 0.2);
+  border-radius: 12px;
+  background: colors.$light-green-soft;
+  color: colors.$dark-blue;
+  font-size: 0.9rem;
+}
+
+.password-input {
+  position: relative;
+  display: block;
+
+  input {
+    width: 100%;
+    padding-right: 5.5rem;
+  }
+}
+
+.password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 0.55rem;
+  transform: translateY(-50%);
+  padding: 0.35rem;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: colors.$dark-blue;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover {
+    color: colors.$brand-green;
+  }
+
+  &:focus-visible {
+    outline: 2px solid colors.$brand-blue;
+    outline-offset: 2px;
+  }
+}
+
 .auth-note {
   margin-top: 1rem;
   font-size: 0.85rem;
+  line-height: 1.55;
   color: colors.$ink-soft;
+  text-align: center;
+}
+
+.auth-note + .auth-note {
+  margin-top: 0.4rem;
 }
 
 .auth-note a {
   color: colors.$dark-blue;
   font-weight: 600;
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding-inline: 1rem;
+  }
 }

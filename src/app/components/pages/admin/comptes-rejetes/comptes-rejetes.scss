@@ -5,6 +5,11 @@
   color: colors.$ink-soft;
 }
 
+.rejected-accounts-header h1 {
+  font-size: clamp(1.75rem, 3vw, 2.4rem);
+  letter-spacing: -0.025em;
+}
+
 .requests-list {
   display: flex;
   flex-direction: column;
@@ -20,8 +25,8 @@
   background: colors.$white;
   border: 1px solid colors.$border;
   border-left: 3px solid colors.$red;
-  border-radius: var(--radius-sm);
-  opacity: 0.9;
+  border-radius: var(--radius-md);
+  box-shadow: 0 6px 20px rgba(10, 30, 68, 0.035);
 
   .request-card-badge {
     flex-shrink: 0;
@@ -32,7 +37,7 @@
     height: 44px;
     border-radius: 50%;
     background: colors.$light-blue-soft;
-    color: colors.$light-blue;
+    color: colors.$dark-blue;
     font-weight: 700;
 
     &.lab {

@@ -1,94 +1,371 @@
 @use '../../../variables' as colors;
 
+.doctors-page {
+  background:
+    radial-gradient(ellipse at 50% 0, rgba(22, 131, 79, 0.06), transparent 30rem),
+    colors.$bg;
+}
+
 .doctors-page-header {
+  max-width: 700px;
+  margin-inline: auto;
+  text-align: center;
+
   h1 {
-    font-size: clamp(2rem, 3.5vw, 2.75rem);
-    max-width: 20ch;
+    margin-top: 0.5rem;
+    color: colors.$extra-dark-blue;
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    letter-spacing: -0.035em;
+    line-height: 1.12;
   }
 
-  p {
-    margin-top: 0.75rem;
+  p:last-child {
+    max-width: 52ch;
+    margin: 0.8rem auto 0;
     color: colors.$ink-soft;
-    max-width: 50ch;
+    line-height: 1.6;
   }
+}
+
+.doctors-toolbar {
+  max-width: 900px;
+  margin: 2rem auto 1.25rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(190px, 250px) auto;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.doctor-search,
+.doctor-specialty-filter {
+  min-width: 0;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.doctor-search svg {
+  position: absolute;
+  left: 0.9rem;
+  width: 19px;
+  height: 19px;
+  stroke: colors.$ink-soft;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+
+.doctor-search input,
+.doctor-specialty-filter select {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid colors.$border;
+  border-radius: 12px;
+  background: colors.$white;
+  color: colors.$extra-dark-blue;
+  font: inherit;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.doctor-search input {
+  padding-left: 2.8rem;
+}
+
+.doctor-search input:focus-visible,
+.doctor-specialty-filter select:focus-visible {
+  outline: 3px solid rgba(22, 136, 181, 0.2);
+  border-color: colors.$brand-blue;
+}
+
+.clear-filters {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.6rem 0.3rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: colors.$dark-blue;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+
+  svg {
+    width: 16px;
+    height: 16px;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+  }
+
+  &:hover {
+    transform: translateY(-1px);
+    border-color: colors.$border;
+    background: colors.$white;
+    color: colors.$brand-green;
+  }
+
+  &:focus-visible {
+    outline: 3px solid rgba(22, 136, 181, 0.2);
+    outline-offset: 2px;
+  }
+}
+
+.directory-count {
+  margin: 1.5rem 0 0.8rem;
+  color: colors.$ink-soft;
+  font-size: 0.9rem;
+  font-weight: 600;
 }
 
 .doctors-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.5rem;
-  margin-top: 3rem;
-
-  @media (max-width: 900px) {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  @media (max-width: 600px) {
-    grid-template-columns: 1fr;
-  }
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
 }
 
 .doctor-card {
+  min-width: 0;
+  min-height: 260px;
   display: flex;
-  gap: 1rem;
-  padding: 1.5rem;
-  background: colors.$white;
+  flex-direction: column;
+  padding: 1.35rem;
   border: 1px solid colors.$border;
-  border-left: 3px solid colors.$dark-blue;
-  border-radius: var(--radius-sm);
+  border-top: 3px solid colors.$brand-green;
+  border-radius: var(--radius-md);
+  background: colors.$white;
+  box-shadow: 0 8px 24px rgba(10, 30, 68, 0.045);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 
-  .doctor-card-avatar {
-    flex-shrink: 0;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 48px;
-    height: 48px;
-    border-radius: 50%;
-    background: colors.$dark-blue-soft;
-    color: colors.$dark-blue;
-    font-weight: 700;
-    font-size: 0.95rem;
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-card);
+  }
+}
+
+.doctor-card-heading {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.doctor-card-avatar {
+  flex: 0 0 auto;
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border-radius: 16px;
+  background: colors.$light-green-soft;
+  color: colors.$brand-green;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.doctor-card-name {
+  min-width: 0;
+
+  p {
+    color: colors.$ink-soft;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
   }
 
-  .doctor-card-body h2 {
+  h2 {
+    margin-top: 0.2rem;
+    color: colors.$extra-dark-blue;
     font-family: var(--font-body);
     font-size: 1.05rem;
     font-weight: 700;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
   }
+}
 
-  .doctor-card-specialty {
-    display: inline-block;
-    margin-top: 0.4rem;
-    padding: 0.2rem 0.65rem;
-    border-radius: 999px;
-    background: colors.$light-blue-soft;
-    color: colors.$light-blue;
-    font-size: 0.8rem;
-    font-weight: 600;
+.doctor-card-specialty {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 1rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  background: colors.$light-blue-soft;
+  color: colors.$dark-blue;
+  font-size: 0.8rem;
+  font-weight: 600;
+
+  svg {
+    width: 16px;
+    height: 16px;
+    flex: 0 0 auto;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
   }
+}
 
-  .doctor-card-contact {
-    margin-top: 1rem;
+.doctor-card-contact {
+  margin-top: auto;
+  padding-top: 1.1rem;
+  display: grid;
+  gap: 0.5rem;
+
+  .doctor-contact-row {
+    min-width: 0;
+    min-height: 38px;
     display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.25rem 0.4rem;
+    border-radius: 10px;
+    transition: background 0.2s ease, transform 0.2s ease;
 
-    div {
-      display: flex;
-      gap: 0.4rem;
-      font-size: 0.88rem;
+    &:hover {
+      transform: translateX(2px);
+      background: colors.$light-blue-soft;
     }
 
-    dt {
-      color: colors.$ink-soft;
-      min-width: 5.5rem;
+    &:hover .doctor-contact-icon {
+      background: colors.$white;
+      color: colors.$brand-green;
     }
 
-    dd {
-      margin: 0;
-      color: colors.$extra-dark-blue;
-      font-weight: 600;
+    &:focus-within {
+      outline: 2px solid colors.$brand-blue;
+      outline-offset: 2px;
     }
+  }
+
+  a {
+    min-width: 0;
+    flex: 1;
+    color: colors.$extra-dark-blue;
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    transition: color 0.2s ease;
+
+    &:hover {
+      color: colors.$brand-green;
+    }
+
+  }
+}
+
+.doctor-contact-value {
+  min-width: 0;
+  color: colors.$extra-dark-blue;
+  font-size: 0.82rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.doctor-contact-icon {
+  flex: 0 0 auto;
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  background: colors.$light-blue-soft;
+  color: colors.$dark-blue;
+
+  svg {
+    width: 16px;
+    height: 16px;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .doctor-card,
+  .doctor-card-contact .doctor-contact-row,
+  .clear-filters {
+    transition: none;
+  }
+}
+
+.directory-feedback {
+  max-width: 620px;
+  margin: 2rem auto 0;
+  padding: 2rem;
+  border: 1px solid colors.$border;
+  border-radius: 18px;
+  background: colors.$white;
+  text-align: center;
+
+  h2 {
+    color: colors.$extra-dark-blue;
+    font-size: 1.2rem;
+  }
+
+  p {
+    margin-top: 0.5rem;
+    color: colors.$ink-soft;
+    line-height: 1.55;
+  }
+
+  .btn {
+    margin-top: 1rem;
+  }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 900px) {
+  .doctors-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .doctors-toolbar {
+    grid-template-columns: minmax(0, 1fr) minmax(190px, 250px);
+  }
+
+  .clear-filters {
+    grid-column: 1 / -1;
+    justify-self: end;
+  }
+}
+
+@media (max-width: 600px) {
+  .doctors-page-header {
+    text-align: left;
+  }
+
+  .doctors-toolbar,
+  .doctors-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .clear-filters {
+    grid-column: auto;
+    justify-self: start;
+  }
+
+  .doctor-card {
+    min-height: auto;
   }
 }

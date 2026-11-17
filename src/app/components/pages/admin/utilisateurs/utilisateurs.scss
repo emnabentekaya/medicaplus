@@ -5,12 +5,18 @@
   color: colors.$ink-soft;
 }
 
+.users-page-header h1 {
+  font-size: clamp(1.75rem, 3vw, 2.4rem);
+  letter-spacing: -0.025em;
+}
+
 .users-table-wrapper {
   margin-top: 2.5rem;
   overflow-x: auto;
   background: colors.$white;
   border: 1px solid colors.$border;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-md);
+  box-shadow: 0 6px 20px rgba(10, 30, 68, 0.035);
 }
 
 .users-table {
@@ -22,9 +28,11 @@
     text-align: left;
     font-size: 0.8rem;
     font-weight: 700;
-    color: colors.$ink-soft;
+    color: colors.$dark-blue;
     padding: 0.9rem 1.25rem;
     border-bottom: 1px solid colors.$border;
+    background: #f7faf9;
+    white-space: nowrap;
   }
 
   td {
@@ -36,6 +44,14 @@
 
   tr:last-child td {
     border-bottom: none;
+  }
+
+  tbody tr {
+    transition: background 0.15s ease;
+
+    &:hover {
+      background: colors.$bg;
+    }
   }
 }
 
@@ -57,12 +73,12 @@
   border-radius: 999px;
   font-size: 0.78rem;
   font-weight: 600;
-  background: colors.$dark-blue-soft;
+  background: colors.$light-blue-soft;
   color: colors.$dark-blue;
 
   &.doctor {
-    background: colors.$light-blue-soft;
-    color: colors.$light-blue;
+    background: colors.$light-green-soft;
+    color: colors.$brand-green;
   }
 
   &.lab {

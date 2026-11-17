@@ -1,12 +1,12 @@
 <app-auth-layout
-  kicker="Espace administrateur"
-  title="Pilotez la plateforme MédicaPlus."
-  subtitle="Connectez-vous pour valider les comptes professionnels et gérer les utilisateurs."
+  kicker="Administration"
+  title="Connexion à l’espace administrateur"
+  subtitle="Accédez à votre espace de gestion."
 >
-  <h2>Connexion</h2>
+  <h2>Se connecter</h2>
 
   @if (errorMessage()) {
-    <p class="field-error">{{ errorMessage() }}</p>
+    <p class="field-error" role="alert">{{ errorMessage() }}</p>
   }
 
   <form class="auth-form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
@@ -18,13 +18,30 @@
       }
     </label>
 
-    <label class="field">
-      <span>Mot de passe</span>
-      <input type="password" formControlName="password" autocomplete="current-password" />
+    <div class="field">
+      <label for="admin-password">Mot de passe</label>
+      <span class="password-input">
+        <input
+          id="admin-password"
+          [type]="passwordVisible() ? 'text' : 'password'"
+          formControlName="password"
+          autocomplete="current-password"
+        />
+        <button
+          class="password-toggle"
+          type="button"
+          [attr.aria-label]="passwordVisible() ? 'Masquer le mot de passe' : 'Afficher le mot de passe'"
+          [attr.aria-pressed]="passwordVisible()"
+          aria-controls="admin-password"
+          (click)="togglePasswordVisibility()"
+        >
+          <span aria-hidden="true">{{ passwordVisible() ? 'Masquer' : 'Afficher' }}</span>
+        </button>
+      </span>
       @if (form.controls.password.touched && form.controls.password.invalid) {
         <span class="field-error">Le mot de passe est obligatoire.</span>
       }
-    </label>
+    </div>
 
     <button type="submit" class="btn btn-primary" [disabled]="submitting()">
       {{ submitting() ? 'Connexion en cours…' : 'Se connecter' }}

@@ -1,36 +1,52 @@
 <section class="role-choice-page">
   <div class="role-choice-card">
     <a routerLink="/" class="role-choice-brand">
-      <span class="role-choice-mark" aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="none">
-          <path d="M12 3v18M3 12h18" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" />
-        </svg>
-      </span>
-      <span>MédicaPlus</span>
+      <img class="role-choice-mark" ngSrc="/medicaplus-mark.png" width="99" height="99" alt="">
+      <span><span class="role-choice-name-strong">Médica</span>Plus</span>
     </a>
 
-    <h1>Comment souhaitez-vous vous connecter ?</h1>
-    <p>Choisissez votre profil pour accéder à l'espace correspondant.</p>
+    <h1>Bienvenue sur MédicaPlus</h1>
+    <p>Choisissez votre espace pour vous connecter ou commencer votre inscription.</p>
 
     <div class="role-choice-options">
-      <a routerLink="/connexion/patient" class="role-choice-option">
-        <span class="role-choice-option-badge">P</span>
-        <span class="role-choice-option-body">
+      <article class="role-choice-option">
+        <span class="role-choice-option-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="8" r="3.25" />
+            <path d="M5 20v-1.5a7 7 0 0 1 14 0V20" />
+          </svg>
+        </span>
+        <div class="role-choice-option-body">
           <strong>Patient</strong>
-          <small>Rendez-vous, consultations et résultats</small>
+          <small>Gérez vos rendez-vous et votre espace personnel.</small>
+          <div class="role-choice-actions">
+            <a routerLink="/connexion/patient" class="btn btn-primary">Se connecter</a>
+            <a routerLink="/inscription-patient" class="btn btn-secondary">Créer un compte</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="role-choice-option">
+        <span class="role-choice-option-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M9 5V3.5h6V5M5 8h14a2 2 0 0 1 2 2v9H3v-9a2 2 0 0 1 2-2Z" />
+            <path d="M12 11v5m-2.5-2.5h5" />
+          </svg>
         </span>
-      </a>
-      <a routerLink="/connexion/medecin" class="role-choice-option">
-        <span class="role-choice-option-badge">M</span>
-        <span class="role-choice-option-body">
+        <div class="role-choice-option-body">
           <strong>Médecin</strong>
-          <small>Planning et suivi de vos patients</small>
-        </span>
-      </a>
+          <small>Accédez à votre planning ou demandez un accès professionnel.</small>
+          <div class="role-choice-actions">
+            <a routerLink="/connexion/medecin" class="btn btn-primary">Se connecter</a>
+            <a routerLink="/inscription-medecin" class="btn btn-secondary">Demander un accès</a>
+          </div>
+        </div>
+      </article>
     </div>
 
     <p class="role-choice-admin-link">
-      Vous êtes administrateur ? <a routerLink="/connexion/admin">Se connecter</a>
+      Vous êtes administrateur ?
+      <a routerLink="/connexion/admin">Se connecter</a>
     </p>
   </div>
 </section>

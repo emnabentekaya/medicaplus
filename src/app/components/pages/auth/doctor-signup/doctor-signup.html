@@ -6,12 +6,16 @@
   <h2>Demander un accès</h2>
 
   @if (submitted()) {
-    <p class="auth-note">
-      Votre demande a été envoyée. Votre compte restera en attente jusqu'à la validation par l'administrateur.
+    <p class="auth-success" role="status">
+      Votre demande a été envoyée.
+      @if (confirmationRequired()) {
+        Confirmez d’abord votre adresse via l’email envoyé à {{ registeredEmail() }}.
+      }
+      Votre compte restera en attente jusqu'à la validation par l'administrateur.
     </p>
   } @else {
     @if (errorMessage()) {
-      <p class="field-error">{{ errorMessage() }}</p>
+      <p class="field-error" role="alert">{{ errorMessage() }}</p>
     }
     <form class="auth-form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
       <label class="field">
@@ -67,23 +71,58 @@
         }
       </label>
 
-      <label class="field">
-        <span>Mot de passe</span>
-        <input type="password" formControlName="password" autocomplete="new-password" placeholder="8 caractères minimum" />
+      <div class="field">
+        <label for="doctor-signup-password">Mot de passe</label>
+        <span class="password-input">
+          <input
+            id="doctor-signup-password"
+            [type]="passwordVisible() ? 'text' : 'password'"
+            formControlName="password"
+            autocomplete="new-password"
+            placeholder="8 caractères minimum"
+          />
+          <button
+            class="password-toggle"
+            type="button"
+            [attr.aria-label]="passwordVisible() ? 'Masquer le mot de passe' : 'Afficher le mot de passe'"
+            [attr.aria-pressed]="passwordVisible()"
+            aria-controls="doctor-signup-password"
+            (click)="togglePasswordVisibility()"
+          >
+            <span aria-hidden="true">{{ passwordVisible() ? 'Masquer' : 'Afficher' }}</span>
+          </button>
+        </span>
         @if (form.controls.password.touched && form.controls.password.invalid) {
           <span class="field-error">8 caractères minimum.</span>
         }
-      </label>
+      </div>
 
-      <label class="field">
-        <span>Confirmer le mot de passe</span>
-        <input type="password" formControlName="confirmPassword" autocomplete="new-password" />
+      <div class="field">
+        <label for="doctor-signup-confirm-password">Confirmer le mot de passe</label>
+        <span class="password-input">
+          <input
+            id="doctor-signup-confirm-password"
+            [type]="confirmPasswordVisible() ? 'text' : 'password'"
+            formControlName="confirmPassword"
+            autocomplete="new-password"
+          />
+          <button
+            class="password-toggle"
+            type="button"
+            [attr.aria-label]="confirmPasswordVisible() ? 'Masquer la confirmation du mot de passe' : 'Afficher la confirmation du mot de passe'"
+            [attr.aria-pressed]="confirmPasswordVisible()"
+            aria-controls="doctor-signup-confirm-password"
+            (click)="toggleConfirmPasswordVisibility()"
+          >
+            <span aria-hidden="true">{{ confirmPasswordVisible() ? 'Masquer' : 'Afficher' }}</span>
+          </button>
+        </span>
         @if (form.controls.confirmPassword.touched && form.hasError('passwordMismatch')) {
           <span class="field-error">Les mots de passe ne correspondent pas.</span>
         } @else if (form.controls.confirmPassword.touched && form.controls.confirmPassword.invalid) {
           <span class="field-error">Confirmez votre mot de passe.</span>
         }
-      </label>
+      </div>
 
       <button type="submit" class="btn btn-primary" [disabled]="submitting()">
         {{ submitting() ? 'Envoi en cours…' : 'Envoyer ma demande' }}

@@ -1,5 +1,5 @@
 
-import { TitleCasePipe, UpperCasePipe } from '@angular/common';
+import { NgOptimizedImage, TitleCasePipe, UpperCasePipe } from '@angular/common';
 import { Component, signal } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { SupabaseService } from '../../../services/supabase.service';
@@ -10,7 +10,7 @@ const upperCase = new UpperCasePipe();
 @Component({
   selector: 'app-patient',
   standalone: true,
-  imports: [RouterLink, RouterLinkActive, RouterOutlet],
+  imports: [NgOptimizedImage, RouterLink, RouterLinkActive, RouterOutlet],
   templateUrl: './patient.html',
   styleUrl: './patient.scss'
 })
