@@ -33,17 +33,20 @@
         <div class="photo-actions">
 
           <h3>Photo de profil</h3>
-          <p>JPG, PNG ou WEBP (2 Mo maximum)</p>
+          <p>Choisissez un avatar MédicaPlus pour personnaliser votre profil.</p>
 
+          <!-- Upload d'une photo personnelle désactivé (nécessite des policies RLS Storage)
           <input
             #photoInput
             type="file"
             accept="image/jpeg,image/png,image/webp"
             hidden
             (change)="changerPhoto($event)">
+          -->
 
           <div class="photo-buttons">
 
+            <!--
             <button
               type="button"
               class="btn-secondary"
@@ -61,6 +64,7 @@
                 Supprimer
               </button>
             }
+            -->
 
             <button
               type="button"

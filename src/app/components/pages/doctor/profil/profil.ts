@@ -97,34 +97,35 @@ export class DoctorProfil implements OnInit {
     this.erreurProfil.set('');
   }
 
-  ouvrirSelectionPhoto(input: HTMLInputElement): void {
-    input.click();
-  }
+  // Upload d'une photo personnelle désactivé (nécessite des policies RLS Storage)
+  // ouvrirSelectionPhoto(input: HTMLInputElement): void {
+  //   input.click();
+  // }
 
-  async changerPhoto(event: Event): Promise<void> {
-    const input = event.target as HTMLInputElement;
-    const file = input.files?.[0];
+  // async changerPhoto(event: Event): Promise<void> {
+  //   const input = event.target as HTMLInputElement;
+  //   const file = input.files?.[0];
 
-    if (!file) return;
+  //   if (!file) return;
 
-    this.isUploadingPhoto.set(true);
-    this.messageProfil.set('');
-    this.erreurProfil.set('');
+  //   this.isUploadingPhoto.set(true);
+  //   this.messageProfil.set('');
+  //   this.erreurProfil.set('');
 
-    try {
-      await this.medecinService.uploadProfilePhoto(file);
-      await this.chargerProfil();
-      this.messageProfil.set('Votre photo de profil a été modifiée.');
-    } catch (error) {
-      console.error(error);
-      this.erreurProfil.set(
-        error instanceof Error ? error.message : 'Erreur lors du changement de photo.'
-      );
-    } finally {
-      this.isUploadingPhoto.set(false);
-      input.value = '';
-    }
-  }
+  //   try {
+  //     await this.medecinService.uploadProfilePhoto(file);
+  //     await this.chargerProfil();
+  //     this.messageProfil.set('Votre photo de profil a été modifiée.');
+  //   } catch (error) {
+  //     console.error(error);
+  //     this.erreurProfil.set(
+  //       error instanceof Error ? error.message : 'Erreur lors du changement de photo.'
+  //     );
+  //   } finally {
+  //     this.isUploadingPhoto.set(false);
+  //     input.value = '';
+  //   }
+  // }
 
   async choisirAvatar(avatarUrl: string): Promise<void> {
     this.isUploadingPhoto.set(true);
@@ -145,23 +146,23 @@ export class DoctorProfil implements OnInit {
     }
   }
 
-  async supprimerPhoto(): Promise<void> {
-    this.isUploadingPhoto.set(true);
-    this.messageProfil.set('');
-    this.erreurProfil.set('');
+  // async supprimerPhoto(): Promise<void> {
+  //   this.isUploadingPhoto.set(true);
+  //   this.messageProfil.set('');
+  //   this.erreurProfil.set('');
 
-    try {
-      await this.medecinService.deleteProfilePhoto();
-      await this.chargerProfil();
+  //   try {
+  //     await this.medecinService.deleteProfilePhoto();
+  //     await this.chargerProfil();
 
-      this.messageProfil.set('Votre photo a été supprimée.');
-    } catch (error) {
-      console.error(error);
-      this.erreurProfil.set('Erreur lors de la suppression de la photo.');
-    } finally {
-      this.isUploadingPhoto.set(false);
-    }
-  }
+  //     this.messageProfil.set('Votre photo a été supprimée.');
+  //   } catch (error) {
+  //     console.error(error);
+  //     this.erreurProfil.set('Erreur lors de la suppression de la photo.');
+  //   } finally {
+  //     this.isUploadingPhoto.set(false);
+  //   }
+  // }
 
   async enregistrerProfil(): Promise<void> {
     const p = this.profil();

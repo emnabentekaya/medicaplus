@@ -350,73 +350,71 @@ export class PatientPages implements OnInit {
     }
   }
 
-  // Ouvrir le sélecteur de photo
-  ouvrirSelectionPhoto(input: HTMLInputElement) {
-    input.click();
-  }
+  // Upload/suppression de photo personnelle désactivés (nécessitent des policies RLS Storage)
+  // ouvrirSelectionPhoto(input: HTMLInputElement) {
+  //   input.click();
+  // }
 
-  // Ajouter ou changer la photo
-  async changerPhoto(event: Event) {
-    const input = event.target as HTMLInputElement;
-    const file = input.files?.[0];
+  // async changerPhoto(event: Event) {
+  //   const input = event.target as HTMLInputElement;
+  //   const file = input.files?.[0];
 
-    if (!file) {
-      return;
-    }
+  //   if (!file) {
+  //     return;
+  //   }
 
-    this.isUploadingPhoto.set(true);
-    this.erreurProfil.set('');
-    this.messageProfil.set('');
+  //   this.isUploadingPhoto.set(true);
+  //   this.erreurProfil.set('');
+  //   this.messageProfil.set('');
 
-    try {
-      const imageUrl =
-        await this.patientService.uploadProfilePhoto(file);
+  //   try {
+  //     const imageUrl =
+  //       await this.patientService.uploadProfilePhoto(file);
 
-      this.profil.update(p =>
-        p ? { ...p, image_url: imageUrl } : p
-      );
+  //     this.profil.update(p =>
+  //       p ? { ...p, image_url: imageUrl } : p
+  //     );
 
-      this.messageProfil.set('Photo de profil mise à jour.');
-    } catch (error: any) {
-      console.error('Erreur lors de l’ajout de la photo :', error);
+  //     this.messageProfil.set('Photo de profil mise à jour.');
+  //   } catch (error: any) {
+  //     console.error('Erreur lors de l’ajout de la photo :', error);
 
-      this.erreurProfil.set(
-        error?.message || 'Erreur lors de l’ajout de la photo.'
-      );
-    } finally {
-      this.isUploadingPhoto.set(false);
-      input.value = '';
-    }
-  }
+  //     this.erreurProfil.set(
+  //       error?.message || 'Erreur lors de l’ajout de la photo.'
+  //     );
+  //   } finally {
+  //     this.isUploadingPhoto.set(false);
+  //     input.value = '';
+  //   }
+  // }
 
-  // Supprimer la photo
-  async supprimerPhoto() {
-    if (!confirm('Voulez-vous supprimer votre photo de profil ?')) {
-      return;
-    }
+  // async supprimerPhoto() {
+  //   if (!confirm('Voulez-vous supprimer votre photo de profil ?')) {
+  //     return;
+  //   }
 
-    this.isUploadingPhoto.set(true);
-    this.erreurProfil.set('');
-    this.messageProfil.set('');
+  //   this.isUploadingPhoto.set(true);
+  //   this.erreurProfil.set('');
+  //   this.messageProfil.set('');
 
-    try {
-      await this.patientService.deleteProfilePhoto();
+  //   try {
+  //     await this.patientService.deleteProfilePhoto();
 
-      this.profil.update(p =>
-        p ? { ...p, image_url: null } : p
-      );
+  //     this.profil.update(p =>
+  //       p ? { ...p, image_url: null } : p
+  //     );
 
-      this.messageProfil.set('Photo supprimée.');
-    } catch (error: any) {
-      console.error('Erreur lors de la suppression de la photo :', error);
+  //     this.messageProfil.set('Photo supprimée.');
+  //   } catch (error: any) {
+  //     console.error('Erreur lors de la suppression de la photo :', error);
 
-      this.erreurProfil.set(
-        error?.message || 'Erreur lors de la suppression de la photo.'
-      );
-    } finally {
-      this.isUploadingPhoto.set(false);
-    }
-  }
+  //     this.erreurProfil.set(
+  //       error?.message || 'Erreur lors de la suppression de la photo.'
+  //     );
+  //   } finally {
+  //     this.isUploadingPhoto.set(false);
+  //   }
+  // }
 
   // Choisir un avatar patient enregistré dans les assets
   async choisirAvatar(avatarUrl: string) {

@@ -145,57 +145,57 @@ export class MedecinService {
     }
   }
 
-  // Importer une photo personnelle
-  async uploadProfilePhoto(file: File): Promise<string> {
-    const { data: { user }, error: authError } =
-      await this.supabase.client.auth.getUser();
+  // Upload d'une photo personnelle désactivé (nécessite des policies RLS Storage)
+  // async uploadProfilePhoto(file: File): Promise<string> {
+  //   const { data: { user }, error: authError } =
+  //     await this.supabase.client.auth.getUser();
 
-    if (authError || !user) {
-      throw new Error('Utilisateur non connecté');
-    }
+  //   if (authError || !user) {
+  //     throw new Error('Utilisateur non connecté');
+  //   }
 
-    const allowedTypes = ['image/jpeg', 'image/png', 'image/webp'];
+  //   const allowedTypes = ['image/jpeg', 'image/png', 'image/webp'];
 
-    if (!allowedTypes.includes(file.type)) {
-      throw new Error('Format accepté : JPG, PNG ou WEBP.');
-    }
+  //   if (!allowedTypes.includes(file.type)) {
+  //     throw new Error('Format accepté : JPG, PNG ou WEBP.');
+  //   }
 
-    if (file.size > 2 * 1024 * 1024) {
-      throw new Error('La photo ne doit pas dépasser 2 Mo.');
-    }
+  //   if (file.size > 2 * 1024 * 1024) {
+  //     throw new Error('La photo ne doit pas dépasser 2 Mo.');
+  //   }
 
-    const extension = file.name.split('.').pop()?.toLowerCase() || 'png';
-    const filePath = `${user.id}/avatar.${extension}`;
+  //   const extension = file.name.split('.').pop()?.toLowerCase() || 'png';
+  //   const filePath = `${user.id}/avatar.${extension}`;
 
-    const { error: uploadError } = await this.supabase.client.storage
-      .from('profile-photos')
-      .upload(filePath, file, {
-        upsert: true,
-        contentType: file.type
-      });
+  //   const { error: uploadError } = await this.supabase.client.storage
+  //     .from('profile-photos')
+  //     .upload(filePath, file, {
+  //       upsert: true,
+  //       contentType: file.type
+  //     });
 
-    if (uploadError) {
-      throw uploadError;
-    }
+  //   if (uploadError) {
+  //     throw uploadError;
+  //   }
 
-    const { data } = this.supabase.client.storage
-      .from('profile-photos')
-      .getPublicUrl(filePath);
+  //   const { data } = this.supabase.client.storage
+  //     .from('profile-photos')
+  //     .getPublicUrl(filePath);
 
-    const imageUrl = `${data.publicUrl}?t=${Date.now()}`;
+  //   const imageUrl = `${data.publicUrl}?t=${Date.now()}`;
 
-    const { error: updateError } = await this.supabase.client
-      .from('profiles')
-      .update({ image_url: imageUrl })
-      .eq('id', user.id)
-      .eq('role', 'medecin');
+  //   const { error: updateError } = await this.supabase.client
+  //     .from('profiles')
+  //     .update({ image_url: imageUrl })
+  //     .eq('id', user.id)
+  //     .eq('role', 'medecin');
 
-    if (updateError) {
-      throw updateError;
-    }
+  //   if (updateError) {
+  //     throw updateError;
+  //   }
 
-    return imageUrl;
-  }
+  //   return imageUrl;
+  // }
 
   // Choisir un avatar de la galerie
   async selectAvatar(avatarUrl: string): Promise<void> {
@@ -217,46 +217,45 @@ export class MedecinService {
     }
   }
 
-  // Supprimer la photo personnelle
-  async deleteProfilePhoto(): Promise<void> {
-    const { data: { user }, error: authError } =
-      await this.supabase.client.auth.getUser();
+  // async deleteProfilePhoto(): Promise<void> {
+  //   const { data: { user }, error: authError } =
+  //     await this.supabase.client.auth.getUser();
 
-    if (authError || !user) {
-      throw new Error('Utilisateur non connecté');
-    }
+  //   if (authError || !user) {
+  //     throw new Error('Utilisateur non connecté');
+  //   }
 
-    const { data: files, error: listError } =
-      await this.supabase.client.storage
-        .from('profile-photos')
-        .list(user.id);
+  //   const { data: files, error: listError } =
+  //     await this.supabase.client.storage
+  //       .from('profile-photos')
+  //       .list(user.id);
 
-    if (listError) {
-      throw listError;
-    }
+  //   if (listError) {
+  //     throw listError;
+  //   }
 
-    const avatarFiles = (files || [])
-      .filter(file => /^avatar\.(jpg|jpeg|png|webp)$/i.test(file.name))
-      .map(file => `${user.id}/${file.name}`);
+  //   const avatarFiles = (files || [])
+  //     .filter(file => /^avatar\.(jpg|jpeg|png|webp)$/i.test(file.name))
+  //     .map(file => `${user.id}/${file.name}`);
 
-    if (avatarFiles.length > 0) {
-      const { error: deleteError } = await this.supabase.client.storage
-        .from('profile-photos')
-        .remove(avatarFiles);
+  //   if (avatarFiles.length > 0) {
+  //     const { error: deleteError } = await this.supabase.client.storage
+  //       .from('profile-photos')
+  //       .remove(avatarFiles);
 
-      if (deleteError) {
-        throw deleteError;
-      }
-    }
+  //     if (deleteError) {
+  //       throw deleteError;
+  //     }
+  //   }
 
-    const { error } = await this.supabase.client
-      .from('profiles')
-      .update({ image_url: null })
-      .eq('id', user.id)
-      .eq('role', 'medecin');
+  //   const { error } = await this.supabase.client
+  //     .from('profiles')
+  //     .update({ image_url: null })
+  //     .eq('id', user.id)
+  //     .eq('role', 'medecin');
 
-    if (error) {
-      throw error;
-    }
-  }
+  //   if (error) {
+  //     throw error;
+  //   }
+  // }
 }
