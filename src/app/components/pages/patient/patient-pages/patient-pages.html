@@ -220,7 +220,7 @@
 
           </div>
 
-          <!-- GALERIE DES AVATARS -->
+          <!-- GALERIE DES AVATARS PATIENTS -->
 
           @if (showAvatarGallery()) {
 
@@ -229,23 +229,24 @@
               <h3>Choisissez votre avatar</h3>
 
               <p class="avatar-description">
-                Sélectionnez un avatar pour personnaliser votre profil.
+                Sélectionnez un portrait pour personnaliser votre profil.
               </p>
 
               <div class="avatar-grid">
 
-                @for (seed of avatars; track seed) {
+                @for (avatar of avatarsPatients; track avatar.url) {
 
                   <button
                     type="button"
                     class="avatar-option"
-                    [class.selected]="p.image_url?.includes('seed=' + seed)"
+                    [class.selected]="p.image_url === avatar.url"
                     [disabled]="isUploadingPhoto()"
-                    (click)="choisirAvatar(seed)">
+                    (click)="choisirAvatar(avatar.url)"
+                    [attr.aria-label]="avatar.nom">
 
                     <img
-                      [src]="'https://api.dicebear.com/9.x/avataaars/svg?seed=' + seed"
-                      [alt]="'Avatar ' + seed">
+                      [src]="avatar.url"
+                      [alt]="avatar.nom">
 
                   </button>
 

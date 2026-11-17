@@ -212,66 +212,74 @@
   cursor: not-allowed;
 }
 
-/* GALERIE DES AVATARS */
+/* GALERIE DES AVATARS PATIENTS */
 
 .avatar-gallery {
   margin-top: 0.5rem;
-  padding: 1rem;
-  background: #f9fbfd;
+  padding: 1.25rem;
+  background: #f8fafc;
   border: 1px solid colors.$border;
-  border-radius: 0.8rem;
+  border-radius: 0.9rem;
 }
 
 .avatar-gallery h3 {
   color: colors.$extra-dark-blue;
-  font-size: 0.95rem;
+  font-size: 1rem;
+  font-weight: 700;
   margin: 0 0 0.5rem;
 }
 
 .avatar-description {
   color: colors.$ink-soft;
-  font-size: 0.8rem;
-  margin: 0 0 1rem;
+  font-size: 0.82rem;
+  margin: 0 0 1.2rem;
+  line-height: 1.5;
 }
 
 .avatar-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 0.8rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
 }
 
 .avatar-option {
+  position: relative;
   width: 100%;
   aspect-ratio: 1;
-  border: 2px solid colors.$border;
+  border: 2px solid #e2e8f0;
   border-radius: 50%;
-  background: colors.$white;
+  background: #ffffff;
   padding: 0.2rem;
   cursor: pointer;
   overflow: hidden;
-  transition: 0.2s ease;
+  transition: border-color 0.2s ease, transform 0.2s ease,
+              box-shadow 0.2s ease;
 }
 
 .avatar-option img {
+  display: block;
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
+  border-radius: 50%;
 }
 
 .avatar-option:hover {
   border-color: colors.$light-blue;
-  transform: scale(1.05);
+  transform: translateY(-3px);
+  box-shadow: 0 5px 14px rgba(10, 30, 68, 0.12);
 }
 
 .avatar-option.selected {
-  border-color: colors.$dark-blue;
+  border: 3px solid colors.$dark-blue;
   background: colors.$light-blue-soft;
-  box-shadow: 0 0 0 2px colors.$light-blue-soft;
+  box-shadow: 0 0 0 3px rgba(30, 90, 150, 0.12);
 }
 
 .avatar-option:disabled {
   opacity: 0.5;
   cursor: not-allowed;
+  transform: none;
 }
 
 /* MESSAGES */
@@ -486,6 +494,10 @@
   .profile-photo-section {
     align-items: flex-start;
   }
+
+  .avatar-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 420px) {
@@ -502,7 +514,7 @@
   }
 
   .avatar-grid {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .photo-buttons {

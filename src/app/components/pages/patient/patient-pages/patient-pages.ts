@@ -39,6 +39,11 @@ interface DoctorOption {
   specialty: string;
 }
 
+interface AvatarPatient {
+  nom: string;
+  url: string;
+}
+
 @Component({
   selector: 'app-patient-pages',
   standalone: true,
@@ -55,17 +60,18 @@ export class PatientPages implements OnInit {
 
   readonly today = this.toLocalDateKey(new Date());
 
-  // Bibliothèque des avatars MédicaPlus
-  avatars = [
-    'Felix',
-    'Aneka',
-    'Jocelyn',
-    'Ryan',
-    'Mia',
-    'Sophie',
-    'Luna',
-    'Oliver'
-  ];
+  // Avatars réalistes des patients
+  avatarsPatients: AvatarPatient[] = [
+  { nom: 'Patient homme 1', url: '/assets/avatars/patients/patient-01-homme.png' },
+  { nom: 'Patiente femme 1', url: '/assets/avatars/patients/patient-02-femme.png' },
+  { nom: 'Patient homme 2', url: '/assets/avatars/patients/patient-03-homme.png' },
+  { nom: 'Patiente femme 2', url: '/assets/avatars/patients/patient-04-femme.png' },
+  { nom: 'Patiente avec hijab', url: '/assets/avatars/patients/patient-05-femme-hijab.png' },
+  { nom: 'Patient homme 3', url: '/assets/avatars/patients/patient-06-homme.png' },
+  { nom: 'Patiente femme 3', url: '/assets/avatars/patients/patient-07-femme.png' },
+  { nom: 'Patient homme 4', url: '/assets/avatars/patients/patient-08-homme.png' }
+];
+  
 
   showAvatarGallery = signal(false);
 
@@ -129,7 +135,6 @@ export class PatientPages implements OnInit {
 
   // Initialisation
   ngOnInit() {
-
     if (this.page() === 'rendez-vous') {
       this.chargerMedecins();
     }
@@ -137,38 +142,26 @@ export class PatientPages implements OnInit {
     if (this.page() === 'profil') {
       this.chargerProfil();
     }
-
   }
 
   // Charger le profil du patient
   async chargerProfil() {
-
     this.isProfilLoading.set(true);
 
     try {
       const data = await this.patientService.getMyProfile();
-
       this.profil.set(data as MonProfil);
-
     } catch (error) {
-
       console.error('Erreur lors du chargement du profil :', error);
-
       this.profil.set(null);
-
     } finally {
-
       this.isProfilLoading.set(false);
-
     }
-
   }
 
   // Charger les médecins actifs
   async chargerMedecins() {
-
     try {
-
       const { data, error } = await this.supabase.client
         .from('profiles')
         .select('id, firstName, lastName, doctors!left(specialty)')
@@ -181,7 +174,6 @@ export class PatientPages implements OnInit {
 
       this.medecins.set(
         ((data ?? []) as DoctorProfileRow[]).map(profile => {
-
           const doctor = Array.isArray(profile.doctors)
             ? profile.doctors[0]
             : profile.doctors;
@@ -192,38 +184,27 @@ export class PatientPages implements OnInit {
             lastName: profile.lastName ?? '',
             specialty: doctor?.specialty ?? ''
           };
-
         })
       );
-
     } catch (error) {
-
       console.error('Erreur lors du chargement des médecins :', error);
-
       this.medecins.set([]);
-
     }
-
   }
 
   // Convertir une date au format YYYY-MM-DD
   private toLocalDateKey(date: Date): string {
-
     const month = `${date.getMonth() + 1}`.padStart(2, '0');
     const day = `${date.getDate()}`.padStart(2, '0');
 
     return `${date.getFullYear()}-${month}-${day}`;
-
   }
 
   // Rechercher les créneaux disponibles
   async chercherCreneaux() {
-
     if (!this.medecinSelectionne()) {
-
       this.creneauxDisponibles.set([]);
       this.planningSemaine.set([]);
-
       return;
     }
 
@@ -234,7 +215,6 @@ export class PatientPages implements OnInit {
     this.messageSucces.set('');
 
     try {
-
       const planning = await this.rdvService.getPlanningSemaine(
         this.medecinSelectionne(),
         dateRecherche,
@@ -250,25 +230,17 @@ export class PatientPages implements OnInit {
         (jourSelectionne?.creneaux ?? [])
           .filter(creneau => creneau.disponible)
       );
-
     } catch (error) {
-
       console.error('Erreur lors de la recherche des créneaux :', error);
-
       this.creneauxDisponibles.set([]);
       this.planningSemaine.set([]);
-
     } finally {
-
       this.isSearching.set(false);
-
     }
-
   }
 
   // Réserver un rendez-vous
   async reserver(creneau: Creneau) {
-
     if (!confirm(
       `Confirmer le rendez-vous de ${creneau.debut} à ${creneau.fin} ?`
     )) {
@@ -276,7 +248,6 @@ export class PatientPages implements OnInit {
     }
 
     try {
-
       await this.rdvService.reserverCreneau(
         this.medecinSelectionne(),
         this.dateSelectionnee(),
@@ -288,38 +259,28 @@ export class PatientPages implements OnInit {
       );
 
       await this.chercherCreneaux();
-
     } catch (error) {
-
       console.error('Erreur lors de la réservation :', error);
-
       alert('Erreur lors de la réservation.');
-
     }
-
   }
 
   // Titre de la page
   get title(): string {
-
     return this.page() === 'rendez-vous'
       ? 'Prendre rendez-vous'
       : 'Mon espace';
-
   }
 
   // Description de la page
   get description(): string {
-
     return this.page() === 'rendez-vous'
       ? 'Choisissez un médecin, une date et consultez les créneaux disponibles ou indisponibles.'
       : '';
-
   }
 
   // Activer le mode modification
   commencerModification() {
-
     const p = this.profil();
 
     if (!p) {
@@ -334,30 +295,23 @@ export class PatientPages implements OnInit {
     this.erreurProfil.set('');
 
     this.isEditing.set(true);
-
   }
 
   // Annuler la modification
   annulerModification() {
-
     this.isEditing.set(false);
     this.erreurProfil.set('');
     this.messageProfil.set('');
-
   }
 
   // Enregistrer les modifications du profil
   async enregistrerProfil() {
-
     const firstName = this.editFirstName().trim();
     const lastName = this.editLastName().trim();
     const phoneNumber = this.editPhoneNumber().trim();
 
-    // Vérifier les champs
     if (!firstName || !lastName || !phoneNumber) {
-
       this.erreurProfil.set('Veuillez remplir tous les champs.');
-
       return;
     }
 
@@ -366,26 +320,16 @@ export class PatientPages implements OnInit {
     this.messageProfil.set('');
 
     try {
-
-      // Modifier le profil dans Supabase
       const data = await this.patientService.updateMyProfile(
         firstName,
         lastName,
         phoneNumber
       );
 
-      // Mettre à jour les informations affichées
       this.profil.set(data as MonProfil);
-
-      // Quitter le mode modification
       this.isEditing.set(false);
-
-      // Message de succès
       this.messageProfil.set('Votre profil a été mis à jour.');
-
     } catch (error: any) {
-
-      // Afficher les détails dans la console
       console.error(
         'Erreur lors de la modification du profil :',
         error
@@ -401,25 +345,18 @@ export class PatientPages implements OnInit {
           ? `Erreur : ${error.message}`
           : 'Erreur lors de la modification du profil.'
       );
-
     } finally {
-
       this.isSaving.set(false);
-
     }
-
   }
 
   // Ouvrir le sélecteur de photo
   ouvrirSelectionPhoto(input: HTMLInputElement) {
-
     input.click();
-
   }
 
   // Ajouter ou changer la photo
   async changerPhoto(event: Event) {
-
     const input = event.target as HTMLInputElement;
     const file = input.files?.[0];
 
@@ -432,7 +369,6 @@ export class PatientPages implements OnInit {
     this.messageProfil.set('');
 
     try {
-
       const imageUrl =
         await this.patientService.uploadProfilePhoto(file);
 
@@ -441,27 +377,20 @@ export class PatientPages implements OnInit {
       );
 
       this.messageProfil.set('Photo de profil mise à jour.');
-
     } catch (error: any) {
-
       console.error('Erreur lors de l’ajout de la photo :', error);
 
       this.erreurProfil.set(
         error?.message || 'Erreur lors de l’ajout de la photo.'
       );
-
     } finally {
-
       this.isUploadingPhoto.set(false);
       input.value = '';
-
     }
-
   }
 
   // Supprimer la photo
   async supprimerPhoto() {
-
     if (!confirm('Voulez-vous supprimer votre photo de profil ?')) {
       return;
     }
@@ -471,7 +400,6 @@ export class PatientPages implements OnInit {
     this.messageProfil.set('');
 
     try {
-
       await this.patientService.deleteProfilePhoto();
 
       this.profil.update(p =>
@@ -479,35 +407,24 @@ export class PatientPages implements OnInit {
       );
 
       this.messageProfil.set('Photo supprimée.');
-
     } catch (error: any) {
-
       console.error('Erreur lors de la suppression de la photo :', error);
 
       this.erreurProfil.set(
         error?.message || 'Erreur lors de la suppression de la photo.'
       );
-
     } finally {
-
       this.isUploadingPhoto.set(false);
-
     }
-
   }
 
-  // Choisir un avatar MédicaPlus
-  async choisirAvatar(seed: string) {
-
-    const avatarUrl =
-      `https://api.dicebear.com/9.x/avataaars/svg?seed=${seed}`;
-
+  // Choisir un avatar patient enregistré dans les assets
+  async choisirAvatar(avatarUrl: string) {
     this.isUploadingPhoto.set(true);
     this.erreurProfil.set('');
     this.messageProfil.set('');
 
     try {
-
       await this.patientService.selectAvatar(avatarUrl);
 
       this.profil.update(p =>
@@ -515,23 +432,15 @@ export class PatientPages implements OnInit {
       );
 
       this.showAvatarGallery.set(false);
-
       this.messageProfil.set('Avatar sélectionné avec succès.');
-
     } catch (error: any) {
-
       console.error('Erreur lors du choix de l’avatar :', error);
 
       this.erreurProfil.set(
         error?.message || 'Impossible de sélectionner cet avatar.'
       );
-
     } finally {
-
       this.isUploadingPhoto.set(false);
-
     }
-
   }
-
 }
