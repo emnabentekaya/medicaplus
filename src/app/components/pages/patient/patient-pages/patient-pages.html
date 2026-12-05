@@ -162,6 +162,34 @@
         </div>
       } @else if (profil(); as p) {
         <div class="profile-card">
+          <div class="profile-photo-section">
+            <div class="profile-photo-avatar">
+              @if (p.image_url) {
+                <img [src]="p.image_url" alt="Avatar de votre profil">
+              } @else {
+                <span aria-hidden="true">{{ (p.firstName || 'P').charAt(0) | uppercase }}</span>
+              }
+            </div>
+            <div>
+              <h3>Photo de profil</h3>
+              <p>Choisissez un avatar MédicaPlus.</p>
+              <button type="button" class="btn btn-secondary" [disabled]="isSavingAvatar()" (click)="showAvatarGallery.update(open => !open)">
+                {{ showAvatarGallery() ? 'Masquer les avatars' : 'Choisir un avatar' }}
+              </button>
+            </div>
+          </div>
+
+          @if (showAvatarGallery()) {
+            <div class="profile-avatar-gallery" aria-label="Galerie des avatars">
+              @for (avatar of avatars; track avatar.url) {
+                <button type="button" class="profile-avatar-option" [class.selected]="p.image_url === avatar.url"
+                  [disabled]="isSavingAvatar()" (click)="choisirAvatar(avatar.url)" [attr.aria-label]="avatar.nom">
+                  <img [src]="avatar.url" [alt]="avatar.nom">
+                </button>
+              }
+            </div>
+          }
+
           <div class="profile-card-heading">
             <div class="profile-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24">
@@ -174,22 +202,40 @@
               <p>Ces informations sont associées à votre compte.</p>
             </div>
           </div>
-          <div class="profile-field">
-            <span>Prénom</span>
-            <strong>{{ p.firstName ? (p.firstName | titlecase) : 'Non renseigné' }}</strong>
-          </div>
-          <div class="profile-field">
-            <span>Nom</span>
-            <strong>{{ p.lastName ? (p.lastName | uppercase) : 'Non renseigné' }}</strong>
-          </div>
-          <div class="profile-field">
-            <span>Email</span>
-            <strong>{{ p.email || 'Non renseigné' }}</strong>
-          </div>
-          <div class="profile-field">
-            <span>Téléphone</span>
-            <strong>{{ p.phoneNumber || 'Non renseigné' }}</strong>
-          </div>
+          @if (isEditingProfile()) {
+            <form class="profile-edit-form" (ngSubmit)="enregistrerProfil()">
+              <label>Prénom<input name="firstName" required maxlength="80" [ngModel]="editFirstName()" (ngModelChange)="editFirstName.set($event)"></label>
+              <label>Nom<input name="lastName" required maxlength="80" [ngModel]="editLastName()" (ngModelChange)="editLastName.set($event)"></label>
+              <label>Email<input type="email" [value]="p.email || ''" readonly aria-readonly="true"></label>
+              <label>Téléphone<input name="phoneNumber" type="tel" required maxlength="30" [ngModel]="editPhoneNumber()" (ngModelChange)="editPhoneNumber.set($event)"></label>
+              <div class="profile-form-actions">
+                <button type="submit" class="btn btn-primary" [disabled]="isSavingProfile()">{{ isSavingProfile() ? 'Enregistrement…' : 'Enregistrer' }}</button>
+                <button type="button" class="btn btn-secondary" [disabled]="isSavingProfile()" (click)="annulerModificationProfil()">Annuler</button>
+              </div>
+            </form>
+          } @else {
+            <div class="profile-field">
+              <span>Prénom</span>
+              <strong>{{ p.firstName ? (p.firstName | titlecase) : 'Non renseigné' }}</strong>
+            </div>
+            <div class="profile-field">
+              <span>Nom</span>
+              <strong>{{ p.lastName ? (p.lastName | uppercase) : 'Non renseigné' }}</strong>
+            </div>
+            <div class="profile-field">
+              <span>Email</span>
+              <strong>{{ p.email || 'Non renseigné' }}</strong>
+            </div>
+            <div class="profile-field">
+              <span>Téléphone</span>
+              <strong>{{ p.phoneNumber || 'Non renseigné' }}</strong>
+            </div>
+            <div class="profile-form-actions">
+              <button type="button" class="btn btn-primary" (click)="commencerModificationProfil()">Modifier mes informations</button>
+            </div>
+          }
+          @if (profileSaveError()) { <p class="profile-feedback error" role="alert">{{ profileSaveError() }}</p> }
+          @if (profileSaveMessage()) { <p class="profile-feedback success" role="status">{{ profileSaveMessage() }}</p> }
         </div>
       } @else if (profilError()) {
         <div class="state-card state-error" role="alert">

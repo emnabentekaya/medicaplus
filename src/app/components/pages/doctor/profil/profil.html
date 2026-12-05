@@ -23,12 +23,38 @@
     } @else if (profil(); as p) {
       <div class="profile-card">
         <div class="profile-summary">
-          <span class="profile-avatar" aria-hidden="true">{{ (p.firstName || 'M').charAt(0) | uppercase }}</span>
+          <span class="profile-avatar" aria-hidden="true">
+            @if (p.image_url) {
+              <img [src]="p.image_url" alt="">
+            } @else {
+              {{ (p.firstName || 'M').charAt(0) | uppercase }}
+            }
+          </span>
           <div>
             <h2>{{ p.firstName | titlecase }} {{ p.lastName | uppercase }}</h2>
             <p>{{ p.doctors?.specialty || 'Professionnel de santé' }}</p>
           </div>
         </div>
+        <div class="profile-photo-controls">
+          <div>
+            <strong>Photo de profil</strong>
+            <p>Choisissez un avatar MédicaPlus.</p>
+          </div>
+          <button type="button" class="profile-action secondary" [disabled]="isSavingAvatar()"
+            (click)="showAvatarGallery.update(open => !open)">
+            {{ showAvatarGallery() ? 'Masquer les avatars' : 'Choisir un avatar' }}
+          </button>
+        </div>
+        @if (showAvatarGallery()) {
+          <div class="profile-avatar-gallery" aria-label="Galerie des avatars">
+            @for (avatar of avatars; track avatar.url) {
+              <button type="button" class="profile-avatar-option" [class.selected]="p.image_url === avatar.url"
+                [disabled]="isSavingAvatar()" (click)="choisirAvatar(avatar.url)" [attr.aria-label]="avatar.nom">
+                <img [src]="avatar.url" [alt]="avatar.nom">
+              </button>
+            }
+          </div>
+        }
         <div class="profile-grid">
           <div class="profile-field">
             <span>Prénom</span>
@@ -54,6 +80,26 @@
             <span>Numéro d’ordre</span>
             <strong>{{ p.doctors?.professionalId || 'Non renseigné' }}</strong>
           </div>
+        </div>
+        <div class="profile-actions">
+          @if (isEditing()) {
+            <form class="profile-edit-form" (ngSubmit)="enregistrerProfil()">
+              <label>Email
+                <input name="email" type="email" required [ngModel]="editEmail()" (ngModelChange)="editEmail.set($event)">
+              </label>
+              <label>Téléphone
+                <input name="phoneNumber" type="tel" required [ngModel]="editPhoneNumber()" (ngModelChange)="editPhoneNumber.set($event)">
+              </label>
+              <div class="profile-action-row">
+                <button type="submit" class="profile-action primary" [disabled]="isSaving()">{{ isSaving() ? 'Enregistrement…' : 'Enregistrer' }}</button>
+                <button type="button" class="profile-action secondary" [disabled]="isSaving()" (click)="annulerModification()">Annuler</button>
+              </div>
+            </form>
+          } @else {
+            <button type="button" class="profile-action primary" (click)="commencerModification()">Modifier mes informations</button>
+          }
+          @if (profileError()) { <p class="profile-feedback error" role="alert">{{ profileError() }}</p> }
+          @if (profileMessage()) { <p class="profile-feedback success" role="status">{{ profileMessage() }}</p> }
         </div>
       </div>
     }

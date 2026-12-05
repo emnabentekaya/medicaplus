@@ -15,6 +15,13 @@
   flex-basis: 2.5rem;
 }
 
+.patient-layout .workspace-avatar img {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  object-fit: cover;
+}
+
 .patient-label {
   margin-top: 2.25rem;
 }

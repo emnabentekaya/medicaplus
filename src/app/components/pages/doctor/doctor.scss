@@ -7,3 +7,10 @@
   height: 2.1rem;
   flex-basis: 2.1rem;
 }
+
+.doctor-user-avatar img {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  object-fit: cover;
+}

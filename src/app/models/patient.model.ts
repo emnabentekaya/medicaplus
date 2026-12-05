@@ -4,6 +4,7 @@ export interface Patient {
   nom: string;
   email: string;
   telephone: string;
+  image_url: string | null;
   nombreRendezVous: number;
   prochainRendezVous: string | null;
 }

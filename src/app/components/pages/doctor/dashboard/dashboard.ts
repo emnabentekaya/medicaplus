@@ -22,6 +22,7 @@ export class DoctorDashboard implements OnInit {
   private readonly supabase = inject(SupabaseService);
 
   protected readonly nomMedecin = signal('');
+  protected readonly photoMedecin = signal<string | null>(null);
   protected readonly isDoctorLoading = signal(true);
   protected readonly doctorProfileError = signal(false);
   protected readonly isAppointmentsLoading = signal(true);
@@ -54,7 +55,7 @@ export class DoctorDashboard implements OnInit {
 
       const { data, error } = await this.supabase.client
         .from('profiles')
-        .select('firstName, lastName')
+        .select('firstName, lastName, image_url')
         .eq('id', user.id)
         .single();
 
@@ -62,6 +63,7 @@ export class DoctorDashboard implements OnInit {
       if (!data) throw new Error('Profil médecin introuvable.');
       const nom = `${titleCase.transform(data.firstName ?? '')} ${upperCase.transform(data.lastName ?? '')}`.trim();
       this.nomMedecin.set(nom);
+      this.photoMedecin.set(data.image_url ?? null);
     } catch (error) {
       console.error('Erreur lors du chargement du profil médecin', error);
       this.doctorProfileError.set(true);

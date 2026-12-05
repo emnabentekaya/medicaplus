@@ -12,6 +12,13 @@
         </h1>
         <p>Voici le résumé de votre activité.</p>
       </div>
+      <span class="doctor-dashboard-avatar" aria-hidden="true">
+        @if (photoMedecin()) {
+          <img [src]="photoMedecin()!" alt="">
+        } @else {
+          {{ nomMedecin().charAt(0) || 'M' }}
+        }
+      </span>
       <a routerLink="/medecin/disponibilites" class="dashboard-header-action">Gérer mes disponibilités</a>
     </header>
 

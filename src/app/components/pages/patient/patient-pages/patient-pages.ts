@@ -6,6 +6,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { SupabaseService } from '../../../../services/supabase.service';
 import { PatientService } from '../../../../services/patient.service';
+import { PATIENT_PROFILE_AVATARS } from '../../../../models/profile-avatar.model';
 import { RendezVousService, Creneau, JourDisponibilite } from '../../../../services/rendez-vous.service';
 import { distinctUntilChanged, map } from 'rxjs';
 
@@ -14,6 +15,7 @@ interface MonProfil {
   lastName: string | null;
   email: string | null;
   phoneNumber: string | null;
+  image_url: string | null;
 }
 
 interface DoctorProfileRow {
@@ -56,6 +58,16 @@ export class PatientPages {
   profil = signal<MonProfil | null>(null);
   isProfilLoading = signal(false);
   profilError = signal(false);
+  isEditingProfile = signal(false);
+  isSavingProfile = signal(false);
+  isSavingAvatar = signal(false);
+  showAvatarGallery = signal(false);
+  editFirstName = signal('');
+  editLastName = signal('');
+  editPhoneNumber = signal('');
+  profileSaveError = signal('');
+  profileSaveMessage = signal('');
+  readonly avatars = PATIENT_PROFILE_AVATARS;
 
   medecins = signal<DoctorOption[]>([]);
   medecinSelectionne = signal<string>('');
@@ -119,6 +131,66 @@ export class PatientPages {
       this.profilError.set(true);
     } finally {
       this.isProfilLoading.set(false);
+    }
+  }
+
+  commencerModificationProfil(): void {
+    const profile = this.profil();
+    if (!profile) return;
+
+    this.editFirstName.set(profile.firstName ?? '');
+    this.editLastName.set(profile.lastName ?? '');
+    this.editPhoneNumber.set(profile.phoneNumber ?? '');
+    this.profileSaveError.set('');
+    this.profileSaveMessage.set('');
+    this.isEditingProfile.set(true);
+  }
+
+  annulerModificationProfil(): void {
+    this.isEditingProfile.set(false);
+    this.profileSaveError.set('');
+  }
+
+  async enregistrerProfil(): Promise<void> {
+    const firstName = this.editFirstName().trim();
+    const lastName = this.editLastName().trim();
+    const phoneNumber = this.editPhoneNumber().trim();
+
+    if (!firstName || !lastName || !phoneNumber) {
+      this.profileSaveError.set('Veuillez remplir tous les champs obligatoires.');
+      return;
+    }
+
+    this.isSavingProfile.set(true);
+    this.profileSaveError.set('');
+    this.profileSaveMessage.set('');
+    try {
+      const updated = await this.patientService.updateMyProfile(firstName, lastName, phoneNumber);
+      this.profil.set(updated as MonProfil);
+      this.isEditingProfile.set(false);
+      this.profileSaveMessage.set('Votre profil a été mis à jour.');
+    } catch (error) {
+      console.error('Erreur lors de la modification du profil patient', error);
+      this.profileSaveError.set('La modification du profil a échoué. Réessayez.');
+    } finally {
+      this.isSavingProfile.set(false);
+    }
+  }
+
+  async choisirAvatar(avatarUrl: string): Promise<void> {
+    this.isSavingAvatar.set(true);
+    this.profileSaveError.set('');
+    this.profileSaveMessage.set('');
+    try {
+      await this.patientService.selectAvatar(avatarUrl);
+      this.profil.update((profile) => profile ? { ...profile, image_url: avatarUrl } : profile);
+      this.showAvatarGallery.set(false);
+      this.profileSaveMessage.set('Votre avatar a été enregistré.');
+    } catch (error) {
+      console.error('Erreur lors de la sélection de l’avatar patient', error);
+      this.profileSaveError.set('La sélection de l’avatar a échoué. Réessayez.');
+    } finally {
+      this.isSavingAvatar.set(false);
     }
   }
 
