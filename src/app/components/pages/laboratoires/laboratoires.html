@@ -2,9 +2,27 @@
   <div class="container">
     <header class="labs-page-header">
       <p class="eyebrow">Annuaire des analyses</p>
-      <h1 id="labs-title">Choisissez un laboratoire</h1>
-      <p>Consultez les analyses proposées par les laboratoires validés du centre.</p>
+      <h1 id="labs-title">Trouvez le laboratoire qui vous convient</h1>
+      <p>Recherchez un laboratoire et consultez les analyses qu’il propose.</p>
     </header>
+
+    <div class="labs-toolbar" role="search">
+      <label class="labs-search">
+        <span class="sr-only">Rechercher un laboratoire ou une analyse</span>
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
+        <input type="search" autocomplete="off" placeholder="Nom ou analyse" [value]="searchTerm()" (input)="updateSearch($event)">
+      </label>
+      <label class="labs-filter">
+        <span class="sr-only">Filtrer par analyse</span>
+        <select [value]="analysisFilter()" (change)="updateAnalysis($event)">
+          <option value="">Toutes les analyses</option>
+          @for (analyse of analyses(); track analyse) { <option [value]="analyse">{{ analyse }}</option> }
+        </select>
+      </label>
+      @if (hasFilters()) {
+        <button class="labs-clear" type="button" (click)="clearFilters()">Effacer les filtres</button>
+      }
+    </div>
 
     @if (loading()) {
       <p class="labs-feedback" role="status">Chargement des laboratoires…</p>
@@ -12,19 +30,27 @@
       <div class="labs-feedback" role="alert"><h2>Annuaire temporairement indisponible</h2><p>Réessayez dans quelques instants.</p><button type="button" class="btn btn-secondary" (click)="load()">Réessayer</button></div>
     } @else if (!laboratoires().length) {
       <div class="labs-feedback"><h2>Aucun laboratoire disponible</h2><p>Les laboratoires validés apparaîtront ici.</p></div>
+    } @else if (!filteredLaboratoires().length) {
+      <div class="labs-feedback"><h2>Aucun résultat pour cette recherche</h2><p>Essayez un autre nom ou une autre analyse.</p><button type="button" class="btn btn-secondary" (click)="clearFilters()">Réinitialiser la recherche</button></div>
     } @else {
+      <p class="labs-count" aria-live="polite">{{ filteredLaboratoires().length }} laboratoire{{ filteredLaboratoires().length === 1 ? '' : 's' }} trouvé{{ filteredLaboratoires().length === 1 ? '' : 's' }}</p>
       <div class="labs-grid">
-        @for (laboratoire of laboratoires(); track laboratoire.id) {
+        @for (laboratoire of filteredLaboratoires(); track laboratoire.id) {
           <article class="lab-card">
-            <header><span class="lab-mark" aria-hidden="true">L</span><div><p>Laboratoire d’analyses</p><h2>{{ laboratoire.nom }}</h2></div></header>
-            <h3>Analyses proposées</h3>
-            <ul class="lab-analysis-list">
-              @for (analyse of laboratoire.analyses_proposees; track analyse) { <li>{{ analyse }}</li> }
-            </ul>
-            <a class="btn btn-primary" routerLink="/patient/analyses/nouveau">Choisir ce laboratoire</a>
+            <header class="lab-card-heading">
+              <span class="lab-mark" aria-hidden="true">L</span>
+              <div><p>Laboratoire</p><h2>{{ laboratoire.nom }}</h2></div>
+            </header>
+            <div class="lab-card-analysis">
+              <h3>Analyses proposées</h3>
+              <ul class="lab-analysis-list">
+                @for (analyse of laboratoire.analyses_proposees; track analyse) { <li>{{ analyse }}</li> }
+              </ul>
+            </div>
           </article>
         }
       </div>
+      <p class="labs-booking-note">Pour réserver un créneau, connectez-vous à votre espace patient. <a routerLink="/connexion/patient">Accéder à l’espace patient</a></p>
     }
   </div>
 </section>

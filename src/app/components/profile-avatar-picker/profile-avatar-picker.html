@@ -1,0 +1,21 @@
+﻿<section class="profile-photo-controls">
+  <div>
+    <strong>Photo de profil</strong>
+    <p>Choisissez un avatar MédicaPlus.</p>
+  </div>
+  <button type="button" class="profile-action secondary" [disabled]="saving()"
+    [attr.aria-expanded]="expanded()" (click)="toggle()">
+    {{ expanded() ? 'Masquer les avatars' : 'Choisir un avatar' }}
+  </button>
+</section>
+@if (expanded()) {
+  <div class="profile-avatar-gallery" role="group" aria-label="Galerie des avatars">
+    @for (avatar of avatars(); track avatar.url) {
+      <button type="button" class="profile-avatar-option" [class.selected]="selectedUrl() === avatar.url"
+        [attr.aria-pressed]="selectedUrl() === avatar.url" [attr.aria-label]="avatar.nom"
+        [disabled]="saving()" (click)="select(avatar.url)">
+        <img [src]="avatar.url" [alt]="avatar.nom">
+      </button>
+    }
+  </div>
+}

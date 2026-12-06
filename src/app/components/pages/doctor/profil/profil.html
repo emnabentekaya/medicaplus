@@ -1,7 +1,7 @@
 <section class="doctor-profil section">
   <div class="container">
-    <header class="doctor-profil-header">
-      <p class="doctor-profil-eyebrow">Mon compte</p>
+    <header class="profile-page-header">
+      <p class="profile-page-eyebrow">Mon compte</p>
       <h1>Mon profil</h1>
       <p>Vos informations personnelles et professionnelles.</p>
     </header>
@@ -35,26 +35,8 @@
             <p>{{ p.doctors?.specialty || 'Professionnel de santé' }}</p>
           </div>
         </div>
-        <div class="profile-photo-controls">
-          <div>
-            <strong>Photo de profil</strong>
-            <p>Choisissez un avatar MédicaPlus.</p>
-          </div>
-          <button type="button" class="profile-action secondary" [disabled]="isSavingAvatar()"
-            (click)="showAvatarGallery.update(open => !open)">
-            {{ showAvatarGallery() ? 'Masquer les avatars' : 'Choisir un avatar' }}
-          </button>
-        </div>
-        @if (showAvatarGallery()) {
-          <div class="profile-avatar-gallery" aria-label="Galerie des avatars">
-            @for (avatar of avatars; track avatar.url) {
-              <button type="button" class="profile-avatar-option" [class.selected]="p.image_url === avatar.url"
-                [disabled]="isSavingAvatar()" (click)="choisirAvatar(avatar.url)" [attr.aria-label]="avatar.nom">
-                <img [src]="avatar.url" [alt]="avatar.nom">
-              </button>
-            }
-          </div>
-        }
+        <app-profile-avatar-picker [avatars]="avatars" [selectedUrl]="p.image_url"
+          [saving]="isSavingAvatar()" (avatarSelected)="choisirAvatar($event)" />
         <div class="profile-grid">
           <div class="profile-field">
             <span>Prénom</span>

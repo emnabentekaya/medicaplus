@@ -1,17 +1,55 @@
-﻿<section class="laboratory-profile">
-  <header><p>Mon espace</p><h1>Profil du laboratoire</h1><span>Modifiez le nom public et les analyses proposées aux patients.</span></header>
-  @if (loading()) { <p role="status">Chargement du profil…</p> }
-  @else {
-    <form [formGroup]="form" (ngSubmit)="save()" novalidate>
-      @if (error()) { <p class="profile-error" role="alert">{{ error() }}</p> }
-      @if (success()) { <p class="profile-success" role="status">{{ success() }}</p> }
-      <label>Nom du laboratoire
-        <input type="text" formControlName="nom" autocomplete="organization" maxlength="120">
-      </label>
-      <label>Analyses proposées <span class="hint">Une analyse par ligne</span>
-        <textarea formControlName="analyses" rows="6" maxlength="1000"></textarea>
-      </label>
-      <button type="submit" [disabled]="saving()">{{ saving() ? 'Enregistrement…' : 'Enregistrer les modifications' }}</button>
-    </form>
-  }
+﻿<section class="doctor-profil section">
+  <div class="container">
+    <header class="profile-page-header">
+      <p class="profile-page-eyebrow">Mon compte</p>
+      <h1>Mon profil</h1>
+      <p>Vos informations personnelles et celles du laboratoire.</p>
+    </header>
+
+    @if (loading()) {
+      <div class="profile-loading" role="status"><span class="profile-loading-avatar"></span><div><span class="profile-loading-line"></span><span class="profile-loading-line short"></span></div></div>
+    } @else if (loadError()) {
+      <div class="profile-error" role="alert"><strong>Votre profil n’a pas pu être chargé.</strong><p>Vérifiez votre connexion, puis réessayez.</p><button type="button" (click)="load()">Réessayer</button></div>
+    } @else if (profil(); as p) {
+      <div class="profile-card">
+        <div class="profile-summary">
+          <span class="profile-avatar" aria-hidden="true">
+            @if (p.image_url) { <img [src]="p.image_url" alt=""> }
+            @else { {{ (p.firstName || 'L').charAt(0) | uppercase }}{{ (p.lastName || '').charAt(0) | uppercase }} }
+          </span>
+          <div><h2>{{ p.nom }}</h2><p>{{ p.firstName | titlecase }} {{ p.lastName | uppercase }}</p></div>
+        </div>
+        <app-profile-avatar-picker [avatars]="avatars" [selectedUrl]="p.image_url"
+          [saving]="savingAvatar()" (avatarSelected)="selectAvatar($event)" />
+        <div class="profile-grid">
+          <div class="profile-field"><span>Prénom</span><strong>{{ p.firstName | titlecase }}</strong></div>
+          <div class="profile-field"><span>Nom</span><strong>{{ p.lastName | uppercase }}</strong></div>
+          <div class="profile-field"><span>E-mail</span><strong>{{ p.email || 'Non renseigné' }}</strong></div>
+          <div class="profile-field"><span>Téléphone</span><strong>{{ p.phoneNumber || 'Non renseigné' }}</strong></div>
+          <div class="profile-field"><span>Laboratoire</span><strong>{{ p.nom }}</strong></div>
+          <div class="profile-field"><span>Analyses proposées</span><strong>{{ p.analyses_proposees.join(', ') || 'Non renseignées' }}</strong></div>
+        </div>
+        <div class="profile-actions">
+          @if (isEditing()) {
+            <form class="profile-edit-form" (ngSubmit)="save()">
+              <label>Prénom<input name="firstName" required [ngModel]="editFirstName()" (ngModelChange)="editFirstName.set($event)"></label>
+              <label>Nom<input name="lastName" required [ngModel]="editLastName()" (ngModelChange)="editLastName.set($event)"></label>
+              <label>E-mail<input name="email" type="email" required [ngModel]="editEmail()" (ngModelChange)="editEmail.set($event)"></label>
+              <label>Téléphone<input name="phoneNumber" type="tel" required [ngModel]="editPhoneNumber()" (ngModelChange)="editPhoneNumber.set($event)"></label>
+              <label>Nom du laboratoire<input name="labName" required [ngModel]="editLabName()" (ngModelChange)="editLabName.set($event)"></label>
+              <label class="profile-full-row">Analyses proposées (une par ligne)<textarea name="analyses" rows="5" required [ngModel]="editAnalyses()" (ngModelChange)="editAnalyses.set($event)"></textarea></label>
+              <div class="profile-action-row">
+                <button type="submit" class="profile-action primary" [disabled]="saving()">{{ saving() ? 'Enregistrement…' : 'Enregistrer' }}</button>
+                <button type="button" class="profile-action secondary" [disabled]="saving()" (click)="cancelEdit()">Annuler</button>
+              </div>
+            </form>
+          } @else {
+            <button type="button" class="profile-action primary" (click)="beginEdit()">Modifier mes informations</button>
+          }
+          @if (error()) { <p class="profile-feedback error" role="alert">{{ error() }}</p> }
+          @if (message()) { <p class="profile-feedback success" role="status">{{ message() }}</p> }
+        </div>
+      </div>
+    }
+  </div>
 </section>

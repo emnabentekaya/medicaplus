@@ -1,6 +1,7 @@
 ﻿import { Injectable, inject } from '@angular/core';
 import { SupabaseService } from './supabase.service';
 import { calculerCreneauxLaboratoire, CreneauLaboratoire, HoraireLaboratoire as HoraireRow } from '../utils/laboratoire';
+import { isDoctorProfileAvatarUrl } from '../models/profile-avatar.model';
 
 export interface HoraireLaboratoire extends HoraireRow {
   id?: string;
@@ -14,11 +15,14 @@ export interface LaboratoirePublic {
   analyses_proposees: string[];
 }
 
-export interface ProfilLaboratoire {
-  id: string;
-  nom: string;
-  analyses_proposees: string[];
+export interface ProfilLaboratoire extends LaboratoirePublic {
+  firstName: string;
+  lastName: string;
+  email: string;
+  phoneNumber: string;
+  image_url: string | null;
 }
+
 
 export type StatutDemandeAnalyse = 'a_venir' | 'realisee' | 'resultats_disponibles' | 'annule';
 
@@ -50,17 +54,39 @@ export class LaboratoireService {
 
   async getMonProfil(): Promise<ProfilLaboratoire> {
     const laboratoireId = await this.getCurrentLaboratoryId();
-    const { data, error } = await this.supabase.client.from('laboratoires')
-      .select('id, nom, analyses_proposees').eq('id', laboratoireId).single();
-    if (error) throw error;
-    return data as ProfilLaboratoire;
+    const [labResult, profileResult] = await Promise.all([
+      this.supabase.client.from('laboratoires').select('id, nom, analyses_proposees').eq('id', laboratoireId).single(),
+      this.supabase.client.from('profiles').select('firstName, lastName, email, phoneNumber, image_url').eq('id', laboratoireId).single(),
+    ]);
+    if (labResult.error) throw labResult.error;
+    if (profileResult.error) throw profileResult.error;
+    return { ...labResult.data, ...profileResult.data } as ProfilLaboratoire;
   }
 
-  async updateMonProfil(nom: string, analysesProposees: string[]): Promise<void> {
+  async updateMonProfil(profile: Pick<ProfilLaboratoire, 'firstName' | 'lastName' | 'phoneNumber'>,
+    nom: string, analysesProposees: string[]): Promise<void> {
     const laboratoireId = await this.getCurrentLaboratoryId();
-    const { error } = await this.supabase.client.from('laboratoires')
-      .update({ nom, analyses_proposees: analysesProposees }).eq('id', laboratoireId);
+    const [profileResult, labResult] = await Promise.all([
+      this.supabase.client.from('profiles').update(profile).eq('id', laboratoireId).eq('role', 'laboratoire').select('id').maybeSingle(),
+      this.supabase.client.from('laboratoires').update({ nom, analyses_proposees: analysesProposees }).eq('id', laboratoireId).select('id').maybeSingle(),
+    ]);
+    if (profileResult.error) throw profileResult.error;
+    if (labResult.error) throw labResult.error;
+    if (!profileResult.data || !labResult.data) throw new Error('Le profil du laboratoire n’a pas pu être mis à jour.');
+  }
+
+  async updateMonEmail(email: string): Promise<void> {
+    const { error } = await this.supabase.client.auth.updateUser({ email });
     if (error) throw error;
+  }
+
+  async selectAvatar(imageUrl: string): Promise<void> {
+    if (!isDoctorProfileAvatarUrl(imageUrl)) throw new Error('Avatar indisponible');
+    const laboratoireId = await this.getCurrentLaboratoryId();
+    const { data, error } = await this.supabase.client.from('profiles')
+      .update({ image_url: imageUrl }).eq('id', laboratoireId).eq('role', 'laboratoire').select('id').maybeSingle();
+    if (error) throw error;
+    if (!data) throw new Error('L’avatar du laboratoire n’a pas pu être mis à jour.');
   }
 
   async getMesHoraires(): Promise<HoraireLaboratoire[]> {

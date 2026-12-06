@@ -1,62 +1,122 @@
-﻿import { Component, OnInit, inject, signal } from '@angular/core';
-import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { LaboratoireService } from '../../../../services/laboratoire.service';
-import { parseAnalysesProposees } from '../../../../utils/laboratoire';
+﻿import { TitleCasePipe, UpperCasePipe } from '@angular/common';
+import { Component, OnInit, inject, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { DOCTOR_PROFILE_AVATARS } from '../../../../models/profile-avatar.model';
+import { LaboratoireService, ProfilLaboratoire } from '../../../../services/laboratoire.service';
+import { ProfileAvatarPicker } from '../../../profile-avatar-picker/profile-avatar-picker';
 
 @Component({
   selector: 'app-laboratory-profile',
-  imports: [ReactiveFormsModule],
+  imports: [TitleCasePipe, UpperCasePipe, FormsModule, ProfileAvatarPicker],
   templateUrl: './profil.html',
   styleUrl: './profil.scss',
 })
 export class LaboratoryProfil implements OnInit {
-  private readonly fb = inject(FormBuilder);
   private readonly laboratoireService = inject(LaboratoireService);
+  protected readonly profil = signal<ProfilLaboratoire | null>(null);
   protected readonly loading = signal(true);
+  protected readonly loadError = signal(false);
   protected readonly saving = signal(false);
+  protected readonly savingAvatar = signal(false);
+  protected readonly isEditing = signal(false);
+  protected readonly avatars = DOCTOR_PROFILE_AVATARS;
+  protected readonly editFirstName = signal('');
+  protected readonly editLastName = signal('');
+  protected readonly editEmail = signal('');
+  protected readonly editPhoneNumber = signal('');
+  protected readonly editLabName = signal('');
+  protected readonly editAnalyses = signal('');
+  protected readonly message = signal('');
   protected readonly error = signal('');
-  protected readonly success = signal('');
-  protected readonly form = this.fb.nonNullable.group({
-    nom: ['', [Validators.required, Validators.minLength(2), Validators.maxLength(120)]],
-    analyses: ['', [Validators.required, Validators.maxLength(1000)]],
-  });
 
   ngOnInit(): void { void this.load(); }
 
-  async load(): Promise<void> {
+  protected async load(): Promise<void> {
     this.loading.set(true);
-    this.error.set('');
+    this.loadError.set(false);
     try {
       const profile = await this.laboratoireService.getMonProfil();
-      this.form.setValue({ nom: profile.nom, analyses: profile.analyses_proposees.join('\n') });
+      this.profil.set(profile);
+      this.setEditValues(profile);
     } catch (error) {
       console.error('Chargement du profil laboratoire impossible', error);
-      this.error.set('Impossible de charger le profil du laboratoire.');
+      this.profil.set(null);
+      this.loadError.set(true);
     } finally { this.loading.set(false); }
   }
 
-  async save(): Promise<void> {
-    if (this.saving()) return;
+  protected beginEdit(): void {
+    const profile = this.profil();
+    if (!profile) return;
+    this.setEditValues(profile);
+    this.isEditing.set(true);
+    this.message.set('');
     this.error.set('');
-    this.success.set('');
-    if (this.form.invalid) {
-      this.form.markAllAsTouched();
-      this.error.set('Vérifiez le nom du laboratoire et les analyses proposées.');
+  }
+
+  protected cancelEdit(): void {
+    this.isEditing.set(false);
+    this.error.set('');
+    if (this.profil()) this.setEditValues(this.profil()!);
+  }
+
+  protected async save(): Promise<void> {
+    const profile = this.profil();
+    if (!profile || this.saving()) return;
+    const firstName = this.editFirstName().trim();
+    const lastName = this.editLastName().trim();
+    const email = this.editEmail().trim();
+    const phoneNumber = this.editPhoneNumber().trim();
+    const nom = this.editLabName().trim();
+    const analyses = [...new Set(this.editAnalyses().split(/[\n,;]/).map((item) => item.trim()).filter(Boolean))];
+
+    if (!firstName || !lastName || !phoneNumber || nom.length < 2 || analyses.length === 0) {
+      this.error.set('Complétez les informations et indiquez au moins une analyse.');
       return;
     }
-    const value = this.form.getRawValue();
-    const analyses = parseAnalysesProposees(value.analyses);
-    if (!analyses.length) {
-      this.error.set('Indiquez au moins une analyse proposée.');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      this.error.set('Saisissez une adresse e-mail valide.');
       return;
     }
+
     this.saving.set(true);
+    this.error.set('');
+    this.message.set('');
     try {
-      await this.laboratoireService.updateMonProfil(value.nom.trim(), analyses);
-      this.success.set('Le profil du laboratoire a été mis à jour.');
+      await this.laboratoireService.updateMonProfil({ firstName, lastName, phoneNumber }, nom, analyses);
+      const emailChanged = email !== profile.email;
+      if (emailChanged) await this.laboratoireService.updateMonEmail(email);
+      await this.load();
+      this.isEditing.set(false);
+      this.message.set(emailChanged
+        ? 'Profil enregistré. Supabase peut demander une confirmation pour le changement d’adresse e-mail.'
+        : 'Les informations du laboratoire ont été enregistrées.');
     } catch (error) {
       console.error('Mise à jour du profil laboratoire impossible', error);
-      this.error.set('La mise à jour a échoué. Réessayez.');
+      this.error.set('La mise à jour a échoué. Vérifiez les informations et réessayez.');
     } finally { this.saving.set(false); }
+  }
+
+  protected async selectAvatar(url: string): Promise<void> {
+    this.savingAvatar.set(true);
+    this.error.set('');
+    this.message.set('');
+    try {
+      await this.laboratoireService.selectAvatar(url);
+      this.profil.update((profile) => profile ? { ...profile, image_url: url } : profile);
+      this.message.set('Votre avatar a été enregistré.');
+    } catch (error) {
+      console.error('Enregistrement de l’avatar laboratoire impossible', error);
+      this.error.set('L’avatar n’a pas pu être enregistré. Réessayez.');
+    } finally { this.savingAvatar.set(false); }
+  }
+
+  private setEditValues(profile: ProfilLaboratoire): void {
+    this.editFirstName.set(profile.firstName ?? '');
+    this.editLastName.set(profile.lastName ?? '');
+    this.editEmail.set(profile.email ?? '');
+    this.editPhoneNumber.set(profile.phoneNumber ?? '');
+    this.editLabName.set(profile.nom);
+    this.editAnalyses.set(profile.analyses_proposees.join('\n'));
   }
 }
