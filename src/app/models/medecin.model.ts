@@ -3,6 +3,7 @@ export interface Medecin {
   prenom: string;
   nom: string;
   specialite: string;
+  image_url: string | null;
   telephone: string;
   email: string;
 }

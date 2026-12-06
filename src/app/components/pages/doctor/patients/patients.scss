@@ -143,6 +143,27 @@
   }
 }
 
+.doctor-patient-identity {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.doctor-patient-avatar {
+  display: grid;
+  width: 2.5rem;
+  height: 2.5rem;
+  flex: 0 0 2.5rem;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 50%;
+  background: colors.$light-green-soft;
+  color: colors.$brand-green;
+  font-weight: 700;
+
+  img { width: 100%; height: 100%; object-fit: cover; }
+}
+
 .doctor-patients-link {
   color: colors.$brand-green;
   font-weight: 600;

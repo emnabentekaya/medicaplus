@@ -1,7 +1,8 @@
 
 import { NgOptimizedImage, TitleCasePipe, UpperCasePipe } from '@angular/common';
-import { Component, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { PatientService } from '../../../services/patient.service';
 import { SupabaseService } from '../../../services/supabase.service';
 
 const titleCase = new TitleCasePipe();
@@ -15,6 +16,8 @@ const upperCase = new UpperCasePipe();
   styleUrl: './patient.scss'
 })
 export class Patient {
+  private readonly patientService = inject(PatientService);
+  readonly patientImage = this.patientService.profileAvatar;
   menuOpen = signal(false);
   patientName = signal('Patient');
 
@@ -33,13 +36,14 @@ export class Patient {
 
       const { data, error } = await this.supabase.client
         .from('profiles')
-        .select('"firstName", "lastName"')
+        .select('"firstName", "lastName", image_url')
         .eq('id', user.id)
         .single();
 
       if (error) throw error;
       if (data) {
         this.patientName.set(`${titleCase.transform(data.firstName)} ${upperCase.transform(data.lastName)}`);
+        this.patientService.profileAvatar.set(data.image_url ?? null);
       }
     } catch (error) {
       console.error('Erreur lors du chargement du nom du patient', error);

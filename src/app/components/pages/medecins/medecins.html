@@ -78,7 +78,11 @@
           <article class="doctor-card">
             <header class="doctor-card-heading">
               <span class="doctor-card-avatar" aria-hidden="true">
-                {{ medecin.prenom.charAt(0) | uppercase }}{{ medecin.nom.charAt(0) | uppercase }}
+                @if (medecin.image_url) {
+                  <img [src]="medecin.image_url" alt="">
+                } @else {
+                  {{ medecin.prenom.charAt(0) | uppercase }}{{ medecin.nom.charAt(0) | uppercase }}
+                }
               </span>
               <div class="doctor-card-name">
                 <p>Médecin</p>

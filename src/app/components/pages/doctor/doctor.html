@@ -37,10 +37,14 @@
 
       <div class="doctor-topbar-user workspace-topbar-user">
         <span class="doctor-user-avatar workspace-avatar" aria-hidden="true">
-          <svg viewBox="0 0 24 24">
-            <circle cx="12" cy="8" r="4"></circle>
-            <path d="M4 21a8 8 0 0 1 16 0"></path>
-          </svg>
+          @if (profileAvatar()) {
+            <img [src]="profileAvatar()!" alt="">
+          } @else {
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="8" r="4"></circle>
+              <path d="M4 21a8 8 0 0 1 16 0"></path>
+            </svg>
+          }
         </span>
         <span class="workspace-topbar-user-label">Professionnel de santé</span>
       </div>
