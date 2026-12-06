@@ -1,0 +1,30 @@
+﻿<section class="labs-page section" aria-labelledby="labs-title">
+  <div class="container">
+    <header class="labs-page-header">
+      <p class="eyebrow">Annuaire des analyses</p>
+      <h1 id="labs-title">Choisissez un laboratoire</h1>
+      <p>Consultez les analyses proposées par les laboratoires validés du centre.</p>
+    </header>
+
+    @if (loading()) {
+      <p class="labs-feedback" role="status">Chargement des laboratoires…</p>
+    } @else if (error()) {
+      <div class="labs-feedback" role="alert"><h2>Annuaire temporairement indisponible</h2><p>Réessayez dans quelques instants.</p><button type="button" class="btn btn-secondary" (click)="load()">Réessayer</button></div>
+    } @else if (!laboratoires().length) {
+      <div class="labs-feedback"><h2>Aucun laboratoire disponible</h2><p>Les laboratoires validés apparaîtront ici.</p></div>
+    } @else {
+      <div class="labs-grid">
+        @for (laboratoire of laboratoires(); track laboratoire.id) {
+          <article class="lab-card">
+            <header><span class="lab-mark" aria-hidden="true">L</span><div><p>Laboratoire d’analyses</p><h2>{{ laboratoire.nom }}</h2></div></header>
+            <h3>Analyses proposées</h3>
+            <ul class="lab-analysis-list">
+              @for (analyse of laboratoire.analyses_proposees; track analyse) { <li>{{ analyse }}</li> }
+            </ul>
+            <a class="btn btn-primary" routerLink="/patient/analyses/nouveau">Choisir ce laboratoire</a>
+          </article>
+        }
+      </div>
+    }
+  </div>
+</section>

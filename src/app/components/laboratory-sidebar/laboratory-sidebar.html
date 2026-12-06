@@ -1,0 +1,21 @@
+﻿<aside id="laboratory-navigation" class="workspace-sidebar laboratory-sidebar" [class.open]="menuOpen()" aria-label="Navigation laboratoire">
+  <a routerLink="/" class="workspace-sidebar-brand laboratory-sidebar-brand" (click)="navigationSelected.emit()">
+    <img class="sidebar-logo-mark" ngSrc="/medicaplus-mark.png" width="99" height="99" alt="">
+    <span><span class="sidebar-name-strong">Médica</span>Plus</span>
+  </a>
+  <p class="workspace-sidebar-label laboratory-sidebar-label">Espace laboratoire</p>
+  <nav class="workspace-sidebar-nav laboratory-sidebar-nav" aria-label="Navigation laboratoire">
+    <a routerLink="/laboratoire/dashboard" routerLinkActive="is-active" (click)="navigationSelected.emit()">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"></rect><rect x="13" y="3" width="8" height="5" rx="2"></rect><rect x="13" y="10" width="8" height="11" rx="2"></rect><rect x="3" y="13" width="8" height="8" rx="2"></rect></svg>
+      <span>Tableau de bord</span>
+    </a>
+    <a routerLink="/laboratoire/disponibilites" routerLinkActive="is-active" (click)="navigationSelected.emit()">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M16 3v4M8 3v4M3 10h18M12 13v4l2 1"></path></svg>
+      <span>Mes disponibilités</span>
+    </a>
+  </nav>
+  <button type="button" class="workspace-sidebar-logout laboratory-sidebar-logout" (click)="logout()">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5M15 12H3"></path><path d="M12 3h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7"></path></svg>
+    <span>Déconnexion</span>
+  </button>
+</aside>

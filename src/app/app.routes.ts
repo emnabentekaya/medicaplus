@@ -28,6 +28,8 @@ import { LaboratorySignup } from './components/pages/auth/laboratory-signup/labo
 import { LaboratoryLogin } from './components/pages/auth/laboratory-login/laboratory-login';
 import { Laboratory, LaboratoryDashboard } from './components/pages/laboratory/laboratory';
 import { LaboratoireBooking } from './components/pages/patient/laboratoire-booking/laboratoire-booking';
+import { LaboratoryDisponibilites } from './components/pages/laboratory/laboratory-availability';
+import { Laboratoires } from './components/pages/laboratoires/laboratoires';
 
 export const routes: Routes = [
   {
@@ -36,6 +38,7 @@ export const routes: Routes = [
     children: [
       { path: '', component: Home },
       { path: 'nos-medecins', component: Medecins },
+      { path: 'nos-laboratoires', component: Laboratoires },
     ],
   },
   {
@@ -117,6 +120,7 @@ export const routes: Routes = [
     children: [
       { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
       { path: 'dashboard', component: LaboratoryDashboard },
+      { path: 'disponibilites', component: LaboratoryDisponibilites },
     ],
   },
   { path: '**', redirectTo: '' },

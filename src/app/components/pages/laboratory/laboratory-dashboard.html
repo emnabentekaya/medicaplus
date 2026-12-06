@@ -1,0 +1,31 @@
+﻿<section class="laboratory-requests" aria-live="polite">
+  <header class="laboratory-requests-heading">
+    <div><h1>Demandes d’analyses du jour</h1><p>Rendez-vous du {{ todayLabel }}, triés par heure.</p></div>
+    <button type="button" class="laboratory-refresh" (click)="load()" [disabled]="loading()">Actualiser</button>
+  </header>
+  @if (loading()) { <p class="laboratory-state" role="status">Chargement des demandes…</p> }
+  @else if (error()) { <p class="laboratory-state laboratory-state-error" role="alert">Impossible de charger les demandes. <button type="button" class="laboratory-refresh" (click)="load()">Réessayer</button></p> }
+  @else if (!requests().length) { <p class="laboratory-state">Aucun rendez-vous d’analyse prévu aujourd’hui.</p> }
+  @else {
+    <div class="laboratory-request-list">
+      @for (request of requests(); track request.id) {
+        <article class="laboratory-request">
+          <div>
+            <span class="laboratory-request-time">{{ request.heure_debut.slice(0, 5) }} – {{ request.heure_fin.slice(0, 5) }}</span>
+            <h2>{{ request.firstName }} {{ request.lastName }}</h2>
+            <p>Analyse : <strong>{{ request.type_analyse }}</strong></p>
+          </div>
+          <div class="laboratory-actions">
+            <span class="laboratory-status" [class.realisee]="request.statut === 'realisee'">{{ statusLabel(request.statut) }}</span>
+            @if (request.statut === 'a_venir') {
+              <button type="button" class="laboratory-action" [disabled]="updatingId() !== null" (click)="markAsRealized(request)">
+                {{ updatingId() === request.id ? 'Mise à jour…' : 'Marquer réalisée' }}
+              </button>
+            }
+            @if (actionErrorId() === request.id) { <span class="laboratory-inline-error" role="alert">La mise à jour a échoué. Réessayez.</span> }
+          </div>
+        </article>
+      }
+    </div>
+  }
+</section>

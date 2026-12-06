@@ -1,10 +1,9 @@
 ﻿import { Component, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { SupabaseService } from '../../../../services/supabase.service';
-import { calculerCreneauxLaboratoire, CreneauLaboratoire, HoraireLaboratoire } from '../../../../utils/laboratoire';
+import { LaboratoirePublic, LaboratoireService } from '../../../../services/laboratoire.service';
+import { CreneauLaboratoire } from '../../../../utils/laboratoire';
 
-interface LaboratoireOption { id: string; nom: string; analyses_proposees: string[] }
 type Slot = CreneauLaboratoire;
 
 @Component({
@@ -48,8 +47,8 @@ type Slot = CreneauLaboratoire;
   styles: [`.booking{max-width:48rem;margin:1rem auto;background:#fff;border:1px solid #e1ebe7;border-radius:1rem;padding:clamp(1rem,4vw,2.5rem);display:grid;gap:1rem;color:#183c35}.booking header span{color:#07806b;font-weight:700}.booking h1{margin:.35rem 0}.booking header p{color:#617b73}.booking label{display:grid;gap:.45rem;font-weight:600}.booking select,.booking input{width:100%;padding:.8rem;border:1px solid #cbdad5;border-radius:.55rem;background:#fff;font:inherit}.booking fieldset{border:1px solid #dce8e3;border-radius:.7rem;padding:1rem}.slots{display:flex;flex-wrap:wrap;gap:.6rem}.slots button{padding:.65rem .85rem;border:1px solid #bdd1ca;border-radius:.5rem;background:#f8fbfa;cursor:pointer}.slots button.selected,.submit{background:#087f69;color:white;border-color:#087f69}.submit{border:0;border-radius:.6rem;padding:.85rem;font-weight:700;cursor:pointer}.submit:disabled{opacity:.55;cursor:not-allowed}.error{color:#a21d27}.success{color:#176b43}`],
 })
 export class LaboratoireBooking {
-  private readonly supabase = inject(SupabaseService);
-  protected readonly labs = signal<LaboratoireOption[]>([]);
+  private readonly laboratoireService = inject(LaboratoireService);
+  protected readonly labs = signal<LaboratoirePublic[]>([]);
   protected readonly slots = signal<Slot[]>([]);
   protected readonly loadingLabs = signal(true);
   protected readonly loadingSlots = signal(false);
@@ -64,7 +63,7 @@ export class LaboratoireBooking {
   private slotRequestId = 0;
 
   constructor() { void this.loadLabs(); }
-  protected selectedLab(): LaboratoireOption | undefined { return this.labs().find((lab) => lab.id === this.labId); }
+  protected selectedLab(): LaboratoirePublic | undefined { return this.labs().find((lab) => lab.id === this.labId); }
   protected laboratoryChanged(): void {
     this.analysis = '';
     this.success.set('');
@@ -78,11 +77,7 @@ export class LaboratoireBooking {
 
   private async loadLabs(): Promise<void> {
     try {
-      const { data, error } = await this.supabase.client.from('laboratoires_public')
-        .select('id, nom, analyses_proposees')
-        .order('nom');
-      if (error) throw error;
-      this.labs.set((data ?? []) as unknown as LaboratoireOption[]);
+      this.labs.set(await this.laboratoireService.getLaboratoiresPublics());
     } catch (error) { console.error('Chargement laboratoires impossible', error); this.error.set('Impossible de charger les laboratoires.'); }
     finally { this.loadingLabs.set(false); }
   }
@@ -101,22 +96,9 @@ export class LaboratoireBooking {
     }
     this.loadingSlots.set(true);
     try {
-      const day = new Date(`${this.date}T12:00:00`).getDay() || 7;
-      const [hours, bookings] = await Promise.all([
-        this.supabase.client.from('horaires_laboratoire').select('heure_debut, heure_fin, duree_analyse_min').eq('laboratoire_id', this.labId).eq('jour_semaine', day),
-        this.supabase.client.from('rendez_vous_laboratoire').select('heure_debut, heure_fin').eq('laboratoire_id', this.labId).eq('date_rdv', this.date).neq('statut', 'annule'),
-      ]);
+      const slots = await this.laboratoireService.getCreneauxDisponibles(this.labId, this.date);
       if (requestId !== this.slotRequestId) return;
-      if (hours.error) throw hours.error;
-      if (bookings.error) throw bookings.error;
-      const now = new Date();
-      this.slots.set(calculerCreneauxLaboratoire(
-        (hours.data ?? []) as HoraireLaboratoire[],
-        bookings.data ?? [],
-        this.date,
-        this.today,
-        now.getHours() * 60 + now.getMinutes(),
-      ));
+      this.slots.set(slots);
     } catch (error) {
       if (requestId !== this.slotRequestId) return;
       console.error('Chargement créneaux laboratoire impossible', error);
@@ -132,17 +114,7 @@ export class LaboratoireBooking {
     if (!slot || !this.labId || !this.analysis) return;
     this.booking.set(true); this.error.set(''); this.success.set('');
     try {
-      const { data: { user }, error: authError } = await this.supabase.client.auth.getUser();
-      if (authError) throw authError;
-      if (!user) {
-        this.error.set('Connectez-vous pour réserver une analyse.');
-        return;
-      }
-      const { error } = await this.supabase.client.from('rendez_vous_laboratoire').insert({
-        laboratoire_id: this.labId, patient_id: user.id, type_analyse: this.analysis,
-        date_rdv: this.date, heure_debut: slot.debut, heure_fin: slot.fin,
-      });
-      if (error) throw error;
+      await this.laboratoireService.reserverCreneau(this.labId, this.analysis, this.date, slot);
       this.success.set('Votre rendez-vous d’analyse est confirmé.');
       await this.loadSlots();
     } catch (error) {
