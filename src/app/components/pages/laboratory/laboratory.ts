@@ -1,5 +1,5 @@
 ﻿import { Component, computed, inject, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { RouterLink, RouterOutlet } from '@angular/router';
 import { LaboratorySidebar } from '../../laboratory-sidebar/laboratory-sidebar';
 import { DemandeAnalyse, LaboratoireService } from '../../../services/laboratoire.service';
 
@@ -17,6 +17,7 @@ export class Laboratory {
 
 @Component({
   selector: 'app-laboratory-dashboard',
+  imports: [RouterLink],
   templateUrl: './laboratory-dashboard.html',
   styleUrl: './laboratory-dashboard.scss',
 })

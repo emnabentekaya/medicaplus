@@ -1,0 +1,87 @@
+<section class="analyses-page" aria-live="polite">
+  <header class="analyses-heading">
+    <div>
+      <h1>Mes analyses</h1>
+      <p>Vos rendez-vous au laboratoire, l’avancement de vos analyses et vos résultats.</p>
+    </div>
+    <a routerLink="/patient/analyses/nouveau" class="btn-primary">Réserver une analyse</a>
+  </header>
+
+  @if (loading() && !analyses().length) {
+    <span class="loading-skeleton"></span><span class="loading-skeleton"></span>
+  } @else if (error()) {
+    <div class="analyse-empty is-error" role="alert">
+      <h2>Vos analyses n’ont pas pu être chargées</h2>
+      <p>Vérifiez votre connexion, puis réessayez.</p>
+      <button type="button" class="btn-primary" (click)="load()">Réessayer</button>
+    </div>
+  } @else {
+    <section class="analyses-section">
+      <h2>Rendez-vous à venir <span class="analyses-count">{{ upcoming().length }}</span></h2>
+      @if (!upcoming().length) {
+        <div class="analyse-empty">
+          <p>Aucun rendez-vous au laboratoire de prévu.</p>
+          <a routerLink="/patient/analyses/nouveau" class="btn-ghost">Trouver un créneau</a>
+        </div>
+      } @else {
+        <div class="analyses-list">
+          @for (a of upcoming(); track a.id) {
+            <a class="analyse-item" [routerLink]="['/patient/analyses', a.id]">
+              <div>
+                <span class="analyse-item-time">{{ formatDate(a.date_rdv) }} · {{ a.heure_debut.slice(0, 5) }} – {{ a.heure_fin.slice(0, 5) }}</span>
+                <h3>{{ a.type_analyse }}</h3>
+                <p>{{ a.laboratoireNom }}</p>
+                @if (a.medecin_id) { <p>Suivi par {{ a.medecinNom }}</p> }
+              </div>
+              <div class="analyse-item-side"><span class="status-badge a_venir">À venir</span></div>
+            </a>
+          }
+        </div>
+      }
+    </section>
+
+    @if (inProgress().length) {
+      <section class="analyses-section">
+        <h2>En cours d’analyse <span class="analyses-count">{{ inProgress().length }}</span></h2>
+        <div class="analyses-list">
+          @for (a of inProgress(); track a.id) {
+            <a class="analyse-item is-pending" [routerLink]="['/patient/analyses', a.id]">
+              <div>
+                <span class="analyse-item-time">{{ formatDate(a.date_rdv) }}</span>
+                <h3>{{ a.type_analyse }}</h3>
+                <p>{{ a.laboratoireNom }}</p>
+              </div>
+              <div class="analyse-item-side"><span class="status-badge realisee">{{ statusLabel(a) }}</span></div>
+            </a>
+          }
+        </div>
+      </section>
+    }
+
+    <section class="analyses-section">
+      <h2>Mes résultats <span class="analyses-count">{{ results().length }}</span></h2>
+      @if (!results().length) {
+        <div class="analyse-empty"><p>Vos résultats apparaîtront ici dès que le laboratoire les aura publiés.</p></div>
+      } @else {
+        <div class="analyses-list">
+          @for (a of results(); track a.id) {
+            <a class="analyse-item is-ready" [routerLink]="['/patient/analyses', a.id]">
+              <div>
+                <span class="analyse-item-time">{{ formatDate(a.date_rdv) }}</span>
+                <h3>{{ a.type_analyse }}</h3>
+                <p>{{ a.laboratoireNom }}</p>
+                @if (a.medecin_id) {
+                  <p>{{ a.avis_medecin ? 'Avis de ' + a.medecinNom + ' disponible' : 'Avis de ' + a.medecinNom + ' en attente' }}</p>
+                }
+              </div>
+              <div class="analyse-item-side">
+                <span class="status-badge resultats_disponibles">Résultats disponibles</span>
+                <span>Voir le résultat →</span>
+              </div>
+            </a>
+          }
+        </div>
+      }
+    </section>
+  }
+</section>

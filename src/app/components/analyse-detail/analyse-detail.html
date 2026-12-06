@@ -1,0 +1,150 @@
+<div class="analyse-page">
+  <a [routerLink]="back.url" class="back-link">← {{ back.label }}</a>
+
+  @if (loading() && !analyse()) {
+    <div class="analyse-loading" role="status">
+      <span class="loading-skeleton"></span>
+      <span class="loading-skeleton"></span>
+      <p>Chargement de l’analyse…</p>
+    </div>
+  } @else if (loadError()) {
+    <div class="analyse-empty is-error" role="alert">
+      <h2>L’analyse n’a pas pu être chargée</h2>
+      <p>Vérifiez votre connexion, puis réessayez.</p>
+      <button type="button" class="btn-primary" (click)="load()">Réessayer</button>
+    </div>
+  } @else if (!analyse()) {
+    <div class="analyse-empty">
+      <h2>Analyse introuvable</h2>
+      <p>Cette analyse n’existe pas ou ne vous est pas accessible.</p>
+    </div>
+  } @else {
+    @let a = analyse()!;
+
+    <header class="analyse-header">
+      <div>
+        <span class="analyse-eyebrow">Analyse</span>
+        <h1>{{ a.type_analyse }}</h1>
+        <p>{{ formatDate(a.date_rdv) }} · {{ a.heure_debut.slice(0, 5) }} – {{ a.heure_fin.slice(0, 5) }}</p>
+      </div>
+      <span class="status-badge" [class]="a.statut">{{ statusLabel(a.statut) }}</span>
+    </header>
+
+    <dl class="analyse-info">
+      @if (role !== 'patient') {
+        <div><dt>Patient</dt><dd>{{ a.patientNom }}</dd></div>
+      }
+      @if (role !== 'laboratoire') {
+        <div><dt>Laboratoire</dt><dd>{{ a.laboratoireNom }}</dd></div>
+      }
+      @if (a.medecin_id && role !== 'medecin') {
+        <div><dt>Médecin prescripteur</dt><dd>{{ a.medecinNom }}@if (a.medecinSpecialite) { <small>{{ a.medecinSpecialite }}</small> }</dd></div>
+      }
+      @if (role === 'laboratoire' && !a.medecin_id) {
+        <div><dt>Médecin prescripteur</dt><dd class="muted">Aucun</dd></div>
+      }
+    </dl>
+
+    <!-- Result -->
+    <section class="analyse-card" aria-labelledby="result-title">
+      <h2 id="result-title">Résultat</h2>
+
+      @if (hasResult()) {
+        <div class="result-file">
+          <div class="result-file-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"></path><path d="M14 3v5h5M8 13h8M8 17h5"></path></svg>
+          </div>
+          <div class="result-file-meta">
+            <strong>{{ a.resultat_nom ?? 'Résultat' }}</strong>
+            @if (a.resultat_publie_le) { <span>Publié le {{ formatDateTime(a.resultat_publie_le) }}</span> }
+          </div>
+          @if (resultUrl()) {
+            <a class="btn-primary" [href]="resultUrl()" target="_blank" rel="noopener">Ouvrir le résultat</a>
+          } @else if (resultUrlError()) {
+            <span class="inline-error" role="alert">Lien indisponible</span>
+          }
+        </div>
+        @if (isImage() && resultUrl()) {
+          <img class="result-preview" [src]="resultUrl()" [alt]="'Résultat : ' + a.type_analyse">
+        }
+      } @else if (role === 'laboratoire' && a.statut === 'a_venir') {
+        <p class="muted">Marquez l’analyse comme réalisée pour pouvoir publier son résultat.</p>
+        <button type="button" class="btn-primary" [disabled]="marking()" (click)="markAsRealized()">
+          {{ marking() ? 'Mise à jour…' : 'Marquer réalisée' }}
+        </button>
+        @if (markError()) { <p class="inline-error" role="alert">La mise à jour a échoué. Réessayez.</p> }
+      } @else if (a.statut === 'annule') {
+        <p class="muted">Ce rendez-vous a été annulé.</p>
+      } @else if (role !== 'laboratoire') {
+        <p class="muted">
+          {{ a.statut === 'a_venir' ? 'Le résultat sera disponible ici après votre rendez-vous au laboratoire.' : 'Le laboratoire n’a pas encore publié le résultat.' }}
+        </p>
+      }
+
+      @if (canUpload()) {
+        <div class="upload-zone">
+          <label for="result-file" class="upload-label">
+            {{ hasResult() ? 'Remplacer le résultat' : 'Publier le résultat' }}
+            <span>PDF, JPG, PNG ou WebP — 10 Mo maximum</span>
+          </label>
+          <input #fileInput id="result-file" type="file" accept="application/pdf,image/jpeg,image/png,image/webp"
+            [disabled]="uploading()" (change)="fileChosen($event)">
+          @if (selectedFile(); as file) {
+            <p class="upload-selected">{{ file.name }} · {{ formatSize(file.size) }}</p>
+          }
+          <button type="button" class="btn-primary" [disabled]="!selectedFile() || uploading()" (click)="upload(fileInput)">
+            {{ uploading() ? 'Publication…' : (hasResult() ? 'Remplacer et publier' : 'Publier le résultat') }}
+          </button>
+          @if (uploadError()) { <p class="inline-error" role="alert">{{ uploadError() }}</p> }
+          @if (uploadSuccess()) {
+            <p class="inline-success" role="status">
+              Résultat publié. {{ a.medecin_id ? 'Le patient et son médecin peuvent maintenant le consulter.' : 'Le patient peut maintenant le consulter.' }}
+            </p>
+          }
+        </div>
+      }
+    </section>
+
+    <!-- Doctor review: only exists when the patient linked a doctor -->
+    @if (a.medecin_id && role === 'medecin') {
+      <section class="analyse-card review" aria-labelledby="review-title">
+        <h2 id="review-title">Votre avis médical</h2>
+        @if (!hasResult()) {
+          <p class="muted">Vous pourrez rédiger votre avis dès que le laboratoire aura publié le résultat.</p>
+        } @else if (editingReview()) {
+          <label for="review-text" class="sr-only">Avis médical sur le résultat</label>
+          <textarea id="review-text" rows="7" maxlength="5000" placeholder="Interprétation des résultats, recommandations, suite à donner…"
+            [value]="reviewDraft()" (input)="reviewDraft.set($any($event.target).value)"></textarea>
+          <div class="review-actions">
+            <button type="button" class="btn-primary" [disabled]="savingReview()" (click)="saveReview()">
+              {{ savingReview() ? 'Enregistrement…' : 'Enregistrer l’avis' }}
+            </button>
+            <button type="button" class="btn-ghost" [disabled]="savingReview()" (click)="cancelReview()">Annuler</button>
+          </div>
+          @if (reviewError()) { <p class="inline-error" role="alert">L’avis n’a pas pu être enregistré. Réessayez.</p> }
+        } @else if (a.avis_medecin) {
+          @if (reviewSaved()) { <p class="inline-success" role="status">Avis enregistré — visible par le patient.</p> }
+          <p class="review-text">{{ a.avis_medecin }}</p>
+          @if (a.avis_le) { <span class="review-date">Mis à jour le {{ formatDateTime(a.avis_le) }}</span> }
+          <button type="button" class="btn-ghost" (click)="startReview()">Modifier</button>
+        } @else {
+          <p class="muted">Le patient a lié cette analyse à votre suivi. Votre avis lui sera affiché avec le résultat.</p>
+          <button type="button" class="btn-primary" (click)="startReview()">Rédiger mon avis</button>
+        }
+      </section>
+    }
+
+    @if (a.medecin_id && role === 'patient' && hasResult()) {
+      @if (a.avis_medecin) {
+        <section class="analyse-card review" aria-labelledby="review-title">
+          <h2 id="review-title">Avis de votre médecin</h2>
+          <span class="review-author">{{ a.medecinNom }}</span>
+          <p class="review-text">{{ a.avis_medecin }}</p>
+          @if (a.avis_le) { <span class="review-date">Le {{ formatDateTime(a.avis_le) }}</span> }
+        </section>
+      } @else {
+        <p class="review-pending">{{ a.medecinNom }} n’a pas encore donné son avis sur ce résultat.</p>
+      }
+    }
+  }
+</div>

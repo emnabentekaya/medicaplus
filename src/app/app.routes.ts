@@ -31,6 +31,10 @@ import { LaboratoireBooking } from './components/pages/patient/laboratoire-booki
 import { LaboratoryDisponibilites } from './components/pages/laboratory/laboratory-availability';
 import { Laboratoires } from './components/pages/laboratoires/laboratoires';
 import { LaboratoryProfil } from './components/pages/laboratory/profil/profil';
+import { AnalyseDetail } from './components/analyse-detail/analyse-detail';
+import { LaboratoryAnalyses } from './components/pages/laboratory/analyses/analyses';
+import { DoctorAnalyses } from './components/pages/doctor/analyses/analyses';
+import { PatientAnalyses } from './components/pages/patient/analyses/analyses';
 
 export const routes: Routes = [
   {
@@ -70,6 +74,8 @@ export const routes: Routes = [
       { path: 'dashboard', component: DoctorDashboard },
       { path: 'patients', component: DoctorPatients },
       { path: 'patients/:id', component: DoctorPatientDossier },
+      { path: 'analyses', component: DoctorAnalyses },
+      { path: 'analyses/:id', component: AnalyseDetail, data: { role: 'medecin' } },
       { path: 'disponibilites', component: DoctorDisponibilites },
       { path: 'profil', component: DoctorProfil },
     ],
@@ -97,7 +103,9 @@ export const routes: Routes = [
         path: 'consultations',
         component: MesMedecins
       },
+      { path: 'analyses', component: PatientAnalyses },
       { path: 'analyses/nouveau', component: LaboratoireBooking },
+      { path: 'analyses/:id', component: AnalyseDetail, data: { role: 'patient' } },
       {
         path: 'historique/:medecinId',
         component: PatientHistorique
@@ -121,6 +129,8 @@ export const routes: Routes = [
     children: [
       { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
       { path: 'dashboard', component: LaboratoryDashboard },
+      { path: 'analyses', component: LaboratoryAnalyses },
+      { path: 'analyses/:id', component: AnalyseDetail, data: { role: 'laboratoire' } },
       { path: 'disponibilites', component: LaboratoryDisponibilites },
       { path: 'profil', component: LaboratoryProfil },
     ],

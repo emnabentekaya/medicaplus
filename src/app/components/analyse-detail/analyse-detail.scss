@@ -1,0 +1,269 @@
+@use '../../variables' as colors;
+@use '../analyse-shared';
+
+.analyse-page {
+  max-width: 52rem;
+  margin: 0 auto;
+  display: grid;
+  gap: 1.1rem;
+}
+
+.back-link {
+  justify-self: start;
+  color: colors.$ink-soft;
+  font-size: 0.88rem;
+  font-weight: 600;
+
+  &:hover { color: colors.$dark-blue; }
+}
+
+.analyse-loading {
+  display: grid;
+  gap: 0.75rem;
+  color: colors.$ink-soft;
+}
+
+.analyse-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+
+  h1 {
+    margin: 0.25rem 0 0.4rem;
+    color: colors.$extra-dark-blue;
+    font: 700 clamp(1.5rem, 3vw, 2.1rem) var(--font-display);
+    letter-spacing: -0.02em;
+    overflow-wrap: anywhere;
+  }
+
+  p {
+    margin: 0;
+    color: colors.$ink-soft;
+    text-transform: capitalize;
+  }
+}
+
+.analyse-eyebrow {
+  color: colors.$brand-green;
+  font-size: 0.8rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.analyse-info {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: 0.75rem;
+  margin: 0;
+
+  div {
+    padding: 0.9rem 1rem;
+    border: 1px solid colors.$border;
+    border-radius: var(--radius-md);
+    background: colors.$white;
+  }
+
+  dt {
+    color: colors.$ink-soft;
+    font-size: 0.76rem;
+    font-weight: 700;
+  }
+
+  dd {
+    margin: 0.3rem 0 0;
+    color: colors.$extra-dark-blue;
+    font-weight: 700;
+  }
+
+  small {
+    display: block;
+    color: colors.$ink-soft;
+    font-weight: 500;
+  }
+}
+
+.analyse-card {
+  display: grid;
+  gap: 0.85rem;
+  padding: 1.25rem;
+  border: 1px solid colors.$border;
+  border-radius: var(--radius-md);
+  background: colors.$white;
+  box-shadow: var(--shadow-card);
+
+  h2 {
+    margin: 0;
+    color: colors.$extra-dark-blue;
+    font-family: var(--font-body);
+    font-size: 1.05rem;
+    font-weight: 700;
+  }
+
+  > .btn-primary,
+  > .btn-ghost { justify-self: start; }
+}
+
+.result-file {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.9rem;
+  border-radius: var(--radius-sm);
+  background: colors.$light-green-soft;
+}
+
+.result-file-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 12px;
+  background: colors.$white;
+  color: colors.$brand-green;
+
+  svg {
+    width: 1.4rem;
+    height: 1.4rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+}
+
+.result-file-meta {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+
+  strong {
+    color: colors.$extra-dark-blue;
+    overflow-wrap: anywhere;
+  }
+
+  span {
+    color: colors.$ink-soft;
+    font-size: 0.82rem;
+  }
+}
+
+.result-preview {
+  max-width: 100%;
+  border: 1px solid colors.$border;
+  border-radius: var(--radius-sm);
+}
+
+.upload-zone {
+  display: grid;
+  gap: 0.65rem;
+  padding: 1rem;
+  border: 1px dashed colors.$border;
+  border-radius: var(--radius-sm);
+  background: colors.$bg;
+
+  input[type='file'] {
+    max-width: 100%;
+    font: inherit;
+    font-size: 0.88rem;
+  }
+
+  .btn-primary { justify-self: start; }
+}
+
+.upload-label {
+  display: grid;
+  gap: 0.15rem;
+  color: colors.$extra-dark-blue;
+  font-weight: 700;
+
+  span {
+    color: colors.$ink-soft;
+    font-size: 0.8rem;
+    font-weight: 500;
+  }
+}
+
+.upload-selected {
+  margin: 0;
+  color: colors.$extra-dark-blue;
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
+}
+
+.review {
+  border-left: 3px solid colors.$brand-blue;
+
+  textarea {
+    width: 100%;
+    min-height: 9rem;
+    padding: 0.75rem 0.9rem;
+    border: 1px solid colors.$border;
+    border-radius: var(--radius-sm);
+    color: colors.$extra-dark-blue;
+    font: inherit;
+    resize: vertical;
+
+    &:focus-visible {
+      outline: 2px solid colors.$light-blue;
+      outline-offset: 1px;
+    }
+  }
+}
+
+.review-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.review-text {
+  margin: 0;
+  color: colors.$extra-dark-blue;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.review-author {
+  color: colors.$brand-blue;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.review-date {
+  color: colors.$ink-soft;
+  font-size: 0.8rem;
+}
+
+.review-pending {
+  margin: 0;
+  color: colors.$ink-soft;
+  font-size: 0.88rem;
+  font-style: italic;
+}
+
+.muted {
+  margin: 0;
+  color: colors.$ink-soft;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (max-width: 560px) {
+  .analyse-header { flex-direction: column; }
+  .result-file { flex-wrap: wrap; }
+}

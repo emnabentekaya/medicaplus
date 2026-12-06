@@ -23,11 +23,16 @@
             <p>Analyse : <strong>{{ request.type_analyse }}</strong></p>
           </div>
           <div class="laboratory-actions">
-            <span class="laboratory-status" [class.realisee]="request.statut === 'realisee'">{{ statusLabel(request.statut) }}</span>
+            <span class="laboratory-status" [class.realisee]="request.statut === 'realisee'" [class.resultats]="request.statut === 'resultats_disponibles'">{{ statusLabel(request.statut) }}</span>
             @if (request.statut === 'a_venir') {
               <button type="button" class="laboratory-action" [disabled]="updatingId() !== null" (click)="markAsRealized(request)">
                 {{ updatingId() === request.id ? 'Mise à jour…' : 'Marquer réalisée' }}
               </button>
+            }
+            @if (request.statut === 'realisee' || request.statut === 'resultats_disponibles') {
+              <a class="laboratory-action" [routerLink]="['/laboratoire/analyses', request.id]">
+                {{ request.statut === 'realisee' ? 'Publier le résultat' : 'Voir le résultat' }}
+              </a>
             }
             @if (actionErrorId() === request.id) { <span class="laboratory-inline-error" role="alert">La mise à jour a échoué. Réessayez.</span> }
           </div>

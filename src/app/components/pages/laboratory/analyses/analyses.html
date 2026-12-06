@@ -1,0 +1,66 @@
+<section class="analyses-page" aria-live="polite">
+  <header class="analyses-heading">
+    <div>
+      <h1>Résultats d’analyses</h1>
+      <p>Publiez le résultat des analyses réalisées. Le patient — et son médecin s’il en a choisi un — y accèdent dès la publication.</p>
+    </div>
+    <button type="button" class="btn-ghost" (click)="load()" [disabled]="loading()">Actualiser</button>
+  </header>
+
+  @if (loading() && !analyses().length) {
+    <span class="loading-skeleton"></span><span class="loading-skeleton"></span>
+  } @else if (error()) {
+    <div class="analyse-empty is-error" role="alert">
+      <h2>Impossible de charger les analyses</h2>
+      <button type="button" class="btn-primary" (click)="load()">Réessayer</button>
+    </div>
+  } @else {
+    <section class="analyses-section">
+      <h2>À publier <span class="analyses-count">{{ toPublish().length }}</span></h2>
+      @if (!toPublish().length) {
+        <div class="analyse-empty"><p>Aucune analyse réalisée en attente de résultat. Marquez un rendez-vous « réalisé » depuis le tableau de bord.</p></div>
+      } @else {
+        <div class="analyses-list">
+          @for (a of toPublish(); track a.id) {
+            <a class="analyse-item is-pending" [routerLink]="['/laboratoire/analyses', a.id]">
+              <div>
+                <span class="analyse-item-time">{{ formatDate(a.date_rdv) }} · {{ a.heure_debut.slice(0, 5) }}</span>
+                <h3>{{ a.patientNom }}</h3>
+                <p>Analyse : <strong>{{ a.type_analyse }}</strong></p>
+                @if (a.medecin_id) { <p>Médecin prescripteur : {{ a.medecinNom }}</p> }
+              </div>
+              <div class="analyse-item-side">
+                <span class="status-badge realisee">Résultat en attente</span>
+                <span>Publier le résultat →</span>
+              </div>
+            </a>
+          }
+        </div>
+      }
+    </section>
+
+    <section class="analyses-section">
+      <h2>Publiés <span class="analyses-count">{{ published().length }}</span></h2>
+      @if (!published().length) {
+        <div class="analyse-empty"><p>Aucun résultat publié pour le moment.</p></div>
+      } @else {
+        <div class="analyses-list">
+          @for (a of published(); track a.id) {
+            <a class="analyse-item is-ready" [routerLink]="['/laboratoire/analyses', a.id]">
+              <div>
+                <span class="analyse-item-time">{{ formatDate(a.date_rdv) }} · {{ a.heure_debut.slice(0, 5) }}</span>
+                <h3>{{ a.patientNom }}</h3>
+                <p>Analyse : <strong>{{ a.type_analyse }}</strong></p>
+                @if (a.medecin_id) { <p>Médecin prescripteur : {{ a.medecinNom }}</p> }
+              </div>
+              <div class="analyse-item-side">
+                <span class="status-badge resultats_disponibles">Résultats disponibles</span>
+                <span>Voir →</span>
+              </div>
+            </a>
+          }
+        </div>
+      }
+    </section>
+  }
+</section>

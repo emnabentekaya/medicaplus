@@ -1,0 +1,50 @@
+<section class="analyses-page" aria-live="polite">
+  <header class="analyses-heading">
+    <div>
+      <h1>Analyses de mes patients</h1>
+      <p>Les analyses que vos patients ont liées à votre suivi. Donnez votre avis dès que le laboratoire publie le résultat.</p>
+    </div>
+    <button type="button" class="btn-ghost" (click)="load()" [disabled]="loading()">Actualiser</button>
+  </header>
+
+  @if (loading() && !analyses().length) {
+    <span class="loading-skeleton"></span><span class="loading-skeleton"></span>
+  } @else if (error()) {
+    <div class="analyse-empty is-error" role="alert">
+      <h2>Impossible de charger les analyses</h2>
+      <button type="button" class="btn-primary" (click)="load()">Réessayer</button>
+    </div>
+  } @else if (!analyses().length) {
+    <div class="analyse-empty">
+      <h2>Aucune analyse liée</h2>
+      <p>Lorsqu’un patient vous choisit comme médecin pour une analyse de laboratoire, elle apparaîtra ici.</p>
+    </div>
+  } @else {
+    @for (group of [
+      { title: 'Avis à donner', items: toReview(), css: 'is-ready', badge: 'resultats_disponibles', badgeLabel: 'Résultat disponible', cta: 'Donner mon avis →' },
+      { title: 'En attente du laboratoire', items: waiting(), css: 'is-pending', badge: 'realisee', badgeLabel: 'Résultat en attente', cta: 'Voir →' },
+      { title: 'Avis donnés', items: reviewed(), css: '', badge: 'avis', badgeLabel: 'Avis donné', cta: 'Voir / modifier →' }
+    ]; track group.title) {
+      @if (group.items.length) {
+        <section class="analyses-section">
+          <h2>{{ group.title }} <span class="analyses-count">{{ group.items.length }}</span></h2>
+          <div class="analyses-list">
+            @for (a of group.items; track a.id) {
+              <a class="analyse-item" [class]="group.css" [routerLink]="['/medecin/analyses', a.id]">
+                <div>
+                  <span class="analyse-item-time">{{ formatDate(a.date_rdv) }}</span>
+                  <h3>{{ a.patientNom }}</h3>
+                  <p>{{ a.type_analyse }} · {{ a.laboratoireNom }}</p>
+                </div>
+                <div class="analyse-item-side">
+                  <span class="status-badge" [class]="group.badge">{{ a.statut === 'a_venir' ? 'Rendez-vous à venir' : group.badgeLabel }}</span>
+                  <span>{{ group.cta }}</span>
+                </div>
+              </a>
+            }
+          </div>
+        </section>
+      }
+    }
+  }
+</section>

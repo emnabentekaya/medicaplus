@@ -28,6 +28,12 @@
       </svg>
       <span>Mes patients</span>
     </a>
+    <a routerLink="/medecin/analyses" routerLinkActive="is-active" (click)="navigationSelected.emit()">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M9 3h6M10 3v6l-5 8a3 3 0 0 0 2.6 4.5h8.8A3 3 0 0 0 19 17l-5-8V3M8 15h8"></path>
+      </svg>
+      <span>Analyses patients</span>
+    </a>
     <a routerLink="/medecin/disponibilites" routerLinkActive="is-active" (click)="navigationSelected.emit()">
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <rect x="3" y="5" width="18" height="16" rx="2"></rect>

@@ -3,6 +3,9 @@ import { TitleCasePipe, UpperCasePipe } from '@angular/common';
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { RendezVousPatient, RendezVousService } from '../../../../services/rendez-vous.service';
+import { AnalyseService } from '../../../../services/analyse.service';
+import { Analyse } from '../../../../models/analyse.model';
+import { localDateKey } from '../../../../utils/analyse';
 
 @Component({
   selector: 'app-patient-dashboard',
@@ -19,9 +22,28 @@ export class PatientDashboard implements OnInit {
   protected readonly pendingCancellationId = signal<string | null>(null);
   protected readonly cancellationError = signal('');
   protected readonly upcomingAppointments = signal<RendezVousPatient[]>([]);
+  private readonly analyseService = inject(AnalyseService);
+  protected readonly upcomingAnalyses = signal<Analyse[]>([]);
+  protected readonly isAnalysesLoading = signal(true);
+  protected readonly analysesError = signal(false);
 
   ngOnInit(): void {
     void this.loadUpcomingAppointments();
+    void this.loadUpcomingAnalyses();
+  }
+
+  protected async loadUpcomingAnalyses(): Promise<void> {
+    this.isAnalysesLoading.set(true);
+    this.analysesError.set(false);
+    try {
+      this.upcomingAnalyses.set(await this.analyseService.getProchainesAnalysesPatient(localDateKey()));
+    } catch (error) {
+      console.error('Erreur lors du chargement des analyses du patient', error);
+      this.upcomingAnalyses.set([]);
+      this.analysesError.set(true);
+    } finally {
+      this.isAnalysesLoading.set(false);
+    }
   }
 
   private async loadUpcomingAppointments(): Promise<void> {

@@ -47,11 +47,22 @@
         <span>Mes consultations</span>
       </a>
 
+      <a routerLink="/patient/analyses"
+         routerLinkActive="active"
+         [routerLinkActiveOptions]="{ exact: true }"
+         (click)="closeMenu()">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M9 3h6M10 3v6l-5 8a3 3 0 0 0 2.6 4.5h8.8A3 3 0 0 0 19 17l-5-8V3M8 15h8" />
+        </svg>
+        <span>Mes analyses</span>
+      </a>
+
       <a routerLink="/patient/analyses/nouveau"
          routerLinkActive="active"
          (click)="closeMenu()">
         <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M9 3h6M10 3v6l-5 8a3 3 0 0 0 2.6 4.5h8.8A3 3 0 0 0 19 17l-5-8V3M8 15h8" />
+          <circle cx="12" cy="12" r="9"></circle>
+          <path d="M12 8v8M8 12h8"></path>
         </svg>
         <span>Réserver une analyse</span>
       </a>

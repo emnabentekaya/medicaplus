@@ -34,15 +34,15 @@
       <span>Voir mes rendez-vous <span class="card-arrow" aria-hidden="true">→</span></span>
     </a>
 
-    <a routerLink="/patient/analyses/nouveau" class="card">
+    <a routerLink="/patient/analyses" class="card">
       <div class="card-icon" aria-hidden="true">
         <svg viewBox="0 0 24 24">
           <path d="M9 3h6M10 3v6l-5 8a3 3 0 0 0 2.6 4.5h8.8A3 3 0 0 0 19 17l-5-8V3M8 15h8" />
         </svg>
       </div>
-      <h3>Réserver une analyse</h3>
-      <p>Choisissez un laboratoire, une analyse et un créneau disponible.</p>
-      <span>Trouver un laboratoire <span class="card-arrow" aria-hidden="true">→</span></span>
+      <h3>Mes analyses</h3>
+      <p>Réservez une analyse, suivez son avancement et consultez vos résultats.</p>
+      <span>Voir mes analyses <span class="card-arrow" aria-hidden="true">→</span></span>
     </a>
 
     <a routerLink="/patient/consultations" class="card">
@@ -145,6 +145,57 @@
               <p class="cancellation-error" role="alert">{{ cancellationError() }}</p>
             }
           </article>
+        }
+      </div>
+    }
+  </section>
+
+  <section class="upcoming-appointments" aria-live="polite">
+    <div class="appointments-heading">
+      <div>
+        <h2>Prochaines analyses</h2>
+        <p>Vos rendez-vous au laboratoire à venir.</p>
+      </div>
+      <a routerLink="/patient/analyses">Mes analyses <span aria-hidden="true">→</span></a>
+    </div>
+
+    @if (isAnalysesLoading()) {
+      <div class="appointments-loading" role="status" aria-label="Chargement des analyses">
+        <span class="loading-skeleton"></span>
+      </div>
+    } @else if (analysesError()) {
+      <div class="appointments-message error" role="alert">
+        <p>Impossible de charger vos analyses pour le moment.</p>
+        <button type="button" (click)="loadUpcomingAnalyses()">Réessayer</button>
+      </div>
+    } @else if (upcomingAnalyses().length === 0) {
+      <div class="appointments-empty">
+        <div class="empty-calendar-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M9 3h6M10 3v6l-5 8a3 3 0 0 0 2.6 4.5h8.8A3 3 0 0 0 19 17l-5-8V3M8 15h8"></path>
+          </svg>
+        </div>
+        <div>
+          <strong>Aucune analyse à venir</strong>
+          <p>Réservez un créneau dans un laboratoire partenaire quand vous le souhaitez.</p>
+        </div>
+        <a routerLink="/patient/analyses/nouveau">Réserver une analyse</a>
+      </div>
+    } @else {
+      <div class="appointments-list">
+        @for (analyse of upcomingAnalyses(); track analyse.id) {
+          <a class="appointment-item analyse-appointment" [routerLink]="['/patient/analyses', analyse.id]">
+            <div class="appointment-info">
+              <div class="appointment-date-time">
+                <strong>{{ formatDate(analyse.date_rdv) }}</strong>
+                <span>{{ formatTime(analyse.heure_debut) }} - {{ formatTime(analyse.heure_fin) }}</span>
+              </div>
+              <div class="appointment-doctor">
+                <span>{{ analyse.laboratoireNom }}</span>
+                <strong>{{ analyse.type_analyse }}</strong>
+              </div>
+            </div>
+          </a>
         }
       </div>
     }

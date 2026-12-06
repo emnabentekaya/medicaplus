@@ -9,6 +9,10 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"></rect><rect x="13" y="3" width="8" height="5" rx="2"></rect><rect x="13" y="10" width="8" height="11" rx="2"></rect><rect x="3" y="13" width="8" height="8" rx="2"></rect></svg>
       <span>Tableau de bord</span>
     </a>
+    <a routerLink="/laboratoire/analyses" routerLinkActive="is-active" (click)="navigationSelected.emit()">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"></path><path d="M14 3v5h5M9 14l2 2 4-4"></path></svg>
+      <span>Résultats d’analyses</span>
+    </a>
     <a routerLink="/laboratoire/disponibilites" routerLinkActive="is-active" (click)="navigationSelected.emit()">
       <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M16 3v4M8 3v4M3 10h18M12 13v4l2 1"></path></svg>
       <span>Mes disponibilités</span>

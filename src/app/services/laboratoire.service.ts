@@ -24,6 +24,12 @@ export interface ProfilLaboratoire extends LaboratoirePublic {
 }
 
 
+export interface MedecinOption {
+  id: string;
+  nom: string;
+  specialite: string;
+}
+
 export type StatutDemandeAnalyse = 'a_venir' | 'realisee' | 'resultats_disponibles' | 'annule';
 
 export interface DemandeAnalyse {
@@ -125,9 +131,7 @@ export class LaboratoireService {
       this.supabase.client.from('horaires_laboratoire')
         .select('heure_debut, heure_fin, duree_analyse_min')
         .eq('laboratoire_id', laboratoireId).eq('jour_semaine', day),
-      this.supabase.client.from('rendez_vous_laboratoire')
-        .select('heure_debut, heure_fin').eq('laboratoire_id', laboratoireId)
-        .eq('date_rdv', date).neq('statut', 'annule'),
+      this.getCreneauxOccupes(laboratoireId, date),
     ]);
     if (hours.error) throw hours.error;
     if (bookings.error) throw bookings.error;
@@ -138,11 +142,28 @@ export class LaboratoireService {
     );
   }
 
+  /**
+   * Taken time ranges of a lab on a day. Uses a SECURITY DEFINER RPC (patients
+   * cannot read other patients' rows under RLS); falls back to a direct query
+   * if that function has not been created yet.
+   */
+  private async getCreneauxOccupes(laboratoireId: string, date: string) {
+    const rpc = await this.supabase.client.rpc('creneaux_occupes_laboratoire', {
+      p_laboratoire_id: laboratoireId, p_date: date,
+    });
+    if (!rpc.error) return { data: (rpc.data ?? []) as { heure_debut: string; heure_fin: string }[], error: null };
+    if (rpc.error.code !== 'PGRST202') return { data: null, error: rpc.error };
+    return this.supabase.client.from('rendez_vous_laboratoire')
+      .select('heure_debut, heure_fin').eq('laboratoire_id', laboratoireId)
+      .eq('date_rdv', date).neq('statut', 'annule');
+  }
+
   async reserverCreneau(
     laboratoireId: string,
     typeAnalyse: string,
     date: string,
     creneau: CreneauLaboratoire,
+    medecinId: string | null = null,
   ): Promise<void> {
     const { data: { user }, error: authError } = await this.supabase.client.auth.getUser();
     if (authError) throw authError;
@@ -154,8 +175,24 @@ export class LaboratoireService {
       date_rdv: date,
       heure_debut: creneau.debut,
       heure_fin: creneau.fin,
+      // Only sent when chosen, so booking keeps working even before the
+      // medecin_id column migration has been applied.
+      ...(medecinId ? { medecin_id: medecinId } : {}),
     });
     if (error) throw error;
+  }
+
+  /** Active doctors a patient can link an analysis to. */
+  async getMedecinsActifs(): Promise<MedecinOption[]> {
+    const { data, error } = await this.supabase.client.from('profiles')
+      .select('id, firstName, lastName, doctors!left(specialty)')
+      .eq('role', 'medecin').eq('status', 'actif').order('lastName');
+    if (error) throw error;
+    type Row = { id: string; firstName: string | null; lastName: string | null; doctors: { specialty: string | null } | { specialty: string | null }[] | null };
+    return ((data ?? []) as Row[]).map((row) => {
+      const doctor = Array.isArray(row.doctors) ? row.doctors[0] : row.doctors;
+      return { id: row.id, nom: `Dr ${row.firstName ?? ''} ${(row.lastName ?? '').toUpperCase()}`.trim(), specialite: doctor?.specialty ?? '' };
+    });
   }
 
   async getDemandesAVenir(date: string): Promise<DemandeAnalyse[]> {

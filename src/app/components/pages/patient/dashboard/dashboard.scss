@@ -452,3 +452,21 @@
     width: 100%;
   }
 }
+
+.upcoming-appointments + .upcoming-appointments {
+  margin-top: 1.5rem;
+}
+
+a.analyse-appointment {
+  color: inherit;
+  text-decoration: none;
+
+  &:hover {
+    border-color: colors.$brand-green;
+  }
+
+  &:focus-visible {
+    outline: 2px solid colors.$brand-green;
+    outline-offset: 2px;
+  }
+}
