@@ -7,23 +7,3 @@
 .laboratory-layout { min-height: 100vh; }
 .laboratory-main { min-width: 0; }
 .laboratory-avatar { background: rgba(22, 131, 79, 0.1); color: colors.$brand-green; font-weight: 800; }
-.laboratory-requests { max-width: 72rem; margin: 0 auto; }
-.laboratory-requests-heading { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; margin-bottom: 1.25rem; }
-.laboratory-requests-heading h1 { margin: 0; color: colors.$extra-dark-blue; font: 700 clamp(1.5rem, 2.5vw, 2rem) var(--font-display); }
-.laboratory-requests-heading p { margin: .4rem 0 0; color: colors.$ink-soft; }
-.laboratory-refresh, .laboratory-action { border: 1px solid colors.$border; border-radius: 999px; background: white; color: colors.$extra-dark-blue; padding: .6rem .95rem; font: inherit; font-weight: 700; cursor: pointer; }
-.laboratory-refresh:focus-visible, .laboratory-action:focus-visible { outline: 2px solid colors.$brand-green; outline-offset: 2px; }
-.laboratory-request-list { display: grid; gap: .8rem; }
-.laboratory-request { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 1rem; padding: 1.1rem 1.25rem; border: 1px solid colors.$border; border-radius: var(--radius-md); background: colors.$white; box-shadow: var(--shadow-card); }
-.laboratory-request-time { color: colors.$brand-green; font-size: .82rem; font-weight: 800; }
-.laboratory-request h2 { margin: .3rem 0; color: colors.$extra-dark-blue; font-size: 1.02rem; }
-.laboratory-request p { margin: .15rem 0; color: colors.$ink-soft; font-size: .88rem; }
-.laboratory-status { display: inline-flex; align-items: center; border-radius: 999px; background: rgba(22, 136, 181, .1); color: colors.$brand-blue; padding: .38rem .7rem; font-size: .76rem; font-weight: 800; white-space: nowrap; }
-.laboratory-status.realisee { background: rgba(22, 131, 79, .1); color: colors.$brand-green; }
-.laboratory-actions { display: flex; flex-direction: column; align-items: flex-end; gap: .5rem; }
-.laboratory-action { border-color: colors.$brand-green; background: colors.$brand-green; color: white; }
-.laboratory-action:disabled { opacity: .6; cursor: wait; }
-.laboratory-inline-error, .laboratory-state-error { color: colors.$red; font-size: .85rem; }
-.laboratory-state { padding: 1.5rem; border: 1px dashed colors.$border; border-radius: var(--radius-md); background: white; color: colors.$ink-soft; text-align: center; }
-.laboratory-state button { margin-left: .5rem; }
-@media (max-width: 640px) { .laboratory-requests-heading { align-items: flex-start; flex-direction: column; } .laboratory-request { grid-template-columns: 1fr; } .laboratory-actions { align-items: flex-start; } }

@@ -18,7 +18,7 @@ export class Laboratory {
 @Component({
   selector: 'app-laboratory-dashboard',
   templateUrl: './laboratory-dashboard.html',
-  styleUrl: './laboratory.scss',
+  styleUrl: './laboratory-dashboard.scss',
 })
 export class LaboratoryDashboard {
   private readonly laboratoireService = inject(LaboratoireService);
