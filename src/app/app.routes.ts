@@ -24,6 +24,10 @@ import { DoctorProfil } from './components/pages/doctor/profil/profil';
 import { DoctorPatientDossier } from './components/pages/doctor/patient-dossier/patient-dossier';
 import { MesMedecins } from './components/pages/patient/mes-medecins/mes-medecins';
 import { PatientHistorique } from './components/pages/patient/historique/historique';
+import { LaboratorySignup } from './components/pages/auth/laboratory-signup/laboratory-signup';
+import { LaboratoryLogin } from './components/pages/auth/laboratory-login/laboratory-login';
+import { Laboratory, LaboratoryDashboard } from './components/pages/laboratory/laboratory';
+import { LaboratoireBooking } from './components/pages/patient/laboratoire-booking/laboratoire-booking';
 
 export const routes: Routes = [
   {
@@ -48,9 +52,11 @@ export const routes: Routes = [
   { path: 'connexion', component: RoleChoice },
   { path: 'connexion/patient', component: PatientLogin },
   { path: 'connexion/medecin', component: DoctorLogin },
+  { path: 'connexion/laboratoire', component: LaboratoryLogin },
   { path: 'connexion/admin', component: AdminLogin },
   { path: 'inscription-patient', component: PatientSignup },
   { path: 'inscription-medecin', component: DoctorSignup },
+  { path: 'inscription-laboratoire', component: LaboratorySignup },
   {
     path: 'medecin',
     component: Doctor,
@@ -87,6 +93,7 @@ export const routes: Routes = [
         path: 'consultations',
         component: MesMedecins
       },
+      { path: 'analyses/nouveau', component: LaboratoireBooking },
       {
         path: 'historique/:medecinId',
         component: PatientHistorique
@@ -102,6 +109,15 @@ export const routes: Routes = [
         data: { page: 'profil' }
       }
     ]
+  },
+  {
+    path: 'laboratoire',
+    component: Laboratory,
+    canActivate: [roleGuard('laboratoire', '/connexion/laboratoire')],
+    children: [
+      { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
+      { path: 'dashboard', component: LaboratoryDashboard },
+    ],
   },
   { path: '**', redirectTo: '' },
 ];
