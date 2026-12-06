@@ -1,8 +1,7 @@
 ﻿<app-auth-layout
-  kicker="Espace professionnel"
-  title="Votre pratique, en toute clartÃ©."
-  subtitle="Connectez-vous pour accÃ©der Ã  votre planning et Ã  vos patients."
->
+  kicker="Espace laboratoire"
+  title="Votre laboratoire, en toute clarté."
+  subtitle="Accédez à vos demandes d’analyses et à vos disponibilités.">
   <h2>Connexion</h2>
 
   @if (errorMessage()) {
@@ -10,30 +9,22 @@
   }
   <form class="auth-form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
     <label class="field">
-      <span>Adresse email</span>
+      <span>Adresse e-mail professionnelle</span>
       <input type="email" formControlName="email" autocomplete="username" placeholder="nom@exemple.tn" />
       @if (form.controls.email.touched && form.controls.email.invalid) {
-        <span class="field-error">Saisissez une adresse email valide.</span>
+        <span class="field-error">Saisissez une adresse e-mail valide.</span>
       }
     </label>
 
     <div class="field">
       <label for="laboratory-password">Mot de passe</label>
       <span class="password-input">
-        <input
-          id="laboratory-password"
-          [type]="passwordVisible() ? 'text' : 'password'"
-          formControlName="password"
-          autocomplete="current-password"
-        />
-        <button
-          class="password-toggle"
-          type="button"
+        <input id="laboratory-password" [type]="passwordVisible() ? 'text' : 'password'"
+          formControlName="password" autocomplete="current-password" />
+        <button class="password-toggle" type="button"
           [attr.aria-label]="passwordVisible() ? 'Masquer le mot de passe' : 'Afficher le mot de passe'"
-          [attr.aria-pressed]="passwordVisible()"
-          aria-controls="laboratory-password"
-          (click)="togglePasswordVisibility()"
-        >
+          [attr.aria-pressed]="passwordVisible()" aria-controls="laboratory-password"
+          (click)="togglePasswordVisibility()">
           <span aria-hidden="true">{{ passwordVisible() ? 'Masquer' : 'Afficher' }}</span>
         </button>
       </span>
@@ -43,10 +34,9 @@
     </div>
 
     <button type="submit" class="btn btn-primary" [disabled]="submitting()">
-      {{ submitting() ? 'Connexion en coursâ€¦' : 'Se connecter' }}
+      {{ submitting() ? 'Connexion en cours…' : 'Se connecter' }}
     </button>
   </form>
-
-  <p class="auth-note">Pas encore de compte professionnel ? <a routerLink="/inscription-laboratoire">Demander un accÃ¨s</a></p>
-  <p class="auth-note"><a routerLink="/connexion">Changer de profil</a></p>
+  <p class="auth-note">Pas encore de compte laboratoire ? <a routerLink="/inscription-laboratoire">Demander un accès</a></p>
+  <p class="auth-note"><a routerLink="/connexion">Changer d’espace</a></p>
 </app-auth-layout>

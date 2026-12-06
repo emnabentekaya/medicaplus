@@ -1,17 +1,24 @@
 ﻿<section class="laboratory-requests" aria-live="polite">
   <header class="laboratory-requests-heading">
-    <div><h1>Demandes d’analyses du jour</h1><p>Rendez-vous du {{ todayLabel }}, triés par heure.</p></div>
+    <div><h1>Rendez-vous à venir</h1><p>Réservations du jour et des prochains jours, triées par date et heure.</p></div>
     <button type="button" class="laboratory-refresh" (click)="load()" [disabled]="loading()">Actualiser</button>
   </header>
-  @if (loading()) { <p class="laboratory-state" role="status">Chargement des demandes…</p> }
-  @else if (error()) { <p class="laboratory-state laboratory-state-error" role="alert">Impossible de charger les demandes. <button type="button" class="laboratory-refresh" (click)="load()">Réessayer</button></p> }
-  @else if (!requests().length) { <p class="laboratory-state">Aucun rendez-vous d’analyse prévu aujourd’hui.</p> }
+
+  <div class="laboratory-summary" aria-label="Résumé des rendez-vous">
+    <article><span>Aujourd’hui</span><strong>{{ todayCount() }}</strong><small>réservation{{ todayCount() === 1 ? '' : 's' }}</small></article>
+    <article><span>À venir</span><strong>{{ upcomingCount() }}</strong><small>à réaliser</small></article>
+    <article><span>Résultats disponibles</span><strong>{{ resultsCount() }}</strong><small>publication effectuée</small></article>
+  </div>
+
+  @if (loading()) { <p class="laboratory-state" role="status">Chargement des rendez-vous…</p> }
+  @else if (error()) { <p class="laboratory-state laboratory-state-error" role="alert">Impossible de charger les rendez-vous. <button type="button" class="laboratory-refresh" (click)="load()">Réessayer</button></p> }
+  @else if (!requests().length) { <p class="laboratory-state">Aucun rendez-vous d’analyse à venir.</p> }
   @else {
     <div class="laboratory-request-list">
       @for (request of requests(); track request.id) {
         <article class="laboratory-request">
           <div>
-            <span class="laboratory-request-time">{{ request.heure_debut.slice(0, 5) }} – {{ request.heure_fin.slice(0, 5) }}</span>
+            <span class="laboratory-request-time">{{ formatDate(request.date_rdv) }} · {{ request.heure_debut.slice(0, 5) }} – {{ request.heure_fin.slice(0, 5) }}</span>
             <h2>{{ request.firstName }} {{ request.lastName }}</h2>
             <p>Analyse : <strong>{{ request.type_analyse }}</strong></p>
           </div>

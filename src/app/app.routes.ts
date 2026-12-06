@@ -30,6 +30,7 @@ import { Laboratory, LaboratoryDashboard } from './components/pages/laboratory/l
 import { LaboratoireBooking } from './components/pages/patient/laboratoire-booking/laboratoire-booking';
 import { LaboratoryDisponibilites } from './components/pages/laboratory/laboratory-availability';
 import { Laboratoires } from './components/pages/laboratoires/laboratoires';
+import { LaboratoryProfil } from './components/pages/laboratory/profil/profil';
 
 export const routes: Routes = [
   {
@@ -121,6 +122,7 @@ export const routes: Routes = [
       { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
       { path: 'dashboard', component: LaboratoryDashboard },
       { path: 'disponibilites', component: LaboratoryDisponibilites },
+      { path: 'profil', component: LaboratoryProfil },
     ],
   },
   { path: '**', redirectTo: '' },

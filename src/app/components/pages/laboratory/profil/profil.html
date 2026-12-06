@@ -1,0 +1,17 @@
+﻿<section class="laboratory-profile">
+  <header><p>Mon espace</p><h1>Profil du laboratoire</h1><span>Modifiez le nom public et les analyses proposées aux patients.</span></header>
+  @if (loading()) { <p role="status">Chargement du profil…</p> }
+  @else {
+    <form [formGroup]="form" (ngSubmit)="save()" novalidate>
+      @if (error()) { <p class="profile-error" role="alert">{{ error() }}</p> }
+      @if (success()) { <p class="profile-success" role="status">{{ success() }}</p> }
+      <label>Nom du laboratoire
+        <input type="text" formControlName="nom" autocomplete="organization" maxlength="120">
+      </label>
+      <label>Analyses proposées <span class="hint">Une analyse par ligne</span>
+        <textarea formControlName="analyses" rows="6" maxlength="1000"></textarea>
+      </label>
+      <button type="submit" [disabled]="saving()">{{ saving() ? 'Enregistrement…' : 'Enregistrer les modifications' }}</button>
+    </form>
+  }
+</section>

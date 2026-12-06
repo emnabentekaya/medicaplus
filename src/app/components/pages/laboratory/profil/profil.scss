@@ -1,0 +1,14 @@
+﻿@use '../../../../variables' as colors;
+
+.laboratory-profile { max-width: 48rem; margin: 0 auto; padding: clamp(1rem, 3vw, 2rem); border: 1px solid colors.$border; border-radius: var(--radius-md); background: colors.$white; box-shadow: var(--shadow-card); }
+.laboratory-profile header { margin-bottom: 1.5rem; }
+.laboratory-profile header p { margin: 0 0 .35rem; color: colors.$brand-green; font-size: .75rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.laboratory-profile h1 { margin: 0; color: colors.$extra-dark-blue; font: 700 clamp(1.5rem, 3vw, 2rem) var(--font-display); }
+.laboratory-profile header span, .laboratory-profile .hint { display: block; margin-top: .4rem; color: colors.$ink-soft; font-size: .88rem; }
+.laboratory-profile form { display: grid; gap: 1rem; }
+.laboratory-profile label { display: grid; gap: .45rem; color: colors.$extra-dark-blue; font-size: .88rem; font-weight: 700; }
+.laboratory-profile input, .laboratory-profile textarea { width: 100%; border: 1px solid colors.$border; border-radius: var(--radius-sm); background: white; padding: .75rem; color: colors.$extra-dark-blue; font: inherit; }
+.laboratory-profile button { justify-self: start; min-height: 42px; border: 0; border-radius: 999px; background: colors.$brand-green; color: white; padding: .65rem 1rem; font: inherit; font-weight: 700; cursor: pointer; }
+.laboratory-profile button:disabled { opacity: .6; cursor: wait; }
+.laboratory-profile .profile-error { color: colors.$red; }
+.laboratory-profile .profile-success { color: colors.$brand-green; }

@@ -14,6 +14,12 @@ export interface LaboratoirePublic {
   analyses_proposees: string[];
 }
 
+export interface ProfilLaboratoire {
+  id: string;
+  nom: string;
+  analyses_proposees: string[];
+}
+
 export type StatutDemandeAnalyse = 'a_venir' | 'realisee' | 'resultats_disponibles' | 'annule';
 
 export interface DemandeAnalyse {
@@ -40,6 +46,21 @@ export class LaboratoireService {
       .order('nom');
     if (error) throw error;
     return (data ?? []) as LaboratoirePublic[];
+  }
+
+  async getMonProfil(): Promise<ProfilLaboratoire> {
+    const laboratoireId = await this.getCurrentLaboratoryId();
+    const { data, error } = await this.supabase.client.from('laboratoires')
+      .select('id, nom, analyses_proposees').eq('id', laboratoireId).single();
+    if (error) throw error;
+    return data as ProfilLaboratoire;
+  }
+
+  async updateMonProfil(nom: string, analysesProposees: string[]): Promise<void> {
+    const laboratoireId = await this.getCurrentLaboratoryId();
+    const { error } = await this.supabase.client.from('laboratoires')
+      .update({ nom, analyses_proposees: analysesProposees }).eq('id', laboratoireId);
+    if (error) throw error;
   }
 
   async getMesHoraires(): Promise<HoraireLaboratoire[]> {
@@ -111,12 +132,12 @@ export class LaboratoireService {
     if (error) throw error;
   }
 
-  async getDemandesDuJour(date: string): Promise<DemandeAnalyse[]> {
+  async getDemandesAVenir(date: string): Promise<DemandeAnalyse[]> {
     const laboratoireId = await this.getCurrentLaboratoryId();
     const { data, error } = await this.supabase.client.from('demandes_laboratoire')
       .select('id, laboratoire_id, patient_id, firstName, lastName, type_analyse, date_rdv, heure_debut, heure_fin, statut')
-      .eq('laboratoire_id', laboratoireId).eq('date_rdv', date)
-      .neq('statut', 'annule').order('heure_debut');
+      .eq('laboratoire_id', laboratoireId).gte('date_rdv', date)
+      .neq('statut', 'annule').order('date_rdv').order('heure_debut');
     if (error) throw error;
     return (data ?? []) as DemandeAnalyse[];
   }

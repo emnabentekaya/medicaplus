@@ -1,4 +1,4 @@
-﻿import { Component, inject, signal } from '@angular/core';
+﻿import { Component, computed, inject, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { LaboratorySidebar } from '../../laboratory-sidebar/laboratory-sidebar';
 import { DemandeAnalyse, LaboratoireService } from '../../../services/laboratoire.service';
@@ -28,16 +28,16 @@ export class LaboratoryDashboard {
   protected readonly updatingId = signal<string | null>(null);
   protected readonly actionErrorId = signal<string | null>(null);
   protected readonly today = this.localDateKey(new Date());
-  protected readonly todayLabel = new Intl.DateTimeFormat('fr-FR', {
-    weekday: 'long', day: 'numeric', month: 'long',
-  }).format(new Date());
+  protected readonly todayCount = computed(() => this.requests().filter((request) => request.date_rdv === this.today).length);
+  protected readonly upcomingCount = computed(() => this.requests().filter((request) => request.statut === 'a_venir').length);
+  protected readonly resultsCount = computed(() => this.requests().filter((request) => request.statut === 'resultats_disponibles').length);
 
   constructor() { void this.load(); }
 
   async load(): Promise<void> {
     this.loading.set(true);
     this.error.set(false);
-    try { this.requests.set(await this.laboratoireService.getDemandesDuJour(this.today)); }
+    try { this.requests.set(await this.laboratoireService.getDemandesAVenir(this.today)); }
     catch (error) {
       console.error('Échec du chargement des demandes laboratoire', error);
       this.error.set(true);
@@ -60,6 +60,11 @@ export class LaboratoryDashboard {
 
   protected statusLabel(status: DemandeAnalyse['statut']): string {
     return ({ a_venir: 'À venir', realisee: 'Réalisée', resultats_disponibles: 'Résultats disponibles', annule: 'Annulée' })[status];
+  }
+
+  protected formatDate(date: string): string {
+    return new Intl.DateTimeFormat('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })
+      .format(new Date(`${date}T12:00:00`));
   }
 
   private localDateKey(date: Date): string {
