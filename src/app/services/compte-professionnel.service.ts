@@ -14,7 +14,9 @@ interface ProfileRow {
   email: string;
   phoneNumber: string;
   created_at: string;
+  role: 'medecin' | 'laboratoire';
   doctors: { specialty: string; professionalId: string } | null;
+  laboratoires: { nom: string; analyses_proposees: string[] } | null;
 }
 
 @Injectable({ providedIn: 'root' })
@@ -58,9 +60,9 @@ export class CompteProfessionnelService {
   ): Promise<CompteProfessionnel[]> {
     const { data, error } = await this.supabase.client
       .from('profiles')
-      .select('id, firstName, lastName, email, phoneNumber, created_at, doctors(specialty, professionalId)')
-      .eq('role', 'medecin')
+      .select('id, firstName, lastName, email, phoneNumber, created_at, role, doctors(specialty, professionalId), laboratoires(nom, analyses_proposees)')
       .eq('status', statut)
+      .in('role', ['medecin', 'laboratoire'])
       .order('created_at', { ascending })
       .returns<ProfileRow[]>();
 
@@ -70,11 +72,15 @@ export class CompteProfessionnelService {
 
     return data.map((row) => ({
       id: row.id,
-      type: 'medecin' as const,
-      nom: `Dr ${titleCase.transform(row.firstName)} ${upperCase.transform(row.lastName)}`,
+      type: row.role as 'medecin' | 'laboratoire',
+      nom: row.role === 'laboratoire'
+        ? row.laboratoires?.nom ?? `Laboratoire ${titleCase.transform(row.lastName)}`
+        : `Dr ${titleCase.transform(row.firstName)} ${upperCase.transform(row.lastName)}`,
       email: row.email,
       telephone: row.phoneNumber,
-      specialiteOuAnalyses: row.doctors?.specialty ?? '',
+      specialiteOuAnalyses: row.role === 'laboratoire'
+        ? (row.laboratoires?.analyses_proposees ?? []).join(', ')
+        : row.doctors?.specialty ?? '',
       dateDemande: row.created_at.slice(0, 10),
       statut,
     }));

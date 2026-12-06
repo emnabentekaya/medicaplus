@@ -16,7 +16,7 @@
           </a>
         </div>
         <ul class="hero-highlights" aria-label="Les services MédicaPlus">
-          <li>Annuaire de médecins</li>
+          <li>Annuaire de médecins et laboratoires</li>
           <li>Disponibilités consultables</li>
           <li>Suivi des rendez-vous</li>
         </ul>
@@ -86,6 +86,7 @@
       <div class="directory-cta">
         <p>Vous savez déjà ce dont vous avez besoin ?</p>
         <a routerLink="/nos-medecins">Parcourir l’annuaire <span aria-hidden="true">→</span></a>
+        <a routerLink="/nos-laboratoires">Découvrir les laboratoires <span aria-hidden="true">→</span></a>
       </div>
     </div>
   </section>
@@ -113,7 +114,7 @@
     <div class="container">
       <header class="section-heading">
         <p class="eyebrow">Un espace selon votre rôle</p>
-        <h2 id="spaces-title">MédicaPlus accompagne patients et médecins</h2>
+        <h2 id="spaces-title">Un espace adapté à chaque professionnel et patient</h2>
       </header>
 
       <div class="spaces-grid">
@@ -129,6 +130,12 @@
           <p>Configurez votre planning et consultez les informations liées à vos patients.</p>
           <a routerLink="/connexion/medecin">Accéder à l’espace médecin <span aria-hidden="true">→</span></a>
         </article>
+        <article class="space-card">
+          <span class="space-label">Pour les laboratoires</span>
+          <h3>Organisez les demandes d’analyses</h3>
+          <p>Gérez vos disponibilités et suivez les rendez-vous d’analyse de la journée.</p>
+          <a routerLink="/connexion/laboratoire">Accéder à l’espace laboratoire <span aria-hidden="true">→</span></a>
+        </article>
       </div>
     </div>
   </section>
@@ -141,6 +148,10 @@
       </header>
 
       <div class="faq-list">
+        <details>
+          <summary>Comment réserver une analyse ?</summary>
+          <p>Consultez l’annuaire des laboratoires, puis connectez-vous à votre espace patient pour choisir une analyse et un créneau disponible.</p>
+        </details>
         <details>
           <summary>Comment prendre rendez-vous ?</summary>
           <p>Choisissez un médecin et un créneau disponible dans l’annuaire. Connectez-vous à votre espace patient pour confirmer la réservation.</p>

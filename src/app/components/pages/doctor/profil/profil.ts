@@ -1,8 +1,9 @@
-import { TitleCasePipe, UpperCasePipe } from '@angular/common';
+﻿import { TitleCasePipe, UpperCasePipe } from '@angular/common';
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { MedecinService } from '../../../../services/medecin.service';
 import { FormsModule } from '@angular/forms';
 import { DOCTOR_PROFILE_AVATARS } from '../../../../models/profile-avatar.model';
+import { ProfileAvatarPicker } from '../../../profile-avatar-picker/profile-avatar-picker';
 
 interface MonProfilMedecin {
   firstName: string | null;
@@ -15,7 +16,7 @@ interface MonProfilMedecin {
 
 @Component({
   selector: 'app-doctor-profil',
-  imports: [TitleCasePipe, UpperCasePipe, FormsModule],
+  imports: [TitleCasePipe, UpperCasePipe, FormsModule, ProfileAvatarPicker],
   templateUrl: './profil.html',
   styleUrl: './profil.scss',
 })
@@ -29,7 +30,6 @@ export class DoctorProfil implements OnInit {
   protected readonly isEditing = signal(false);
   protected readonly isSaving = signal(false);
   protected readonly isSavingAvatar = signal(false);
-  protected readonly showAvatarGallery = signal(false);
   protected readonly editEmail = signal('');
   protected readonly editPhoneNumber = signal('');
   protected readonly profileMessage = signal('');
@@ -48,7 +48,7 @@ export class DoctorProfil implements OnInit {
       this.editEmail.set(data.email ?? '');
       this.editPhoneNumber.set(data.phoneNumber ?? '');
     } catch (error) {
-      console.error('Erreur lors du chargement du profil médecin', error);
+      console.error('Erreur lors du chargement du profil mÃ©decin', error);
       this.profil.set(null);
       this.loadError.set(true);
     } finally {
@@ -82,7 +82,7 @@ export class DoctorProfil implements OnInit {
       return;
     }
     if (!phoneNumber) {
-      this.profileError.set('Veuillez saisir votre numéro de téléphone.');
+      this.profileError.set('Veuillez saisir votre numÃ©ro de tÃ©lÃ©phone.');
       return;
     }
 
@@ -96,11 +96,11 @@ export class DoctorProfil implements OnInit {
       this.isEditing.set(false);
       await this.chargerProfil();
       this.profileMessage.set(emailChanged
-        ? 'Téléphone enregistré. Supabase peut vous demander de confirmer le changement d’adresse email.'
-        : 'Vos informations ont été enregistrées.');
+        ? 'TÃ©lÃ©phone enregistrÃ©. Supabase peut vous demander de confirmer le changement dâ€™adresse email.'
+        : 'Vos informations ont Ã©tÃ© enregistrÃ©es.');
     } catch (error) {
-      console.error('Erreur lors de la modification du profil médecin', error);
-      this.profileError.set('La modification du profil a échoué. Vérifiez les informations et réessayez.');
+      console.error('Erreur lors de la modification du profil mÃ©decin', error);
+      this.profileError.set('La modification du profil a Ã©chouÃ©. VÃ©rifiez les informations et rÃ©essayez.');
     } finally {
       this.isSaving.set(false);
     }
@@ -113,11 +113,10 @@ export class DoctorProfil implements OnInit {
     try {
       await this.medecinService.selectAvatar(avatarUrl);
       this.profil.update((profile) => profile ? { ...profile, image_url: avatarUrl } : profile);
-      this.showAvatarGallery.set(false);
-      this.profileMessage.set('Votre avatar a été enregistré.');
+      this.profileMessage.set('Votre avatar a Ã©tÃ© enregistrÃ©.');
     } catch (error) {
-      console.error('Erreur lors de la sélection de l’avatar médecin', error);
-      this.profileError.set('La sélection de l’avatar a échoué. Réessayez.');
+      console.error('Erreur lors de la sÃ©lection de lâ€™avatar mÃ©decin', error);
+      this.profileError.set('La sÃ©lection de lâ€™avatar a Ã©chouÃ©. RÃ©essayez.');
     } finally {
       this.isSavingAvatar.set(false);
     }

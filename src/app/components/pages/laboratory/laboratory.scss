@@ -1,0 +1,9 @@
+﻿@use '../../workspace-responsive' as responsive;
+@use '../../../variables' as colors;
+
+@include responsive.shell;
+@include responsive.sidebar-drawer;
+
+.laboratory-layout { min-height: 100vh; }
+.laboratory-main { min-width: 0; }
+.laboratory-avatar { background: rgba(22, 131, 79, 0.1); color: colors.$brand-green; font-weight: 800; }

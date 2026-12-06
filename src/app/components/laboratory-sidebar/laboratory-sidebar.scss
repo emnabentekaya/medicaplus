@@ -1,0 +1,8 @@
+﻿@use '../workspace-sidebar' as workspace;
+@use '../workspace-responsive' as workspaceResponsive;
+
+:host { display: flex; }
+@include workspace.base;
+@include workspaceResponsive.sidebar-drawer;
+
+.laboratory-sidebar-label { margin-top: 2.25rem; }

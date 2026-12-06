@@ -22,7 +22,9 @@
       <div class="services">
         <a routerLink="/" routerLinkActive="is-active" [routerLinkActiveOptions]="{ exact: true }"
             (click)="closeMenu()">Accueil</a>
-        <a routerLink="/nos-medecins" routerLinkActive="is-active" (click)="closeMenu()">Nos médecins</a></div>
+        <a routerLink="/nos-medecins" routerLinkActive="is-active" (click)="closeMenu()">Nos médecins</a>
+        <a routerLink="/nos-laboratoires" routerLinkActive="is-active" (click)="closeMenu()">Nos laboratoires</a>
+      </div>
       <div class="navbar-spaces">
         <a routerLink="/connexion/patient" class="navbar-space-link" (click)="closeMenu()">
           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
@@ -37,6 +39,12 @@
             <path d="M12 11v5m-2.5-2.5h5" />
           </svg>
           <span>Espace médecin</span>
+        </a>
+        <a routerLink="/connexion/laboratoire" class="navbar-space-link" (click)="closeMenu()">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+            <path d="M9 3h6M10 3v6l-5 8a3 3 0 0 0 2.6 4.5h8.8A3 3 0 0 0 19 17l-5-8V3M8 15h8" />
+          </svg>
+          <span>Espace laboratoire</span>
         </a>
       </div>
       <a routerLink="/connexion" class="btn btn-primary navbar-login" (click)="closeMenu()">

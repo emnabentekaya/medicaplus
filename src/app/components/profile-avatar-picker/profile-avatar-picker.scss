@@ -1,0 +1,12 @@
+﻿@use '../../variables' as colors;
+
+:host { display: block; }
+.profile-photo-controls { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .8rem; padding: 1rem clamp(1.1rem, 3vw, 1.5rem); border-top: 1px solid colors.$border; }
+.profile-photo-controls p { margin: .25rem 0 0; color: colors.$ink-soft; font-size: .86rem; }
+.profile-action { min-height: 42px; padding: .6rem 1rem; border: 1px solid colors.$border; border-radius: 999px; background: colors.$white; color: colors.$extra-dark-blue; font: inherit; font-weight: 700; cursor: pointer; }
+.profile-action:focus-visible, .profile-avatar-option:focus-visible { outline: 3px solid colors.$brand-blue; outline-offset: 2px; }
+.profile-action:disabled, .profile-avatar-option:disabled { cursor: wait; opacity: .65; }
+.profile-avatar-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(4.5rem, 1fr)); gap: .75rem; padding: 1rem clamp(1.1rem, 3vw, 1.5rem); border-top: 1px solid colors.$border; }
+.profile-avatar-option { display: grid; width: 4.5rem; height: 4.5rem; place-items: center; overflow: hidden; padding: 0; border: 0; border-radius: 50%; background: colors.$light-green-soft; cursor: pointer; }
+.profile-avatar-option img { width: 100%; height: 100%; object-fit: cover; }
+.profile-avatar-option.selected { outline: 3px solid colors.$brand-green; outline-offset: 2px; }

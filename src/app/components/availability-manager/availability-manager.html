@@ -1,0 +1,65 @@
+﻿<section class="weekly-availability section">
+  <div class="container">
+    <header class="weekly-availability-header">
+      <p class="weekly-availability-eyebrow">Organisation du planning</p>
+      <h1>{{ config().title }}</h1>
+      <p>{{ config().description }}</p>
+    </header>
+
+    <div class="weekly-availability-grid">
+      <div class="weekly-availability-card">
+        <div class="weekly-availability-card-heading">
+          <span class="weekly-availability-card-icon" aria-hidden="true">+</span>
+          <div><h2>Ajouter une plage horaire</h2><p>Choisissez un jour et les heures d’accueil.</p></div>
+        </div>
+        <form [formGroup]="form" (ngSubmit)="onSubmit()" class="weekly-availability-form">
+          <div class="weekly-availability-field">
+            <label for="availability-day">Jour</label>
+            <select id="availability-day" formControlName="jour_semaine">
+              @for (jour of jours; track jour.id) { <option [ngValue]="jour.id">{{ jour.nom }}</option> }
+            </select>
+          </div>
+          <div class="weekly-availability-row">
+            <div class="weekly-availability-field"><label for="availability-start">De</label><input id="availability-start" type="time" formControlName="heure_debut"></div>
+            <div class="weekly-availability-field"><label for="availability-end">À</label><input id="availability-end" type="time" formControlName="heure_fin"></div>
+          </div>
+          <div class="weekly-availability-field">
+            <label for="availability-duration">Durée d’un {{ config().durationLabel }}</label>
+            <div class="weekly-availability-duration"><input id="availability-duration" type="number" formControlName="duree_min" [min]="config().minimumDuration" step="5"><span>minutes</span></div>
+          </div>
+          @if (submitError()) { <p class="weekly-availability-message weekly-availability-error" role="alert">{{ submitError() }}</p> }
+          @if (successMessage()) { <p class="weekly-availability-message weekly-availability-success" role="status">{{ successMessage() }}</p> }
+          <button type="submit" class="weekly-availability-primary" [disabled]="isSaving()">{{ isSaving() ? 'Ajout en cours…' : 'Ajouter cette plage' }}</button>
+        </form>
+      </div>
+
+      <div class="weekly-availability-card">
+        <div class="weekly-availability-card-heading">
+          <span class="weekly-availability-card-icon calendar-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M16 3v4M8 3v4M3 10h18"></path></svg>
+          </span>
+          <div><h2>Ma semaine type</h2><p>{{ horaires().length }} plage{{ horaires().length === 1 ? '' : 's' }} configurée{{ horaires().length === 1 ? '' : 's' }}</p></div>
+        </div>
+        @if (isLoading()) {
+          <p class="weekly-availability-state" role="status">Chargement des disponibilités…</p>
+        } @else if (loadError()) {
+          <div class="weekly-availability-state weekly-availability-error" role="alert"><strong>Les disponibilités n’ont pas pu être chargées.</strong><button type="button" class="weekly-availability-secondary" (click)="chargerHoraires()">Réessayer</button></div>
+        } @else if (!horaires().length) {
+          <div class="weekly-availability-empty"><strong>Votre semaine est encore vide</strong><p>Ajoutez des plages horaires pour permettre aux patients de réserver.</p></div>
+        } @else {
+          <ul class="weekly-availability-list">
+            @for (plage of horaires(); track plage.id) {
+              <li class="weekly-availability-item">
+                <div class="weekly-availability-item-text"><strong>{{ jours[plage.jour_semaine - 1].nom }}</strong><span>{{ plage.heure_debut.slice(0, 5) }} – {{ plage.heure_fin.slice(0, 5) }}</span><small>{{ plage.duree_min }} min par {{ config().durationLabel }}</small></div>
+                @if (deleteConfirmationId() === plage.id) {
+                  <div class="weekly-availability-delete-confirm"><span>Supprimer ?</span><button type="button" [disabled]="deletingId() === plage.id" (click)="confirmerSuppression(plage.id)">{{ deletingId() === plage.id ? '…' : 'Oui' }}</button><button type="button" class="cancel-delete" (click)="annulerSuppression()">Non</button></div>
+                } @else { <button type="button" class="weekly-availability-delete" (click)="demanderSuppression(plage.id)">Supprimer</button> }
+                @if (deleteErrorId() === plage.id) { <span class="weekly-availability-delete-error" role="alert">La suppression a échoué.</span> }
+              </li>
+            }
+          </ul>
+        }
+      </div>
+    </div>
+  </div>
+</section>
