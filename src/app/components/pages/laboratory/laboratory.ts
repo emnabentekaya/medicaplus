@@ -2,10 +2,11 @@
 import { RouterLink, RouterOutlet } from '@angular/router';
 import { LaboratorySidebar } from '../../laboratory-sidebar/laboratory-sidebar';
 import { DemandeAnalyse, LaboratoireService } from '../../../services/laboratoire.service';
+import { NotificationCenter } from '../../notification-center/notification-center';
 
 @Component({
   selector: 'app-laboratory',
-  imports: [RouterOutlet, LaboratorySidebar],
+  imports: [RouterOutlet, LaboratorySidebar, NotificationCenter],
   templateUrl: './laboratory.html',
   styleUrl: './laboratory.scss',
 })

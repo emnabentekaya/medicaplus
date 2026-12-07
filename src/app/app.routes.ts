@@ -35,6 +35,7 @@ import { AnalyseDetail } from './components/analyse-detail/analyse-detail';
 import { LaboratoryAnalyses } from './components/pages/laboratory/analyses/analyses';
 import { DoctorAnalyses } from './components/pages/doctor/analyses/analyses';
 import { PatientAnalyses } from './components/pages/patient/analyses/analyses';
+import { PasswordReset } from './components/pages/auth/password-reset/password-reset';
 
 export const routes: Routes = [
   {
@@ -62,6 +63,7 @@ export const routes: Routes = [
   { path: 'connexion/medecin', component: DoctorLogin },
   { path: 'connexion/laboratoire', component: LaboratoryLogin },
   { path: 'connexion/admin', component: AdminLogin },
+  { path: 'reinitialisation-mot-de-passe', component: PasswordReset },
   { path: 'inscription-patient', component: PatientSignup },
   { path: 'inscription-medecin', component: DoctorSignup },
   { path: 'inscription-laboratoire', component: LaboratorySignup },

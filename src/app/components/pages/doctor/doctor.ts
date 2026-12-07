@@ -2,10 +2,11 @@ import { Component, inject, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { DoctorSidebar } from '../../doctor-sidebar/doctor-sidebar';
 import { MedecinService } from '../../../services/medecin.service';
+import { NotificationCenter } from '../../notification-center/notification-center';
 
 @Component({
   selector: 'app-doctor',
-  imports: [RouterOutlet, DoctorSidebar],
+  imports: [RouterOutlet, DoctorSidebar, NotificationCenter],
   templateUrl: './doctor.html',
   styleUrl: './doctor.scss',
 })
