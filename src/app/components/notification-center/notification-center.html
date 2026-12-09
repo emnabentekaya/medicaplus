@@ -11,7 +11,8 @@
       @else if (!service.items().length) { <p class="notification-state">Vous n’avez aucune notification.</p> }
       @else {
         <ul>@for (item of service.items(); track item.id) {
-          <li [class.unread]="!item.lu"><div class="notification-copy"><h3>{{ item.titre }}</h3><p>{{ item.message }}</p><time>{{ formatDate(item.created_at) }}</time><span>{{ item.lu ? 'Lue' : 'Non lue' }}</span></div>
+          <li [class.unread]="!item.lu"><div class="notification-copy"><h3>{{ item.titre }}</h3><p>{{ item.message }}</p><time>{{ formatDate(item.created_at) }}</time><span>{{ item.lu ? 'Lue' : 'Non lue' }}</span>
+            @if (linkFor(item); as link) { <button type="button" class="notification-link" (click)="openLink(item)">{{ link.label }} <span aria-hidden="true">→</span></button> }</div>
           @if (!item.lu) { <button type="button" class="mark-read" (click)="markRead(item)" [attr.aria-label]="'Marquer comme lue : ' + item.titre">Marquer comme lue</button> }</li>
         }</ul>
       }

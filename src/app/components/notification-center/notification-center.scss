@@ -15,6 +15,10 @@
 .notification-copy h3 { font-size: .9rem; }
 .notification-copy p, .notification-copy time, .notification-copy span { color: #5d706a; font-size: .8rem; }
 .notification-copy time, .notification-copy span { display: inline-block; margin: .2rem .7rem .1rem 0; }
+.notification-link { display: inline-flex; align-items: center; gap: .3rem; margin-top: .45rem; padding: .4rem .8rem; border: 1px solid #176b55; border-radius: 999px; background: #fff; color: #176b55; cursor: pointer; font: inherit; font-size: .78rem; font-weight: 700; }
+.notification-link:hover { background: #176b55; color: #fff; }
+.notification-link:focus-visible { outline: 2px solid #176b55; outline-offset: 2px; }
+.notification-link span { color: inherit; margin: 0; font-size: inherit; }
 .notification-error { color: #a52634; font-size: .85rem; }
 .notification-state { padding: 1.5rem .5rem; color: #5d706a; text-align: center; }
 @media (max-width: 600px) { .notification-panel { position: fixed; top: 5rem; right: .75rem; width: calc(100vw - 1.5rem); } }

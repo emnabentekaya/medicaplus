@@ -1,3 +1,5 @@
 ﻿@use '../../../_profile-card' as sharedProfile;
 
 @include sharedProfile.styles;
+
+.profile-analyses-field { display: grid; gap: 0.4rem; }

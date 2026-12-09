@@ -4,10 +4,11 @@ import { FormsModule } from '@angular/forms';
 import { DOCTOR_PROFILE_AVATARS } from '../../../../models/profile-avatar.model';
 import { LaboratoireService, ProfilLaboratoire } from '../../../../services/laboratoire.service';
 import { ProfileAvatarPicker } from '../../../profile-avatar-picker/profile-avatar-picker';
+import { AnalysesInput } from '../../../analyses-input/analyses-input';
 
 @Component({
   selector: 'app-laboratory-profile',
-  imports: [TitleCasePipe, UpperCasePipe, FormsModule, ProfileAvatarPicker],
+  imports: [TitleCasePipe, UpperCasePipe, FormsModule, ProfileAvatarPicker, AnalysesInput],
   templateUrl: './profil.html',
   styleUrl: './profil.scss',
 })
@@ -25,7 +26,7 @@ export class LaboratoryProfil implements OnInit {
   protected readonly editEmail = signal('');
   protected readonly editPhoneNumber = signal('');
   protected readonly editLabName = signal('');
-  protected readonly editAnalyses = signal('');
+  protected readonly editAnalyses = signal<string[]>([]);
   protected readonly message = signal('');
   protected readonly error = signal('');
 
@@ -68,7 +69,7 @@ export class LaboratoryProfil implements OnInit {
     const email = this.editEmail().trim();
     const phoneNumber = this.editPhoneNumber().trim();
     const nom = this.editLabName().trim();
-    const analyses = [...new Set(this.editAnalyses().split(/[\n,;]/).map((item) => item.trim()).filter(Boolean))];
+    const analyses = [...new Set(this.editAnalyses().map((item) => item.trim()).filter(Boolean))];
 
     if (!firstName || !lastName || !phoneNumber || nom.length < 2 || analyses.length === 0) {
       this.error.set('Complétez les informations et indiquez au moins une analyse.');
@@ -117,6 +118,6 @@ export class LaboratoryProfil implements OnInit {
     this.editEmail.set(profile.email ?? '');
     this.editPhoneNumber.set(profile.phoneNumber ?? '');
     this.editLabName.set(profile.nom);
-    this.editAnalyses.set(profile.analyses_proposees.join('\n'));
+    this.editAnalyses.set([...profile.analyses_proposees]);
   }
 }

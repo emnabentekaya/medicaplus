@@ -1,0 +1,26 @@
+<div class="analyses-input">
+  <div class="analyses-input-row">
+    <input [id]="inputId()" type="text" [placeholder]="placeholder()" [maxLength]="maxLength"
+      [value]="draft()" [disabled]="disabled()" autocomplete="off"
+      (input)="draft.set($any($event.target).value)" (keydown)="onKeydown($event)" (blur)="blur()" />
+    <button type="button" class="analyses-add" [disabled]="disabled() || !draft().trim()" (click)="add()"
+      aria-label="Ajouter l’analyse">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+    </button>
+  </div>
+
+  @if (message()) { <p class="analyses-message" role="status">{{ message() }}</p> }
+
+  @if (items().length) {
+    <ul class="analyses-list" aria-label="Analyses ajoutées">
+      @for (item of items(); track item; let i = $index) {
+        <li>
+          <span>{{ item }}</span>
+          <button type="button" [disabled]="disabled()" (click)="remove(i)" [attr.aria-label]="'Retirer ' + item">×</button>
+        </li>
+      }
+    </ul>
+  } @else {
+    <p class="analyses-hint">Saisissez une analyse puis cliquez sur + (ou Entrée) pour l’ajouter.</p>
+  }
+</div>

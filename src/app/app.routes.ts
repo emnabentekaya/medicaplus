@@ -51,6 +51,7 @@ export const routes: Routes = [
     path: 'admin',
     component: Admin,
     canActivate: [roleGuard('admin', '/connexion/admin')],
+    canActivateChild: [roleGuard('admin', '/connexion/admin')],
     children: [
       { path: '', redirectTo: 'comptes-a-valider', pathMatch: 'full' },
       { path: 'comptes-a-valider', component: ComptesAValider },
@@ -71,6 +72,7 @@ export const routes: Routes = [
     path: 'medecin',
     component: Doctor,
     canActivate: [roleGuard('medecin', '/connexion/medecin')],
+    canActivateChild: [roleGuard('medecin', '/connexion/medecin')],
     children: [
       { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
       { path: 'dashboard', component: DoctorDashboard },
@@ -86,6 +88,7 @@ export const routes: Routes = [
     path: 'patient',
     component: Patient,
     canActivate: [roleGuard('patient', '/connexion/patient')],
+    canActivateChild: [roleGuard('patient', '/connexion/patient')],
     children: [
       {
         path: '',
@@ -128,6 +131,7 @@ export const routes: Routes = [
     path: 'laboratoire',
     component: Laboratory,
     canActivate: [roleGuard('laboratoire', '/connexion/laboratoire')],
+    canActivateChild: [roleGuard('laboratoire', '/connexion/laboratoire')],
     children: [
       { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
       { path: 'dashboard', component: LaboratoryDashboard },
