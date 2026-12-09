@@ -295,28 +295,24 @@ export class RendezVousService {
         .from('horaires_medecin')
         .select('jour_semaine, heure_debut, heure_fin, duree_consultation_min')
         .eq('medecin_id', medecinId),
-      this.supabase.client
-        .from('rendez_vous')
-        .select('date_rdv, heure_debut, statut')
-        .eq('medecin_id', medecinId)
-        .gte('date_rdv', dateReference)
-        .lt('date_rdv', this.toDateKey(dateFin))
+      this.getCreneauxOccupes(medecinId, dateReference, this.toDateKey(dateFin)),
     ]);
 
     if (horairesResult.error) throw horairesResult.error;
-    if (rdvResult.error) throw rdvResult.error;
 
     const horaires = horairesResult.data ?? [];
-    const reservationsParDate = new Map<string, Set<string>>();
-    (rdvResult.data ?? [])
-      .filter((rdv: any) => this.isConfirmedStatus(rdv.statut))
-      .forEach((rdv: any) => {
-        const dateKey = String(rdv.date_rdv);
-        if (!reservationsParDate.has(dateKey)) {
-          reservationsParDate.set(dateKey, new Set<string>());
-        }
-        reservationsParDate.get(dateKey)!.add(String(rdv.heure_debut).slice(0, 5));
-      });
+    const minutes = (time: string): number => {
+      const [h, m] = time.split(':').map(Number);
+      return h * 60 + m;
+    };
+    // Taken ranges per day, in minutes, so overlaps are caught even when the
+    // doctor's consultation duration changed after the booking.
+    const reservationsParDate = new Map<string, { debut: number; fin: number }[]>();
+    for (const rdv of rdvResult) {
+      const dateKey = String(rdv.date_rdv);
+      if (!reservationsParDate.has(dateKey)) reservationsParDate.set(dateKey, []);
+      reservationsParDate.get(dateKey)!.push({ debut: minutes(rdv.heure_debut), fin: minutes(rdv.heure_fin) });
+    }
 
     for (let i = 0; i < jours; i++) {
       const currentDate = new Date(dateBase);
@@ -335,13 +331,15 @@ export class RendezVousService {
           let heureActuelle = new Date(`1970-01-01T${horaire.heure_debut}`);
           const heureFin = new Date(`1970-01-01T${horaire.heure_fin}`);
           const duree = Number(horaire.duree_consultation_min);
-          const heuresPrises = reservationsParDate.get(dateKey) ?? new Set<string>();
+          const plagesPrises = reservationsParDate.get(dateKey) ?? [];
 
           while (heureActuelle < heureFin) {
             const debutStr = this.toTimeString(heureActuelle);
             const finCreneau = new Date(heureActuelle.getTime() + duree * 60000);
             const finStr = this.toTimeString(finCreneau);
-            const estPris = heuresPrises.has(debutStr);
+            const debutMin = minutes(debutStr);
+            const finMin = debutMin + duree;
+            const estPris = plagesPrises.some((plage) => plage.debut < finMin && plage.fin > debutMin);
             const slotEstPasse = isToday && finCreneau <= now;
             const slotEnCours = isToday && heureActuelle <= now && finCreneau > now;
 
@@ -368,6 +366,29 @@ export class RendezVousService {
     }
 
     return result;
+  }
+
+  /**
+   * Taken (non-cancelled) time ranges of a doctor. Uses a SECURITY DEFINER RPC
+   * because RLS hides other patients' appointments; falls back to a direct
+   * query if the function has not been created yet.
+   */
+  private async getCreneauxOccupes(medecinId: string, debut: string, fin: string)
+    : Promise<{ date_rdv: string; heure_debut: string; heure_fin: string }[]> {
+    const rpc = await this.supabase.client.rpc('creneaux_occupes_medecin', {
+      p_medecin_id: medecinId, p_date_debut: debut, p_date_fin: fin,
+    });
+    if (!rpc.error) return rpc.data ?? [];
+    if (rpc.error.code !== 'PGRST202') throw rpc.error;
+
+    const { data, error } = await this.supabase.client
+      .from('rendez_vous')
+      .select('date_rdv, heure_debut, heure_fin, statut')
+      .eq('medecin_id', medecinId)
+      .gte('date_rdv', debut)
+      .lt('date_rdv', fin);
+    if (error) throw error;
+    return (data ?? []).filter((rdv: any) => !this.isCancelledStatus(rdv.statut));
   }
 
   async getCreneauxDisponibles(medecinId: string, dateRecherche: string): Promise<Creneau[]> {

@@ -1,7 +1,8 @@
 
 import { Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { MESSAGE_COMPTE_DESACTIVE } from '../../../../utils/compte';
 import { AuthLayout } from '../../../auth-layout/auth-layout';
 import { SupabaseService } from '../../../../services/supabase.service';
 import { Profile } from '../../../../models/profile.model';
@@ -19,7 +20,9 @@ export class PatientLogin {
 
   protected readonly submitted = signal(false);
   protected readonly submitting = signal(false);
-  protected readonly errorMessage = signal('');
+  protected readonly errorMessage = signal(
+    inject(ActivatedRoute).snapshot.queryParamMap.get('compte') === 'desactive' ? MESSAGE_COMPTE_DESACTIVE : '',
+  );
   protected readonly passwordVisible = signal(false);
 
   protected readonly form = this.fb.nonNullable.group({
@@ -64,6 +67,12 @@ export class PatientLogin {
           .select('role, status')
           .eq('id', data.user.id)
           .single<Pick<Profile, 'role' | 'status'>>();
+
+      if (profile?.role === 'patient' && profile.status === 'desactive') {
+        await this.supabase.client.auth.signOut();
+        this.errorMessage.set(MESSAGE_COMPTE_DESACTIVE);
+        return;
+      }
 
       if (
         profileError ||

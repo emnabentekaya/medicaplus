@@ -3,20 +3,26 @@
     <header class="admin-page-header">
       <div>
         <span class="admin-page-eyebrow">Gestion des comptes</span>
-        <h1>Utilisateurs actifs</h1>
-        <p>Consultez les coordonnées et le statut des patients et professionnels actifs.</p>
+        <h1>Utilisateurs</h1>
+        <p>Consultez les patients et professionnels, et désactivez ou réactivez leur compte.</p>
       </div>
       <span class="admin-page-count">
         {{ utilisateurs().length }} compte{{ utilisateurs().length > 1 ? 's' : '' }}
       </span>
     </header>
 
+    <div class="users-filter" role="group" aria-label="Filtrer par statut">
+      <button type="button" [class.is-active]="filtre() === 'tous'" [attr.aria-pressed]="filtre() === 'tous'" (click)="filtre.set('tous')">Tous ({{ tous().length }})</button>
+      <button type="button" [class.is-active]="filtre() === 'actif'" [attr.aria-pressed]="filtre() === 'actif'" (click)="filtre.set('actif')">Actifs ({{ nbActifs() }})</button>
+      <button type="button" [class.is-active]="filtre() === 'desactive'" [attr.aria-pressed]="filtre() === 'desactive'" (click)="filtre.set('desactive')">Désactivés ({{ nbDesactives() }})</button>
+    </div>
+
     <div
       class="users-table-wrapper responsive-scroll"
       tabindex="0"
       aria-label="Tableau des utilisateurs. Faites défiler horizontalement pour voir toutes les colonnes.">
       <table class="users-table">
-        <caption class="visually-hidden">Liste des utilisateurs actifs</caption>
+        <caption class="visually-hidden">Liste des utilisateurs</caption>
         <thead>
           <tr>
             <th scope="col">Nom</th>
@@ -25,11 +31,12 @@
             <th scope="col">Téléphone</th>
             <th scope="col">Inscrit le</th>
             <th scope="col">Statut</th>
+            <th scope="col"><span class="visually-hidden">Actions</span></th>
           </tr>
         </thead>
         <tbody>
           @for (utilisateur of utilisateurs(); track utilisateur.id) {
-            <tr>
+            <tr [class.is-disabled]="utilisateur.statut === 'desactive'">
               <td>
                 <span class="users-table-name">{{ utilisateur.nom }}</span>
                 @if (utilisateur.specialiteOuAnalyses) {
@@ -53,7 +60,31 @@
                   {{ utilisateur.statut === 'actif' ? 'Actif' : 'Désactivé' }}
                 </span>
               </td>
+              <td class="users-actions">
+                @if (aConfirmer() === utilisateur.id) {
+                  <div class="users-confirm" role="group" [attr.aria-label]="'Confirmer la désactivation de ' + utilisateur.nom">
+                    <span>Désactiver ce compte ?</span>
+                    <button type="button" class="users-btn danger" [disabled]="enCours() === utilisateur.id" (click)="changerStatut(utilisateur, 'desactive')">
+                      {{ enCours() === utilisateur.id ? 'Désactivation…' : 'Oui, désactiver' }}
+                    </button>
+                    <button type="button" class="users-btn" [disabled]="enCours() === utilisateur.id" (click)="annuler()">Annuler</button>
+                  </div>
+                } @else if (utilisateur.statut === 'actif') {
+                  <button type="button" class="users-btn danger-outline" [disabled]="enCours() !== null" (click)="demanderDesactivation(utilisateur)"
+                    [attr.aria-label]="'Désactiver le compte de ' + utilisateur.nom">Désactiver</button>
+                } @else {
+                  <button type="button" class="users-btn primary" [disabled]="enCours() !== null" (click)="changerStatut(utilisateur, 'actif')"
+                    [attr.aria-label]="'Réactiver le compte de ' + utilisateur.nom">
+                    {{ enCours() === utilisateur.id ? 'Réactivation…' : 'Réactiver' }}
+                  </button>
+                }
+                @if (erreurId() === utilisateur.id) {
+                  <span class="users-error" role="alert">La mise à jour a échoué. Réessayez.</span>
+                }
+              </td>
             </tr>
+          } @empty {
+            <tr><td colspan="7" class="users-empty">Aucun compte dans cette catégorie.</td></tr>
           }
         </tbody>
       </table>

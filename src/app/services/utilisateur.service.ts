@@ -31,7 +31,7 @@ export class UtilisateurService {
     const { data, error } = await this.supabase.client
       .from('profiles')
       .select('id, firstName, lastName, email, phoneNumber, role, status, created_at, doctors(specialty)')
-      .eq('status', 'actif')
+      .in('status', ['actif', 'desactive'])
       .neq('role', 'admin')
       .returns<ProfileRow[]>();
 
@@ -52,5 +52,19 @@ export class UtilisateurService {
         specialiteOuAnalyses: row.doctors?.specialty,
       })),
     );
+  }
+
+  /** Admin: deactivate or reactivate an account (patient, doctor or lab). */
+  async changerStatut(id: string, statut: Utilisateur['statut']): Promise<void> {
+    const { data, error } = await this.supabase.client
+      .from('profiles')
+      .update({ status: statut })
+      .eq('id', id)
+      .neq('role', 'admin')
+      .select('id')
+      .maybeSingle();
+    if (error) throw error;
+    if (!data) throw new Error('Le compte n’a pas pu être mis à jour.');
+    this.utilisateurs.update((liste) => liste.map((u) => (u.id === id ? { ...u, statut } : u)));
   }
 }

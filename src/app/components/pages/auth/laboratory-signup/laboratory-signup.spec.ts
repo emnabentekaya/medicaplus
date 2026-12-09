@@ -30,7 +30,7 @@ describe('LaboratorySignup', () => {
     component.form.setValue({
       nomLaboratoire: 'Labo Central', prenom: 'Nadia', nom: 'Ben Ali',
       email: 'lab@example.tn', telephone: '+216 70 000 001',
-      analyses: 'NFS\nCRP, NFS', password: 'secure-pass-123',
+      analyses: ['NFS', ' CRP ', 'NFS'], password: 'secure-pass-123',
     });
 
     await component.submit();
@@ -52,7 +52,7 @@ describe('LaboratorySignup', () => {
     const component = fixture.componentInstance as any;
     component.form.setValue({
       nomLaboratoire: 'Labo Test', prenom: 'Meriem', nom: 'Ali', email: 'test@example.tn',
-      telephone: '+216 70 000 003', analyses: 'NFS', password: 'secure-pass-123',
+      telephone: '+216 70 000 003', analyses: ['NFS'], password: 'secure-pass-123',
     });
 
     await component.submit();

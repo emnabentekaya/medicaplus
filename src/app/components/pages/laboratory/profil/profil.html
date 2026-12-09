@@ -37,7 +37,8 @@
               <label>E-mail<input name="email" type="email" required [ngModel]="editEmail()" (ngModelChange)="editEmail.set($event)"></label>
               <label>Téléphone<input name="phoneNumber" type="tel" required [ngModel]="editPhoneNumber()" (ngModelChange)="editPhoneNumber.set($event)"></label>
               <label>Nom du laboratoire<input name="labName" required [ngModel]="editLabName()" (ngModelChange)="editLabName.set($event)"></label>
-              <label class="profile-full-row">Analyses proposées (une par ligne)<textarea name="analyses" rows="5" required [ngModel]="editAnalyses()" (ngModelChange)="editAnalyses.set($event)"></textarea></label>
+              <div class="profile-full-row profile-analyses-field"><label for="lab-profile-analyses">Analyses proposées</label>
+                <app-analyses-input name="analyses" inputId="lab-profile-analyses" [ngModel]="editAnalyses()" (ngModelChange)="editAnalyses.set($event)" /></div>
               <div class="profile-action-row">
                 <button type="submit" class="profile-action primary" [disabled]="saving()">{{ saving() ? 'Enregistrement…' : 'Enregistrer' }}</button>
                 <button type="button" class="profile-action secondary" [disabled]="saving()" (click)="cancelEdit()">Annuler</button>

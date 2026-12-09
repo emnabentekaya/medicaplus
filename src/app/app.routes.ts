@@ -35,6 +35,7 @@ import { AnalyseDetail } from './components/analyse-detail/analyse-detail';
 import { LaboratoryAnalyses } from './components/pages/laboratory/analyses/analyses';
 import { DoctorAnalyses } from './components/pages/doctor/analyses/analyses';
 import { PatientAnalyses } from './components/pages/patient/analyses/analyses';
+import { PasswordReset } from './components/pages/auth/password-reset/password-reset';
 
 export const routes: Routes = [
   {
@@ -50,6 +51,7 @@ export const routes: Routes = [
     path: 'admin',
     component: Admin,
     canActivate: [roleGuard('admin', '/connexion/admin')],
+    canActivateChild: [roleGuard('admin', '/connexion/admin')],
     children: [
       { path: '', redirectTo: 'comptes-a-valider', pathMatch: 'full' },
       { path: 'comptes-a-valider', component: ComptesAValider },
@@ -62,6 +64,7 @@ export const routes: Routes = [
   { path: 'connexion/medecin', component: DoctorLogin },
   { path: 'connexion/laboratoire', component: LaboratoryLogin },
   { path: 'connexion/admin', component: AdminLogin },
+  { path: 'reinitialisation-mot-de-passe', component: PasswordReset },
   { path: 'inscription-patient', component: PatientSignup },
   { path: 'inscription-medecin', component: DoctorSignup },
   { path: 'inscription-laboratoire', component: LaboratorySignup },
@@ -69,6 +72,7 @@ export const routes: Routes = [
     path: 'medecin',
     component: Doctor,
     canActivate: [roleGuard('medecin', '/connexion/medecin')],
+    canActivateChild: [roleGuard('medecin', '/connexion/medecin')],
     children: [
       { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
       { path: 'dashboard', component: DoctorDashboard },
@@ -84,6 +88,7 @@ export const routes: Routes = [
     path: 'patient',
     component: Patient,
     canActivate: [roleGuard('patient', '/connexion/patient')],
+    canActivateChild: [roleGuard('patient', '/connexion/patient')],
     children: [
       {
         path: '',
@@ -126,6 +131,7 @@ export const routes: Routes = [
     path: 'laboratoire',
     component: Laboratory,
     canActivate: [roleGuard('laboratoire', '/connexion/laboratoire')],
+    canActivateChild: [roleGuard('laboratoire', '/connexion/laboratoire')],
     children: [
       { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
       { path: 'dashboard', component: LaboratoryDashboard },

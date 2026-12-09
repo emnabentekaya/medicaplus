@@ -4,6 +4,7 @@ import { Component, inject, signal } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { PatientService } from '../../../services/patient.service';
 import { SupabaseService } from '../../../services/supabase.service';
+import { NotificationCenter } from '../../notification-center/notification-center';
 
 const titleCase = new TitleCasePipe();
 const upperCase = new UpperCasePipe();
@@ -11,7 +12,7 @@ const upperCase = new UpperCasePipe();
 @Component({
   selector: 'app-patient',
   standalone: true,
-  imports: [NgOptimizedImage, RouterLink, RouterLinkActive, RouterOutlet],
+  imports: [NgOptimizedImage, RouterLink, RouterLinkActive, RouterOutlet, NotificationCenter],
   templateUrl: './patient.html',
   styleUrl: './patient.scss'
 })

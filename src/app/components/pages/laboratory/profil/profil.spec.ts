@@ -26,7 +26,7 @@ describe('LaboratoryProfil', () => {
     component.editLastName.set('Trabelsi');
     component.editPhoneNumber.set('+216 70 000 002');
     component.editLabName.set('Labo Nord');
-    component.editAnalyses.set('CRP\nNFS, CRP');
+    component.editAnalyses.set(['CRP', 'NFS', ' CRP ']);
 
     await component.save();
 

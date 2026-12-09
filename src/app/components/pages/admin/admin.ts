@@ -1,10 +1,11 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { AdminSidebar } from '../../admin-sidebar/admin-sidebar';
+import { NotificationCenter } from '../../notification-center/notification-center';
 
 @Component({
   selector: 'app-admin',
-  imports: [RouterOutlet, AdminSidebar],
+  imports: [RouterOutlet, AdminSidebar, NotificationCenter],
   templateUrl: './admin.html',
   styleUrl: './admin.scss',
 })

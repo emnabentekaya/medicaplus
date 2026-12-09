@@ -3,11 +3,11 @@ import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { AuthLayout } from '../../../auth-layout/auth-layout';
 import { SupabaseService } from '../../../../services/supabase.service';
-import { parseAnalysesProposees } from '../../../../utils/laboratoire';
+import { AnalysesInput, auMoinsUneAnalyse } from '../../../analyses-input/analyses-input';
 
 @Component({
   selector: 'app-laboratory-signup',
-  imports: [ReactiveFormsModule, RouterLink, AuthLayout],
+  imports: [ReactiveFormsModule, RouterLink, AuthLayout, AnalysesInput],
   templateUrl: './laboratory-signup.html',
   styleUrl: '../doctor-signup/doctor-signup.scss',
 })
@@ -26,7 +26,7 @@ export class LaboratorySignup {
     nom: ['', [Validators.required, Validators.minLength(2), Validators.maxLength(60)]],
     email: ['', [Validators.required, Validators.email, Validators.maxLength(120)]],
     telephone: ['', [Validators.required, Validators.pattern(/^[0-9+().\s-]{8,22}$/)]],
-    analyses: ['', [Validators.required, Validators.maxLength(1000)]],
+    analyses: [[] as string[], [auMoinsUneAnalyse]],
     password: ['', [Validators.required, Validators.minLength(8), Validators.maxLength(72)]],
   });
 
@@ -38,7 +38,7 @@ export class LaboratorySignup {
     this.submitting.set(true);
     this.errorMessage.set('');
     const value = this.form.getRawValue();
-    const analysesProposees = parseAnalysesProposees(value.analyses);
+    const analysesProposees = [...new Set(value.analyses.map((item) => item.trim()).filter(Boolean))];
     const { data, error } = await this.supabase.client.auth.signUp({
       email: value.email.trim(),
       password: value.password,

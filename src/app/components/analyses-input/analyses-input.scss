@@ -1,0 +1,128 @@
+@use '../../variables' as colors;
+
+:host { display: block; }
+
+.analyses-input {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.analyses-input-row {
+  display: flex;
+  gap: 0.5rem;
+
+  // Own base style: page form styles are scoped and don't reach this input.
+  input {
+    flex: 1;
+    min-width: 0;
+    min-height: 44px;
+    padding: 0.65rem 0.85rem;
+    border: 1px solid colors.$border;
+    border-radius: 10px;
+    background: colors.$white;
+    color: colors.$extra-dark-blue;
+    font: inherit;
+    font-weight: 400;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+    &:focus-visible {
+      outline: none;
+      border-color: colors.$brand-blue;
+      box-shadow: 0 0 0 3px rgba(22, 136, 181, 0.15);
+    }
+  }
+}
+
+.analyses-add {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 2.9rem;
+  border: 1px solid colors.$brand-green;
+  border-radius: 0.6rem;
+  background: colors.$brand-green;
+  color: colors.$white;
+  cursor: pointer;
+
+  svg {
+    width: 1.2rem;
+    height: 1.2rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+  }
+
+  &:hover:not(:disabled) { background: colors.$brand-green-hover; }
+
+  &:focus-visible {
+    outline: 2px solid colors.$brand-green;
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+}
+
+.analyses-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    max-width: 100%;
+    padding: 0.3rem 0.35rem 0.3rem 0.75rem;
+    border: 1px solid rgba(colors.$brand-green, 0.3);
+    border-radius: 999px;
+    background: colors.$light-green-soft;
+    color: colors.$extra-dark-blue;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+
+  span { overflow-wrap: anywhere; }
+
+  button {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 1.5rem;
+    height: 1.5rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: colors.$ink-soft;
+    font-size: 1.05rem;
+    line-height: 1;
+    cursor: pointer;
+
+    &:hover:not(:disabled) {
+      background: colors.$red-soft;
+      color: colors.$red;
+    }
+
+    &:focus-visible {
+      outline: 2px solid colors.$brand-green;
+      outline-offset: 1px;
+    }
+  }
+}
+
+.analyses-hint,
+.analyses-message {
+  margin: 0;
+  color: colors.$ink-soft;
+  font-size: 0.8rem;
+  font-weight: 400;
+}
+
+.analyses-message { color: #8a5a00; }

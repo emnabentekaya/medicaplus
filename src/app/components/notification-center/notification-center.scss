@@ -1,0 +1,24 @@
+:host { display: block; position: relative; }
+.notification-center { position: relative; }
+.notification-bell { position: relative; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border: 1px solid #dce7e3; border-radius: 50%; background: #fff; color: #176b55; cursor: pointer; }
+.notification-bell svg { width: 1.25rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.notification-indicator { position: absolute; top: -.2rem; right: -.15rem; display: grid; place-items: center; width: 1rem; height: 1rem; border-radius: 50%; background: #d93442; color: #fff; font-size: .7rem; font-weight: 800; }
+.notification-panel { position: absolute; z-index: 30; top: calc(100% + .65rem); right: 0; width: min(27rem, calc(100vw - 2rem)); max-height: min(32rem, 75vh); overflow: auto; padding: 1rem; border: 1px solid #dce7e3; border-radius: 1rem; background: #fff; box-shadow: 0 1rem 2.5rem #17372b26; color: #243b35; }
+.notification-panel header { display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
+.notification-panel h2 { margin: 0; font-size: 1.05rem; }
+.notification-panel header button, .mark-read { border: 0; background: transparent; color: #176b55; cursor: pointer; font: inherit; font-size: .78rem; }
+.notification-panel button:disabled { cursor: default; opacity: .45; }
+.notification-panel ul { display: grid; gap: .5rem; margin: 1rem 0 0; padding: 0; list-style: none; }
+.notification-panel li { display: flex; gap: .7rem; justify-content: space-between; padding: .8rem; border-radius: .7rem; background: #f5f8f7; }
+.notification-panel li.unread { border-left: 3px solid #dc3b48; background: #fff5f5; }
+.notification-copy h3, .notification-copy p { margin: 0 0 .35rem; }
+.notification-copy h3 { font-size: .9rem; }
+.notification-copy p, .notification-copy time, .notification-copy span { color: #5d706a; font-size: .8rem; }
+.notification-copy time, .notification-copy span { display: inline-block; margin: .2rem .7rem .1rem 0; }
+.notification-link { display: inline-flex; align-items: center; gap: .3rem; margin-top: .45rem; padding: .4rem .8rem; border: 1px solid #176b55; border-radius: 999px; background: #fff; color: #176b55; cursor: pointer; font: inherit; font-size: .78rem; font-weight: 700; }
+.notification-link:hover { background: #176b55; color: #fff; }
+.notification-link:focus-visible { outline: 2px solid #176b55; outline-offset: 2px; }
+.notification-link span { color: inherit; margin: 0; font-size: inherit; }
+.notification-error { color: #a52634; font-size: .85rem; }
+.notification-state { padding: 1.5rem .5rem; color: #5d706a; text-align: center; }
+@media (max-width: 600px) { .notification-panel { position: fixed; top: 5rem; right: .75rem; width: calc(100vw - 1.5rem); } }

@@ -22,6 +22,12 @@ export function roleGuard(role: Role, loginPath: string): CanActivateFn {
       .eq('id', session.user.id)
       .single<Pick<Profile, 'role' | 'status'>>();
 
+    if (profile?.status === 'desactive') {
+      // Deactivated by the admin while logged in: end the session.
+      await supabase.client.auth.signOut();
+      return router.createUrlTree([loginPath], { queryParams: { compte: 'desactive' } });
+    }
+
     if (!profile || profile.role !== role || profile.status !== 'actif') {
       return router.createUrlTree([loginPath]);
     }

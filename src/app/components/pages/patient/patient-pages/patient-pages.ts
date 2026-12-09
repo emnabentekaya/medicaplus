@@ -299,7 +299,15 @@ export class PatientPages {
       await this.chercherCreneaux();
     } catch (error) {
       console.error('Erreur lors de la réservation', error);
-      this.bookingError.set('La réservation n’a pas abouti. Le créneau a peut-être déjà été pris. Réessayez.');
+      // 23P01 = exclusion constraint: someone booked an overlapping slot first.
+      const taken = (error as { code?: string } | null)?.code === '23P01';
+      this.bookingError.set(taken
+        ? 'Ce créneau vient d’être réservé par un autre patient. Choisissez un autre horaire.'
+        : 'La réservation n’a pas abouti. Le créneau a peut-être déjà été pris. Réessayez.');
+      if (taken) {
+        this.creneauAConfirmer.set(null);
+        await this.chercherCreneaux();
+      }
     } finally {
       this.isBooking.set(false);
     }
